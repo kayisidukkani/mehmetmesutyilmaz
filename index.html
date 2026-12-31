@@ -95,16 +95,6 @@
       align-items: center;
       justify-content: center;
     }
-    #logoCanvas {
-      width: 100%;
-      max-width: 600px;
-      height: auto;
-      aspect-ratio: 3 / 2;
-      display: block;
-      background: #ffffff;
-      border-radius: 4px;
-      box-shadow: 0 4px 16px rgba(0,0,0,0.08);
-    }
     .lab-controls { display: flex; flex-direction: column; gap: 16px; border-top: 1px solid var(--ink); padding-top: 16px; }
     .control-group { display: flex; flex-direction: column; gap: 6px; }
     .lab-controls label { font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
@@ -120,6 +110,11 @@
       border-radius: 4px; font-weight: 600; cursor: pointer; letter-spacing: 0.08em; text-transform: uppercase; font-size: 12px;
     }
     .btn-download:hover { background: var(--accent); }
+    .noscript-note {
+      margin-top: 12px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
 
     .about-spread { display: grid; grid-template-columns: 1fr; gap: 28px; }
     @media (min-width: 820px) { .about-spread { grid-template-columns: 1.45fr 0.75fr; gap: 40px; } }
@@ -222,7 +217,17 @@
         </div>
         <div class="grid-lab">
           <div class="studio-frame">
-            <canvas id="logoCanvas" width="600" height="400"></canvas>
+            <svg id="logoSvg" viewBox="0 0 600 400" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:600px;height:auto;border-radius:4px;box-shadow:0 4px 16px rgba(0,0,0,0.08);background:#ffffff;">
+              <rect id="svgBg" width="600" height="400" fill="#ffffff" />
+              <g id="svgSymbol" fill="#14171c" stroke="#14171c">
+                <ellipse cx="300" cy="136" rx="24" ry="48" transform="rotate(45 300 136)" stroke="none" />
+                <ellipse cx="300" cy="136" rx="8" ry="28" transform="rotate(-30 300 136)" fill="#ffffff" stroke="none" />
+              </g>
+              <text id="svgText" x="300" y="275" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-weight="700" font-size="40" fill="#14171c">KÖK ZEYTİN</text>
+            </svg>
+            <noscript>
+              <p class="noscript-note">JavaScript kapalı olduğu için örnek logo gösteriliyor; düzenleme ve PNG indirme için tarayıcıda JavaScript’i aç.</p>
+            </noscript>
           </div>
 
           <aside class="lab-controls">
@@ -327,9 +332,10 @@
 
   <script>
     (function () {
-      const canvas = document.getElementById('logoCanvas');
-      if (!canvas || !canvas.getContext) return;
-      const ctx = canvas.getContext('2d');
+      const svg = document.getElementById('logoSvg');
+      const svgBg = document.getElementById('svgBg');
+      const svgSymbol = document.getElementById('svgSymbol');
+      const svgText = document.getElementById('svgText');
 
       const brandInput = document.getElementById('brandName');
       const symbolSelect = document.getElementById('symbolType');
@@ -338,74 +344,39 @@
       const fgColorInput = document.getElementById('fgColor');
       const downloadBtn = document.getElementById('downloadBtn');
 
-      function getFontString(style) {
-        if (style === 'serif') return '700 44px Georgia, "Fraunces", serif';
-        if (style === 'mono') return '600 36px "JetBrains Mono", monospace';
-        return '700 40px "Inter", Arial, sans-serif';
-      }
+      function updateLogo() {
+        const bg = (bgColorInput && bgColorInput.value) || '#ffffff';
+        const fg = (fgColorInput && fgColorInput.value) || '#14171c';
+        const symbol = (symbolSelect && symbolSelect.value) || 'leaf';
+        const fontStyle = (fontSelect && fontSelect.value) || 'sans';
+        const rawText = ((brandInput && brandInput.value) || 'MARKA').trim().toLocaleUpperCase('tr-TR');
 
-      function drawLogo() {
-        try {
-          const w = canvas.width;
-          const h = canvas.height;
-          const bg = (bgColorInput && bgColorInput.value) || '#ffffff';
-          const fg = (fgColorInput && fgColorInput.value) || '#14171c';
-          const symbol = (symbolSelect && symbolSelect.value) || 'leaf';
-          const fontStyle = (fontSelect && fontSelect.value) || 'sans';
-          const rawText = (brandInput && brandInput.value) ? brandInput.value.trim().toLocaleUpperCase('tr-TR') : 'MARKA';
+        svgBg.setAttribute('fill', bg);
+        svgText.setAttribute('fill', fg);
+        svgText.textContent = rawText;
 
-          ctx.clearRect(0, 0, w, h);
-          ctx.fillStyle = bg;
-          ctx.fillRect(0, 0, w, h);
-
-          ctx.save();
-          ctx.fillStyle = fg;
-          ctx.strokeStyle = fg;
-          ctx.textAlign = 'center';
-          ctx.textBaseline = 'middle';
-
-          let textY = h * 0.68;
-
-          if (symbol === 'leaf') {
-            ctx.beginPath();
-            ctx.ellipse(w / 2, h * 0.34, 24, 48, Math.PI / 4, 0, Math.PI * 2);
-            ctx.fill();
-            ctx.beginPath();
-            ctx.ellipse(w / 2, h * 0.34, 8, 28, -Math.PI / 6, 0, Math.PI * 2);
-            ctx.fillStyle = bg;
-            ctx.fill();
-          } else if (symbol === 'sun') {
-            ctx.beginPath();
-            ctx.arc(w / 2, h * 0.34, 28, 0, Math.PI * 2);
-            ctx.fill();
-            ctx.lineWidth = 3;
-            for (let i = 0; i < 8; i++) {
-              const a = (i * Math.PI) / 4;
-              ctx.beginPath();
-              ctx.moveTo(w / 2 + Math.cos(a) * 36, h * 0.34 + Math.sin(a) * 36);
-              ctx.lineTo(w / 2 + Math.cos(a) * 48, h * 0.34 + Math.sin(a) * 48);
-              ctx.stroke();
-            }
-          } else if (symbol === 'mono') {
-            ctx.lineWidth = 3.5;
-            ctx.strokeRect(w / 2 - 44, h * 0.22, 88, 88);
-            ctx.font = '700 42px Georgia, serif';
-            ctx.fillText(rawText.charAt(0) || 'M', w / 2, h * 0.22 + 45);
-            textY = h * 0.72;
-          } else {
-            textY = h * 0.52;
-          }
-
-          ctx.fillStyle = fg;
-          ctx.font = getFontString(fontStyle);
-          ctx.fillText(rawText, w / 2, textY);
-          ctx.restore();
-        } catch (err) {
-          console.error('Logo çizim hatası:', err);
+        if (fontStyle === 'serif') {
+          svgText.setAttribute('font-family', 'Georgia, Fraunces, serif');
+          svgText.setAttribute('font-size', '44');
+        } else if (fontStyle === 'mono') {
+          svgText.setAttribute('font-family', 'JetBrains Mono, monospace');
+          svgText.setAttribute('font-size', '36');
+        } else {
+          svgText.setAttribute('font-family', 'Inter, Arial, sans-serif');
+          svgText.setAttribute('font-size', '40');
         }
-      }
 
-      [brandInput, symbolSelect, fontSelect, bgColorInput, fgColorInput].forEach(function (el) {
-        if (!el) return;
-        el.addEventListener('input', drawLogo);
-        el.addEventListen
+        if (symbol === 'leaf') {
+          svgSymbol.innerHTML =
+            '<ellipse cx="300" cy="136" rx="24" ry="48" transform="rotate(45 300 136)" fill="' + fg + '" />' +
+            '<ellipse cx="300" cy="136" rx="8" ry="28" transform="rotate(-30 300 136)" fill="' + bg + '" />';
+          svgText.setAttribute('y', '275');
+        } else if (symbol === 'sun') {
+          let rays = '';
+          for (let i = 0; i < 8; i++) {
+            const a = (i * Math.PI) / 4;
+            const x1 = (300 + Math.cos(a) * 36).toFixed(1);
+            const y1 = (136 + Math.sin(a) * 36).toFixed(1);
+            const x2 = (300 + Math.cos(a) * 48).toFixed(1);
+            const y2 = (136 + Math.sin(a) * 48).toFixed(1);
+            rays += '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '
