@@ -6,136 +6,64 @@
   <title>Mehmet Mesut Yılmaz</title>
   <style>
     :root {
-      --bg: #0f1210;
-      --card: #161b18;
-      --card-2: #1d2420;
-      --text: #eef2ee;
-      --muted: #a4b1a8;
-      --gold: #d49642;
-      --line: #2a342e;
+      --bg: #0f1210; --card: #161b18; --card-2: #1d2420;
+      --text: #eef2ee; --muted: #a4b1a8; --gold: #d49642; --line: #2a342e;
     }
     * { box-sizing: border-box; }
     body {
-      margin: 0;
-      font-family: system-ui, -apple-system, sans-serif;
+      margin: 0; font-family: system-ui, -apple-system, sans-serif;
       background: radial-gradient(circle at top, #1b221e 0%, var(--bg) 55%);
-      color: var(--text);
-      padding: 20px 14px 48px;
+      color: var(--text); padding: 20px 14px 48px;
     }
     .wrap { max-width: 920px; margin: 0 auto; }
-    .hero {
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: 20px;
-      padding: 24px;
-      margin-bottom: 16px;
+    .hero, .panel {
+      background: var(--card); border: 1px solid var(--line);
+      border-radius: 20px; padding: 20px; margin-bottom: 16px;
     }
     .tag {
-      display: inline-block;
-      font-size: 12px;
-      color: var(--gold);
-      border: 1px solid rgba(212,150,66,.35);
-      padding: 4px 10px;
-      border-radius: 999px;
-      margin-bottom: 10px;
+      display: inline-block; font-size: 12px; color: var(--gold);
+      border: 1px solid rgba(212,150,66,.35); padding: 4px 10px;
+      border-radius: 999px; margin-bottom: 10px;
     }
-    h1 { margin: 0 0 8px; font-size: clamp(26px, 4vw, 38px); letter-spacing: -.02em; }
-    .lead { margin: 0 0 16px; color: var(--muted); line-height: 1.6; max-width: 62ch; }
-    .contact { display: flex; flex-wrap: wrap; gap: 10px; }
+    h1 { margin: 0 0 8px; font-size: clamp(26px, 4vw, 38px); }
+    .lead { margin: 0 0 14px; color: var(--muted); line-height: 1.6; }
+    .row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
     .btn {
-      text-decoration: none;
-      border-radius: 12px;
-      padding: 10px 14px;
-      font-size: 14px;
-      font-weight: 600;
-      border: 1px solid var(--line);
-      color: var(--text);
-      background: var(--card-2);
-      cursor: pointer;
+      text-decoration: none; border-radius: 12px; padding: 10px 14px;
+      font-size: 14px; font-weight: 600; border: 1px solid var(--line);
+      color: var(--text); background: var(--card-2); cursor: pointer;
     }
     .btn.primary { background: var(--gold); color: #111; border-color: transparent; }
     .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
     .tab {
-      background: var(--card);
-      color: var(--muted);
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 10px 14px;
-      font-size: 14px;
-      font-weight: 600;
-      cursor: pointer;
+      background: var(--card); color: var(--muted); border: 1px solid var(--line);
+      border-radius: 12px; padding: 10px 14px; font-size: 14px; font-weight: 600; cursor: pointer;
     }
     .tab.active { background: var(--card-2); color: var(--text); border-color: var(--gold); }
-    .panel {
-      display: none;
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: 20px;
-      padding: 20px;
-    }
+    .panel { display: none; }
     .panel.active { display: block; }
-    .row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
     input, select {
-      flex: 1 1 180px;
-      padding: 11px 13px;
-      border-radius: 12px;
-      border: 1px solid var(--line);
-      background: #0d100e;
-      color: var(--text);
-      font-size: 14px;
+      flex: 1 1 180px; padding: 11px 13px; border-radius: 12px;
+      border: 1px solid var(--line); background: #0d100e; color: var(--text); font-size: 14px;
     }
     .out {
-      margin-top: 14px;
-      padding: 14px;
-      border-radius: 14px;
-      background: #0d100e;
-      border: 1px solid var(--line);
-      white-space: pre-wrap;
-      line-height: 1.6;
-      min-height: 76px;
+      margin-top: 14px; padding: 14px; border-radius: 14px;
+      background: #0d100e; border: 1px solid var(--line); white-space: pre-wrap; min-height: 76px;
     }
     .logo-stage {
-      margin-top: 14px;
-      display: grid;
-      place-items: center;
-      min-height: 210px;
-      border-radius: 16px;
-      border: 1px dashed var(--line);
-      background: #0d100e;
-      padding: 16px;
+      margin-top: 14px; display: grid; place-items: center; min-height: 210px;
+      border-radius: 16px; border: 1px dashed var(--line); background: #0d100e; padding: 16px;
     }
     .game-area {
-      position: relative;
-      height: 240px;
-      border-radius: 16px;
-      border: 1px solid var(--line);
-      background: #0d100e;
-      overflow: hidden;
-      margin-top: 12px;
-    }
-    .target {
-      position: absolute;
-      width: 52px;
-      height: 52px;
-      border-radius: 999px;
-      background: var(--gold);
-      color: #111;
-      font-weight: 800;
-      border: 0;
-      cursor: pointer;
+      position: relative; height: 280px; border-radius: 16px;
+      border: 1px solid var(--line); background: #0d100e; overflow: hidden;
+      margin-top: 12px; touch-action: manipulation;
     }
     .foot {
-      margin-top: 22px;
-      padding: 14px 18px;
-      border-radius: 14px;
-      border: 1px solid var(--line);
-      background: rgba(22,27,24,.7);
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 10px;
-      font-size: 13px;
-      color: var(--muted);
+      margin-top: 22px; padding: 14px 18px; border-radius: 14px;
+      border: 1px solid var(--line); background: rgba(22,27,24,.7);
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px;
+      font-size: 13px; color: var(--muted);
     }
     .foot a { color: var(--gold); text-decoration: none; }
   </style>
@@ -145,20 +73,18 @@
     <section class="hero">
       <div class="tag">KİŞİSEL ATÖLYE</div>
       <h1>Mehmet Mesut Yılmaz</h1>
-      <p class="lead">
-        Üretim disiplini, saha notları, fikir denemeleri ve küçük araçların bir arada durduğu kişisel alan.
-      </p>
-      <div class="contact">
+      <p class="lead">Üretim disiplini, saha notları, fikir denemeleri ve küçük araçların bir arada durduğu kişisel alan.</p>
+      <div class="row" style="margin-top:0;">
         <a class="btn primary" href="https://wa.me/905062351787" target="_blank" rel="noopener">WhatsApp</a>
         <a class="btn" href="mailto:mesut44mmy@gmail.com">E-posta</a>
       </div>
     </section>
 
-    <div class="tabs" role="tablist">
+    <div class="tabs">
       <button class="tab active" data-tab="ai">Yapay Zekâ Masası</button>
       <button class="tab" data-tab="logo">Logo Atölyesi</button>
-      <button class="tab" data-tab="game">Mola Oyunu</button>
-      <button class="tab" data-tab="audio">Ses &amp; Mola</button>
+      <button class="tab" data-tab="game">Bronz Mühür Oyunu</button>
+      <button class="tab" data-tab="audio">Müzik &amp; Ses</button>
     </div>
 
     <section id="ai" class="panel active">
@@ -167,13 +93,13 @@
         <input id="aiInput" type="text" placeholder="Bir fikir, başlık veya soru yaz..." required />
         <button class="btn primary" type="submit">Gönder</button>
       </form>
-      <div id="aiOut" class="out">Worker bağlandığında canlı yanıt verir; bağlı değilken çevrimdışı not modunda çalışır.</div>
+      <div id="aiOut" class="out">Hazır. Worker bağlandığında canlı yanıt verir; bağlı değilken kısa taslak üretir.</div>
     </section>
 
     <section id="logo" class="panel">
       <strong>Sade SVG amblem taslağı</strong>
       <div class="row">
-        <input id="logoText" type="text" value="MMY" maxlength="12" placeholder="Harf veya marka adı" />
+        <input id="logoText" type="text" value="MMY" maxlength="12" />
         <select id="logoShape">
           <option value="circle">Daire Mühür</option>
           <option value="shield">Kalkan Çerçeve</option>
@@ -190,25 +116,35 @@
     </section>
 
     <section id="game" class="panel">
-      <div style="display:flex; justify-content:space-between; align-items:center; gap:10px;">
-        <strong>Refleks Mola Oyunu</strong>
-        <div>Skor: <strong id="score">0</strong> · Süre: <strong id="timeLeft">20</strong>s</div>
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:10px;">
+        <strong>Bronz Mühür: Kombo Oyunu</strong>
+        <div style="font-size:14px; color:var(--muted);">
+          Skor: <strong id="score" style="color:var(--text);">0</strong> ·
+          Kombo: <strong id="combo" style="color:var(--gold);">x1</strong> ·
+          Rekor: <strong id="bestScore" style="color:var(--text);">0</strong> ·
+          Süre: <strong id="timeLeft" style="color:var(--text);">30</strong>s
+        </div>
       </div>
-      <div class="row">
-        <button class="btn primary" type="button" id="startGame">Başlat</button>
+      <p class="lead" style="margin:6px 0 10px; font-size:13px;">Altın mühre bas (+10·kombo), kırmızı ✕ taşından kaç (-3s).</p>
+      <div class="row" style="margin-top:0;">
+        <button class="btn primary" type="button" id="startGame">Oyunu Başlat</button>
+        <button class="btn" type="button" id="resetBest">Rekoru Sıfırla</button>
       </div>
       <div class="game-area" id="gameArea"></div>
     </section>
 
     <section id="audio" class="panel">
-      <strong>Sade odak / ortam sesi</strong>
-      <p class="lead" style="margin-top:6px;">Harici telifli parça yok; tarayıcı içi hafif ortam tınısı veya kendi ses bağlantını açabilirsin.</p>
+      <strong>Müzik &amp; Ortam Sesi</strong>
+      <p class="lead" style="margin-top:6px;">Depoya <code>muzik1.mp3</code> ve <code>muzik2.mp3</code> yüklersen buradan seçip çalabilirsin.</p>
       <div class="row">
-        <button class="btn primary" type="button" id="toggleTone">Ortam Tınısını Aç/Kapat</button>
-        <input id="audioUrl" type="url" placeholder="İsteğe bağlı kendi .mp3 / ses bağlantın" />
-        <button class="btn" type="button" id="playUrl">Çal</button>
+        <select id="trackSelect">
+          <option value="muzik1.mp3">Parça 1 (muzik1.mp3)</option>
+          <option value="muzik2.mp3">Parça 2 (muzik2.mp3)</option>
+        </select>
+        <button class="btn primary" type="button" id="loadTrack">Seçili Parçayı Aç</button>
+        <button class="btn" type="button" id="toggleTone">Hafif Ortam Tınısı</button>
       </div>
-      <audio id="customAudio" controls style="width:100%; margin-top:12px;"></audio>
+      <audio id="player" controls src="muzik1.mp3" style="width:100%; margin-top:12px;"></audio>
     </section>
 
     <footer class="foot">
@@ -221,7 +157,7 @@
   </div>
 
   <script>
-    const API_ENDPOINT = ""; // Hazır olunca: "https://cold-firefly-f063.mesut44mmy.workers.dev"
+    const API_ENDPOINT = "";
 
     document.querySelectorAll(".tab").forEach((btn) => {
       btn.addEventListener("click", () => {
@@ -237,18 +173,17 @@
     const aiOut = document.getElementById("aiOut");
     aiForm.addEventListener("submit", async (e) => {
       e.preventDefault();
-      const prompt = aiInput.value.trim();
-      if (!prompt) return;
+      const q = aiInput.value.trim();
+      if (!q) return;
       if (!API_ENDPOINT) {
-        aiOut.textContent = "Çevrimdışı not: \"" + prompt + "\" için kısa taslak — net başlık, tek cümle vaadi ve somut bir çıktı hedefi belirle.";
+        aiOut.textContent = "Kısa not: \"" + q + "\" için net hedef, tek cümle vaadi ve somut bir ilk adım belirle.";
         return;
       }
       aiOut.textContent = "Yanıt hazırlanıyor...";
       try {
         const r = await fetch(API_ENDPOINT, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ prompt })
+          method: "POST", headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ prompt: q })
         });
         const d = await r.json();
         aiOut.textContent = d.reply || d.error || "Yanıt alınamadı.";
@@ -275,59 +210,70 @@
     [logoText, logoShape, logoTone].forEach((el) => el.addEventListener("input", renderLogo));
     renderLogo();
     document.getElementById("dlSvg").addEventListener("click", () => {
-      const svg = document.getElementById("svgLogo");
-      const blob = new Blob([svg.outerHTML], { type: "image/svg+xml" });
+      const blob = new Blob([document.getElementById("svgLogo").outerHTML], { type: "image/svg+xml" });
       const a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
-      a.download = "logo.svg";
-      a.click();
+      a.href = URL.createObjectURL(blob); a.download = "logo.svg"; a.click();
     });
 
     const gameArea = document.getElementById("gameArea");
     const scoreEl = document.getElementById("score");
+    const comboEl = document.getElementById("combo");
+    const bestEl = document.getElementById("bestScore");
     const timeEl = document.getElementById("timeLeft");
-    let score = 0, timer = null, spawner = null;
-    function spawnTarget() {
+    let score = 0, combo = 1, t = 30, timer = null, spawner = null, speed = 1100;
+    let best = Number(localStorage.getItem("mmy_best_score") || 0);
+    bestEl.textContent = best;
+
+    function clearGame() { clearInterval(timer); clearTimeout(spawner); gameArea.innerHTML = ""; }
+    function spawnNext() {
+      if (t <= 0) return;
       gameArea.innerHTML = "";
+      const isTrap = Math.random() < 0.25;
+      const size = isTrap ? 46 : Math.max(38, 56 - Math.floor(score / 80) * 3);
       const btn = document.createElement("button");
-      btn.className = "target";
-      btn.textContent = "+1";
-      btn.style.left = Math.random() * (gameArea.clientWidth - 60) + "px";
-      btn.style.top = Math.random() * (gameArea.clientHeight - 60) + "px";
-      btn.onclick = () => { score += 1; scoreEl.textContent = score; spawnTarget(); };
+      btn.type = "button";
+      btn.style.cssText = `position:absolute;width:${size}px;height:${size}px;border-radius:999px;border:2px solid ${isTrap?"#f28b82":"#f3c77d"};background:${isTrap?"#7f2320":"#d49642"};color:${isTrap?"#fff":"#111"};font-weight:800;cursor:pointer;left:${Math.max(6,Math.random()*(gameArea.clientWidth-size-12))}px;top:${Math.max(6,Math.random()*(gameArea.clientHeight-size-12))}px;`;
+      btn.textContent = isTrap ? "✕" : "✦";
+      btn.onclick = () => {
+        clearTimeout(spawner);
+        if (isTrap) { combo = 1; t = Math.max(0, t - 3); timeEl.textContent = t; }
+        else {
+          score += 10 * combo; combo = Math.min(5, combo + 1); scoreEl.textContent = score;
+          if (score > best) { best = score; localStorage.setItem("mmy_best_score", String(best)); bestEl.textContent = best; }
+          speed = Math.max(520, 1100 - Math.floor(score / 60) * 65);
+        }
+        comboEl.textContent = "x" + combo;
+        if (t > 0) spawnNext();
+      };
       gameArea.appendChild(btn);
+      spawner = setTimeout(() => { if (!isTrap) { combo = 1; comboEl.textContent = "x1"; } spawnNext(); }, speed);
     }
     document.getElementById("startGame").addEventListener("click", () => {
-      clearInterval(timer); clearInterval(spawner);
-      score = 0; scoreEl.textContent = "0";
-      let t = 20; timeEl.textContent = t;
-      spawnTarget();
+      clearGame(); score = 0; combo = 1; t = 30; speed = 1100;
+      scoreEl.textContent = "0"; comboEl.textContent = "x1"; timeEl.textContent = t;
+      spawnNext();
       timer = setInterval(() => {
-        t -= 1; timeEl.textContent = t;
-        if (t <= 0) { clearInterval(timer); clearInterval(spawner); gameArea.innerHTML = ""; }
+        t -= 1; timeEl.textContent = Math.max(0, t);
+        if (t <= 0) { clearGame(); gameArea.innerHTML = `<div style="display:grid;place-items:center;height:100%;color:var(--gold);font-weight:700;">Bitti · Skor: ${score}</div>`; }
       }, 1000);
-      spawner = setInterval(spawnTarget, 1200);
+    });
+    document.getElementById("resetBest").addEventListener("click", () => {
+      best = 0; localStorage.removeItem("mmy_best_score"); bestEl.textContent = "0";
     });
 
+    const player = document.getElementById("player");
+    document.getElementById("loadTrack").addEventListener("click", () => {
+      player.src = document.getElementById("trackSelect").value;
+      player.play().catch(() => {});
+    });
     let ctx = null, osc = null, playing = false;
     document.getElementById("toggleTone").addEventListener("click", () => {
       if (!playing) {
         ctx = new (window.AudioContext || window.webkitAudioContext)();
-        const gain = ctx.createGain();
-        gain.gain.value = 0.03;
-        osc = ctx.createOscillator();
-        osc.type = "sine";
-        osc.frequency.value = 174;
-        osc.connect(gain); gain.connect(ctx.destination);
-        osc.start(); playing = true;
-      } else {
-        osc.stop(); ctx.close(); playing = false;
-      }
-    });
-    const audioEl = document.getElementById("customAudio");
-    document.getElementById("playUrl").addEventListener("click", () => {
-      const u = document.getElementById("audioUrl").value.trim();
-      if (u) { audioEl.src = u; audioEl.play(); }
+        const g = ctx.createGain(); g.gain.value = 0.03;
+        osc = ctx.createOscillator(); osc.type = "sine"; osc.frequency.value = 174;
+        osc.connect(g); g.connect(ctx.destination); osc.start(); playing = true;
+      } else { osc.stop(); ctx.close(); playing = false; }
     });
   </script>
 </body>
