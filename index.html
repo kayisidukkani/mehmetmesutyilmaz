@@ -18,10 +18,8 @@
       --accent: #9c742b;
       --wa: #25d366;
     }
-
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
-
     body {
       background: var(--paper);
       color: var(--ink);
@@ -29,16 +27,9 @@
       line-height: 1.65;
       -webkit-font-smoothing: antialiased;
     }
-
     a { color: inherit; text-decoration: none; }
+    .mag { max-width: 1040px; margin: 0 auto; padding: 0 22px; }
 
-    .mag {
-      max-width: 1040px;
-      margin: 0 auto;
-      padding: 0 22px;
-    }
-
-    /* Dergi Üst Künyesi */
     .topbar {
       border-bottom: 1px solid var(--ink);
       padding: 12px 0;
@@ -51,440 +42,112 @@
       gap: 12px;
       flex-wrap: wrap;
     }
-
-    .topbar-links {
-      display: flex;
-      gap: 18px;
-      color: var(--muted);
-      font-weight: 600;
-    }
-
+    .topbar-links { display: flex; gap: 18px; color: var(--muted); font-weight: 600; flex-wrap: wrap; }
     .topbar-links a:hover { color: var(--ink); }
 
-    /* Kapak / Masthead */
-    .cover {
-      padding: 44px 0 38px;
-      border-bottom: 2px solid var(--ink);
-    }
-
+    .cover { padding: 44px 0 38px; border-bottom: 2px solid var(--ink); }
     .brand-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
-      flex-wrap: wrap;
-      padding-bottom: 22px;
-      border-bottom: 1px solid var(--rule);
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 20px; flex-wrap: wrap; padding-bottom: 22px; border-bottom: 1px solid var(--rule);
     }
+    .brand-left { display: flex; align-items: center; gap: 14px; }
+    .brand-left img { width: 54px; height: 54px; object-fit: cover; border-radius: 6px; border: 1px solid var(--rule); }
+    .masthead-title { font-family: "Fraunces", serif; font-size: clamp(30px, 5vw, 54px); font-weight: 700; letter-spacing: -0.02em; line-height: 1; }
+    .masthead-kicker { font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent); font-weight: 700; margin-top: 6px; }
 
-    .brand-left {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-    }
+    .cover-grid { display: grid; grid-template-columns: 1fr; gap: 28px; padding-top: 28px; align-items: start; }
+    @media (min-width: 820px) { .cover-grid { grid-template-columns: 1.45fr 0.75fr; gap: 40px; } }
+    .headline { font-family: "Fraunces", serif; font-size: clamp(34px, 5.4vw, 56px); line-height: 1.05; font-weight: 500; }
+    .headline em { font-style: italic; color: var(--accent); }
+    .deck { margin-top: 16px; color: var(--muted); font-size: 15.5px; max-width: 540px; }
 
-    .brand-left img {
-      width: 54px;
-      height: 54px;
-      object-fit: cover;
-      border-radius: 6px;
-      border: 1px solid var(--rule);
-    }
-
-    .masthead-title {
-      font-family: "Fraunces", serif;
-      font-size: clamp(30px, 5vw, 54px);
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      line-height: 1;
-    }
-
-    .masthead-kicker {
-      font-size: 12px;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: var(--accent);
-      font-weight: 700;
-      margin-top: 6px;
-    }
-
-    .cover-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 28px;
-      padding-top: 28px;
-      align-items: start;
-    }
-
-    @media (min-width: 820px) {
-      .cover-grid {
-        grid-template-columns: 1.45fr 0.75fr;
-        gap: 40px;
-      }
-    }
-
-    .headline {
-      font-family: "Fraunces", serif;
-      font-size: clamp(34px, 5.4vw, 56px);
-      line-height: 1.05;
-      font-weight: 500;
-    }
-
-    .headline em {
-      font-style: italic;
-      color: var(--accent);
-    }
-
-    .deck {
-      margin-top: 16px;
-      color: var(--muted);
-      font-size: 15.5px;
-      max-width: 540px;
-    }
-
-    .index-rail {
-      border-top: 1px solid var(--ink);
-      padding-top: 12px;
-    }
-
-    .index-rail h2 {
-      font-size: 11px;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 12px;
-    }
-
-    .index-item {
-      display: flex;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 10px 0;
-      border-bottom: 1px solid var(--rule);
-      font-size: 13.5px;
-    }
-
+    .index-rail { border-top: 1px solid var(--ink); padding-top: 12px; }
+    .index-rail h2 { font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); margin-bottom: 12px; }
+    .index-item { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--rule); font-size: 13.5px; }
     .index-item span { color: var(--muted); }
-    .index-item strong { font-weight: 600; }
+    .index-item strong { font-weight: 600; text-align: right; }
 
-    /* Bölümler */
-    section.issue {
-      padding: 56px 0;
-      border-bottom: 1px solid var(--ink);
-    }
+    section.issue { padding: 56px 0; border-bottom: 1px solid var(--ink); }
+    .sec-bar { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--rule); margin-bottom: 28px; }
+    .sec-bar h2 { font-family: "Fraunces", serif; font-size: clamp(26px, 3.8vw, 36px); font-weight: 500; }
+    .sec-bar .folio { font-size: 11.5px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent); font-weight: 700; }
 
-    .sec-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 16px;
-      padding-bottom: 12px;
-      border-bottom: 1px solid var(--rule);
-      margin-bottom: 28px;
-    }
-
-    .sec-bar h2 {
-      font-family: "Fraunces", serif;
-      font-size: clamp(26px, 3.8vw, 36px);
-      font-weight: 500;
-    }
-
-    .sec-bar .folio {
-      font-size: 11.5px;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: var(--accent);
-      font-weight: 700;
-    }
-
-    /* Dosya / Marka Sütunları */
-    .spread {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 28px;
-    }
-
+    .spread { display: grid; grid-template-columns: 1fr; gap: 28px; }
     @media (min-width: 780px) {
-      .spread {
-        grid-template-columns: 1fr 1fr;
-        gap: 0;
-      }
-      .feature-col:first-child {
-        padding-right: 32px;
-        border-right: 1px solid var(--rule);
-      }
-      .feature-col:last-child {
-        padding-left: 32px;
-      }
+      .spread { grid-template-columns: 1fr 1fr; gap: 0; }
+      .feature-col:first-child { padding-right: 32px; border-right: 1px solid var(--rule); }
+      .feature-col:last-child { padding-left: 32px; }
     }
+    .feature-label { font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); font-weight: 700; margin-bottom: 8px; }
+    .feature-col h3 { font-family: "Fraunces", serif; font-size: 30px; font-weight: 500; margin-bottom: 10px; }
+    .feature-col p { color: var(--muted); font-size: 15px; margin-bottom: 18px; }
+    .read-link { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; border-bottom: 1.5px solid var(--ink); padding-bottom: 4px; }
 
-    .feature-label {
-      font-size: 11px;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: var(--accent);
-      font-weight: 700;
-      margin-bottom: 8px;
-    }
-
-    .feature-col h3 {
-      font-family: "Fraunces", serif;
-      font-size: 30px;
-      font-weight: 500;
-      margin-bottom: 10px;
-    }
-
-    .feature-col p {
-      color: var(--muted);
-      font-size: 15px;
-      margin-bottom: 18px;
-    }
-
-    .read-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 13px;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      border-bottom: 1.5px solid var(--ink);
-      padding-bottom: 4px;
-    }
-
-    .read-link:hover {
-      color: var(--accent);
-      border-color: var(--accent);
-    }
-
-    /* Logo Laboratuvarı Stili (Editoryal Uyumlu) */
-    .grid-lab {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 28px;
-      align-items: start;
-    }
-
-    @media (min-width: 820px) {
-      .grid-lab { grid-template-columns: 1.3fr 1fr; gap: 40px; }
-    }
-
+    .grid-lab { display: grid; grid-template-columns: 1fr; gap: 28px; align-items: start; }
+    @media (min-width: 820px) { .grid-lab { grid-template-columns: 1.3fr 1fr; gap: 40px; } }
     .studio-frame {
       background: var(--paper-2);
       border: 1px solid var(--ink);
       border-radius: 8px;
-      padding: 30px;
+      padding: 20px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      min-height: 380px;
     }
-
     #logoCanvas {
-      max-width: 100%;
-      height: auto;
-      background: #fff;
-      border-radius: 4px;
-      box-shadow: 0 4px 16px rgba(0,0,0,0.06);
-    }
-
-    .lab-controls {
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-      border-top: 1px solid var(--ink);
-      padding-top: 16px;
-    }
-
-    .control-group {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .lab-controls label {
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--muted);
-    }
-
-    .lab-controls input[type="text"], .lab-controls select {
-      font-family: inherit;
       width: 100%;
-      padding: 10px;
-      border: 1px solid var(--rule);
-      border-radius: 4px;
-      background: #fff;
-      font-size: 13.5px;
-    }
-
-    .color-inputs {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-    }
-
-    .color-wrapper {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 12px;
-    }
-
-    input[type="color"] {
-      border: 1px solid var(--rule);
-      width: 28px;
-      height: 28px;
-      cursor: pointer;
-      background: none;
-    }
-
-    .btn-download {
-      font-family: inherit;
-      background: var(--ink);
-      color: #fff;
-      border: none;
-      padding: 12px;
-      border-radius: 4px;
-      font-weight: 600;
-      cursor: pointer;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      font-size: 12px;
-      transition: background 0.2s;
-    }
-
-    .btn-download:hover {
-      background: var(--accent);
-    }
-
-    /* Hakkımda Dergi Sütunları */
-    .about-spread {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 28px;
-    }
-
-    @media (min-width: 820px) {
-      .about-spread {
-        grid-template-columns: 1.45fr 0.75fr;
-        gap: 40px;
-      }
-    }
-
-    .pullquote {
-      font-family: "Fraunces", serif;
-      font-style: italic;
-      font-size: 22px;
-      line-height: 1.38;
-      border-left: 2.5px solid var(--accent);
-      padding-left: 18px;
-      margin-bottom: 20px;
-    }
-
-    .columns p {
-      font-size: 15.5px;
-      margin-bottom: 14px;
-      color: var(--ink);
-    }
-
-    .colophon-note {
-      margin-top: 20px;
-      padding: 14px 16px;
-      background: var(--paper-2);
-      border: 1px solid var(--rule);
-      font-size: 13px;
-      color: var(--muted);
-    }
-
-    .sidebar-box {
-      border-top: 1px solid var(--ink);
-      padding-top: 12px;
-    }
-
-    .sidebar-box h3 {
-      font-size: 11px;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 10px;
-    }
-
-    .meta-row {
-      padding: 10px 0;
-      border-bottom: 1px solid var(--rule);
-      font-size: 13.5px;
-    }
-
-    .meta-row span {
+      max-width: 600px;
+      height: auto;
+      aspect-ratio: 3 / 2;
       display: block;
-      font-size: 11px;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--muted);
+      background: #ffffff;
+      border-radius: 4px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.08);
     }
-
-    /* İletişim Künyesi */
-    .contact-strip {
-      display: grid;
-      grid-template-columns: 1fr;
-      border-top: 1px solid var(--rule);
+    .lab-controls { display: flex; flex-direction: column; gap: 16px; border-top: 1px solid var(--ink); padding-top: 16px; }
+    .control-group { display: flex; flex-direction: column; gap: 6px; }
+    .lab-controls label { font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+    .lab-controls input[type="text"], .lab-controls select {
+      font-family: inherit; width: 100%; padding: 10px;
+      border: 1px solid var(--rule); border-radius: 4px; background: #fff; font-size: 14px; color: var(--ink);
     }
+    .color-inputs { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .color-wrapper { display: flex; align-items: center; gap: 8px; font-size: 12px; }
+    input[type="color"] { border: 1px solid var(--rule); width: 32px; height: 32px; cursor: pointer; background: #fff; padding: 2px; border-radius: 4px; }
+    .btn-download {
+      font-family: inherit; background: var(--ink); color: #fff; border: none; padding: 13px;
+      border-radius: 4px; font-weight: 600; cursor: pointer; letter-spacing: 0.08em; text-transform: uppercase; font-size: 12px;
+    }
+    .btn-download:hover { background: var(--accent); }
 
+    .about-spread { display: grid; grid-template-columns: 1fr; gap: 28px; }
+    @media (min-width: 820px) { .about-spread { grid-template-columns: 1.45fr 0.75fr; gap: 40px; } }
+    .pullquote { font-family: "Fraunces", serif; font-style: italic; font-size: 22px; line-height: 1.38; border-left: 2.5px solid var(--accent); padding-left: 18px; margin-bottom: 20px; }
+    .columns p { font-size: 15.5px; margin-bottom: 14px; color: var(--ink); }
+    .colophon-note { margin-top: 20px; padding: 14px 16px; background: var(--paper-2); border: 1px solid var(--rule); font-size: 13px; color: var(--muted); }
+    .sidebar-box { border-top: 1px solid var(--ink); padding-top: 12px; }
+    .sidebar-box h3 { font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); margin-bottom: 10px; }
+    .meta-row { padding: 10px 0; border-bottom: 1px solid var(--rule); font-size: 13.5px; }
+    .meta-row span { display: block; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+
+    .contact-strip { display: grid; grid-template-columns: 1fr; border-top: 1px solid var(--rule); }
+    @media (min-width: 720px) { .contact-strip { grid-template-columns: repeat(3, 1fr); } }
+    .contact-cell { padding: 18px 0; border-bottom: 1px solid var(--rule); display: flex; align-items: center; gap: 12px; }
     @media (min-width: 720px) {
-      .contact-strip {
-        grid-template-columns: repeat(3, 1fr);
-      }
-    }
-
-    .contact-cell {
-      padding: 18px 0;
-      border-bottom: 1px solid var(--rule);
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    @media (min-width: 720px) {
-      .contact-cell {
-        padding: 18px 20px;
-        border-right: 1px solid var(--rule);
-      }
+      .contact-cell { padding: 18px 20px; border-right: 1px solid var(--rule); }
       .contact-cell:first-child { padding-left: 0; }
       .contact-cell:last-child { border-right: none; }
     }
-
     .contact-cell i { color: var(--accent); }
     .contact-cell small { display: block; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
     .contact-cell strong { font-size: 14px; word-break: break-word; }
 
-    footer {
-      padding: 28px 0 40px;
-      display: flex;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 12px;
-      font-size: 12.5px;
-      color: var(--muted);
-    }
-
+    footer { padding: 28px 0 40px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; font-size: 12.5px; color: var(--muted); }
     .wa-fab {
-      position: fixed;
-      right: 18px;
-      bottom: 18px;
-      width: 52px;
-      height: 52px;
-      border-radius: 50%;
-      background: var(--wa);
-      color: #fff;
-      display: grid;
-      place-items: center;
-      font-size: 25px;
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
-      z-index: 99;
+      position: fixed; right: 18px; bottom: 18px; width: 52px; height: 52px; border-radius: 50%;
+      background: var(--wa); color: #fff; display: grid; place-items: center; font-size: 25px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22); z-index: 99;
     }
   </style>
 </head>
@@ -552,7 +215,6 @@
         </div>
       </section>
 
-      <!-- Logo Laboratuvarı Bölümü -->
       <section class="issue" id="laboratuvar">
         <div class="sec-bar">
           <h2>Logo Laboratuvarı</h2>
@@ -582,8 +244,8 @@
             <div class="control-group">
               <label for="fontStyle">Yazı Karakteri</label>
               <select id="fontStyle">
-                <option value="serif">Klasik Serif (Fraunces)</option>
                 <option value="sans">Modern Sans (Inter)</option>
+                <option value="serif">Klasik Serif (Fraunces)</option>
                 <option value="mono">Tek Aralıklı (Mono)</option>
               </select>
             </div>
@@ -592,7 +254,7 @@
               <label>Renk Paleti</label>
               <div class="color-inputs">
                 <div class="color-wrapper">
-                  <input type="color" id="bgColor" value="#FFFFFF" />
+                  <input type="color" id="bgColor" value="#ffffff" />
                   <span>Zemin</span>
                 </div>
                 <div class="color-wrapper">
@@ -602,7 +264,7 @@
               </div>
             </div>
 
-            <button class="btn-download" id="downloadBtn">PNG Olarak İndir</button>
+            <button type="button" class="btn-download" id="downloadBtn">PNG Olarak İndir</button>
           </aside>
         </div>
       </section>
@@ -663,45 +325,87 @@
     <i class="fa-brands fa-whatsapp"></i>
   </a>
 
-  <!-- İnteraktif Logo Laboratuvarı JS -->
   <script>
-    const canvas = document.getElementById('logoCanvas');
-    const ctx = canvas.getContext('2d');
+    (function () {
+      const canvas = document.getElementById('logoCanvas');
+      if (!canvas || !canvas.getContext) return;
+      const ctx = canvas.getContext('2d');
 
-    const brandInput = document.getElementById('brandName');
-    const symbolSelect = document.getElementById('symbolType');
-    const fontSelect = document.getElementById('fontStyle');
-    const bgColorInput = document.getElementById('bgColor');
-    const fgColorInput = document.getElementById('fgColor');
-    const downloadBtn = document.getElementById('downloadBtn');
+      const brandInput = document.getElementById('brandName');
+      const symbolSelect = document.getElementById('symbolType');
+      const fontSelect = document.getElementById('fontStyle');
+      const bgColorInput = document.getElementById('bgColor');
+      const fgColorInput = document.getElementById('fgColor');
+      const downloadBtn = document.getElementById('downloadBtn');
 
-    function getFontString(style) {
-      if (style === 'serif') return 'bold 46px "Fraunces", serif';
-      if (style === 'mono') return '500 38px "JetBrains Mono", monospace';
-      return '600 42px "Inter", sans-serif';
-    }
+      function getFontString(style) {
+        if (style === 'serif') return '700 44px Georgia, "Fraunces", serif';
+        if (style === 'mono') return '600 36px "JetBrains Mono", monospace';
+        return '700 40px "Inter", Arial, sans-serif';
+      }
 
-    function drawLogo() {
-      const width = canvas.width;
-      const height = canvas.height;
+      function drawLogo() {
+        try {
+          const w = canvas.width;
+          const h = canvas.height;
+          const bg = (bgColorInput && bgColorInput.value) || '#ffffff';
+          const fg = (fgColorInput && fgColorInput.value) || '#14171c';
+          const symbol = (symbolSelect && symbolSelect.value) || 'leaf';
+          const fontStyle = (fontSelect && fontSelect.value) || 'sans';
+          const rawText = (brandInput && brandInput.value) ? brandInput.value.trim().toLocaleUpperCase('tr-TR') : 'MARKA';
 
-      // Zemin
-      ctx.fillStyle = bgColorInput.value;
-      ctx.fillRect(0, 0, width, height);
+          ctx.clearRect(0, 0, w, h);
+          ctx.fillStyle = bg;
+          ctx.fillRect(0, 0, w, h);
 
-      ctx.fillStyle = fgColorInput.value;
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
+          ctx.save();
+          ctx.fillStyle = fg;
+          ctx.strokeStyle = fg;
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
 
-      const symbol = symbolSelect.value;
-      const font = getFontString(fontSelect.value);
-      const text = brandInput.value.toUpperCase();
+          let textY = h * 0.68;
 
-      let textY = height / 2 + 50;
+          if (symbol === 'leaf') {
+            ctx.beginPath();
+            ctx.ellipse(w / 2, h * 0.34, 24, 48, Math.PI / 4, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.beginPath();
+            ctx.ellipse(w / 2, h * 0.34, 8, 28, -Math.PI / 6, 0, Math.PI * 2);
+            ctx.fillStyle = bg;
+            ctx.fill();
+          } else if (symbol === 'sun') {
+            ctx.beginPath();
+            ctx.arc(w / 2, h * 0.34, 28, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.lineWidth = 3;
+            for (let i = 0; i < 8; i++) {
+              const a = (i * Math.PI) / 4;
+              ctx.beginPath();
+              ctx.moveTo(w / 2 + Math.cos(a) * 36, h * 0.34 + Math.sin(a) * 36);
+              ctx.lineTo(w / 2 + Math.cos(a) * 48, h * 0.34 + Math.sin(a) * 48);
+              ctx.stroke();
+            }
+          } else if (symbol === 'mono') {
+            ctx.lineWidth = 3.5;
+            ctx.strokeRect(w / 2 - 44, h * 0.22, 88, 88);
+            ctx.font = '700 42px Georgia, serif';
+            ctx.fillText(rawText.charAt(0) || 'M', w / 2, h * 0.22 + 45);
+            textY = h * 0.72;
+          } else {
+            textY = h * 0.52;
+          }
 
-      // Sembol Çizimi
-      ctx.save();
-      ctx.fillStyle = fgColorInput.value;
-      if (symbol === 'leaf') {
-        ctx.beginPath();
-       
+          ctx.fillStyle = fg;
+          ctx.font = getFontString(fontStyle);
+          ctx.fillText(rawText, w / 2, textY);
+          ctx.restore();
+        } catch (err) {
+          console.error('Logo çizim hatası:', err);
+        }
+      }
+
+      [brandInput, symbolSelect, fontSelect, bgColorInput, fgColorInput].forEach(function (el) {
+        if (!el) return;
+        el.addEventListener('input', drawLogo);
+        el.addEventListen
