@@ -1,651 +1,218 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mehmet Mesut Yılmaz | Kurgusal Marka Laboratuvarı</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <style>
-        :root {
-            --ink: #0F172A;
-            --ink-soft: #475569;
-            --paper: #F6F3EC;
-            --surface: #FFFFFF;
-            --gold: #C5A059;
-            --gold-deep: #9A7736;
-            --line: rgba(15, 23, 42, 0.12);
-            --whatsapp: #25D366;
-        }
-
-        html {
-            scroll-behavior: smooth;
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            background: var(--paper);
-            color: var(--ink);
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            line-height: 1.7;
-            -webkit-font-smoothing: antialiased;
-        }
-
-        /* Üst Bar */
-        header {
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            background: rgba(246, 243, 236, 0.92);
-            backdrop-filter: blur(12px);
-            border-bottom: 1px solid var(--line);
-        }
-
-        .wrap {
-            max-width: 1080px;
-            margin: 0 auto;
-            padding: 0 22px;
-        }
-
-        .nav {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            min-height: 78px;
-            gap: 16px;
-        }
-
-        .brand {
-            display: flex;
-            align-items: center;
-            gap: 14px;
-            text-decoration: none;
-            color: var(--ink);
-        }
-
-        .brand img {
-            height: 52px;
-            width: auto;
-            border-radius: 8px;
-            object-fit: contain;
-        }
-
-        .brand-name {
-            font-family: 'Cormorant Garamond', serif;
-            font-size: 22px;
-            font-weight: 700;
-            letter-spacing: 0.4px;
-            line-height: 1.05;
-        }
-
-        .brand-sub {
-            font-size: 11px;
-            font-weight: 600;
-            letter-spacing: 1.6px;
-            text-transform: uppercase;
-            color: var(--gold-deep);
-            margin-top: 3px;
-        }
-
-        .nav-links {
-            display: none;
-            gap: 26px;
-        }
-
-        .nav-links a {
-            text-decoration: none;
-            color: var(--ink-soft);
-            font-size: 13.5px;
-            font-weight: 600;
-            transition: color 0.2s ease;
-        }
-
-        .nav-links a:hover {
-            color: var(--ink);
-        }
-
-        @media (min-width: 768px) {
-            .nav-links {
-                display: flex;
-            }
-        }
-
-        /* Açılış Sahnesi */
-        .masthead {
-            background: var(--ink);
-            color: var(--paper);
-            padding: 86px 0 78px;
-            border-bottom: 1px solid rgba(197, 160, 89, 0.35);
-        }
-
-        .masthead-grid {
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 40px;
-            align-items: end;
-        }
-
-        @media (min-width: 900px) {
-            .masthead-grid {
-                grid-template-columns: 1.45fr 0.85fr;
-            }
-        }
-
-        .eyebrow {
-            font-size: 11.5px;
-            letter-spacing: 2.2px;
-            text-transform: uppercase;
-            color: var(--gold);
-            font-weight: 700;
-            margin-bottom: 16px;
-        }
-
-        h1.display {
-            font-family: 'Cormorant Garamond', serif;
-            font-size: clamp(40px, 6.2vw, 66px);
-            font-weight: 700;
-            line-height: 1.03;
-            letter-spacing: -0.5px;
-            margin-bottom: 20px;
-        }
-
-        h1.display em {
-            font-style: italic;
-            color: var(--gold);
-        }
-
-        .lead {
-            color: #CBD5E1;
-            font-size: 16px;
-            max-width: 560px;
-        }
-
-        .index-box {
-            border-left: 1px solid rgba(197, 160, 89, 0.45);
-            padding-left: 24px;
-            display: grid;
-            gap: 14px;
-        }
-
-        .index-row {
-            display: flex;
-            justify-content: space-between;
-            gap: 16px;
-            font-size: 13.5px;
-            padding-bottom: 10px;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-        }
-
-        .index-row:last-child {
-            border-bottom: none;
-            padding-bottom: 0;
-        }
-
-        .index-row span {
-            color: #94A3B8;
-        }
-
-        .index-row strong {
-            color: var(--paper);
-            font-weight: 600;
-            text-align: right;
-        }
-
-        /* Bölümler */
-        section {
-            padding: 76px 0;
-            border-bottom: 1px solid var(--line);
-        }
-
-        .sec-head {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: space-between;
-            align-items: baseline;
-            gap: 12px;
-            margin-bottom: 36px;
-        }
-
-        .sec-num {
-            font-size: 12px;
-            font-weight: 700;
-            letter-spacing: 2px;
-            color: var(--gold-deep);
-            text-transform: uppercase;
-        }
-
-        h2.sec-title {
-            font-family: 'Cormorant Garamond', serif;
-            font-size: clamp(30px, 4vw, 40px);
-            font-weight: 700;
-            line-height: 1.1;
-        }
-
-        /* Markalar (İki Sütunlu Editoryal Satır) */
-        .ventures {
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 24px;
-        }
-
-        @media (min-width: 768px) {
-            .ventures {
-                grid-template-columns: 1fr 1fr;
-            }
-        }
-
-        .venture {
-            background: var(--surface);
-            border: 1px solid var(--line);
-            border-radius: 14px;
-            padding: 34px 30px;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            gap: 26px;
-            transition: border-color 0.25s ease, transform 0.25s ease;
-        }
-
-        .venture:hover {
-            border-color: var(--gold);
-            transform: translateY(-3px);
-        }
-
-        .venture-tag {
-            font-size: 11px;
-            letter-spacing: 1.6px;
-            text-transform: uppercase;
-            font-weight: 700;
-            color: var(--gold-deep);
-            margin-bottom: 10px;
-        }
-
-        .venture h3 {
-            font-family: 'Cormorant Garamond', serif;
-            font-size: 32px;
-            font-weight: 700;
-            margin-bottom: 10px;
-        }
-
-        .venture p {
-            color: var(--ink-soft);
-            font-size: 14.5px;
-        }
-
-        .venture-link {
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            text-decoration: none;
-            color: var(--ink);
-            font-weight: 700;
-            font-size: 13.5px;
-            border-bottom: 1.5px solid var(--gold);
-            padding-bottom: 6px;
-            width: fit-content;
-        }
-
-        .venture-link:hover {
-            color: var(--gold-deep);
-        }
-
-        /* Pratik Alanlar (Numaralı Şerit) */
-        .pillars {
-            display: grid;
-            grid-template-columns: 1fr;
-            border-top: 1px solid var(--line);
-        }
-
-        @media (min-width: 768px) {
-            .pillars {
-                grid-template-columns: repeat(3, 1fr);
-            }
-        }
-
-        .pillar {
-            padding: 28px 24px 28px 0;
-            border-bottom: 1px solid var(--line);
-        }
-
-        @media (min-width: 768px) {
-            .pillar {
-                padding: 28px;
-                border-right: 1px solid var(--line);
-            }
-            .pillar:last-child {
-                border-right: none;
-            }
-        }
-
-        .pillar-no {
-            font-family: 'Cormorant Garamond', serif;
-            font-size: 28px;
-            color: var(--gold-deep);
-            font-weight: 700;
-            line-height: 1;
-            margin-bottom: 10px;
-        }
-
-        .pillar h3 {
-            font-size: 16px;
-            font-weight: 700;
-            margin-bottom: 6px;
-        }
-
-        .pillar p {
-            font-size: 14px;
-            color: var(--ink-soft);
-        }
-
-        /* Hakkımda */
-        .about-grid {
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 36px;
-        }
-
-        @media (min-width: 900px) {
-            .about-grid {
-                grid-template-columns: 1.5fr 0.9fr;
-                gap: 48px;
-            }
-        }
-
-        .about-prose p {
-            font-size: 16px;
-            color: var(--ink);
-            margin-bottom: 18px;
-        }
-
-        .disclaimer {
-            margin-top: 24px;
-            padding: 18px 20px;
-            background: var(--surface);
-            border: 1px solid var(--line);
-            border-left: 3px solid var(--gold);
-            border-radius: 0 10px 10px 0;
-            font-size: 13.5px;
-            color: var(--ink-soft);
-        }
-
-        .specs {
-            background: var(--surface);
-            border: 1px solid var(--line);
-            border-radius: 14px;
-            padding: 24px;
-            align-self: start;
-        }
-
-        .spec {
-            padding: 13px 0;
-            border-bottom: 1px solid var(--line);
-        }
-
-        .spec:last-child {
-            border-bottom: none;
-            padding-bottom: 0;
-        }
-
-        .spec span {
-            display: block;
-            font-size: 11px;
-            text-transform: uppercase;
-            letter-spacing: 1.2px;
-            color: var(--ink-soft);
-            font-weight: 600;
-        }
-
-        .spec strong {
-            font-size: 14.5px;
-            color: var(--ink);
-        }
-
-        /* İletişim */
-        .contact-list {
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 16px;
-        }
-
-        @media (min-width: 768px) {
-            .contact-list {
-                grid-template-columns: repeat(3, 1fr);
-            }
-        }
-
-        .contact-item {
-            background: var(--surface);
-            border: 1px solid var(--line);
-            border-radius: 12px;
-            padding: 22px;
-            text-decoration: none;
-            color: var(--ink);
-            display: flex;
-            align-items: center;
-            gap: 16px;
-            transition: border-color 0.2s ease;
-        }
-
-        .contact-item:hover {
-            border-color: var(--gold);
-        }
-
-        .contact-item i {
-            font-size: 20px;
-            color: var(--gold-deep);
-        }
-
-        .contact-item span {
-            display: block;
-            font-size: 11.5px;
-            color: var(--ink-soft);
-            font-weight: 600;
-        }
-
-        .contact-item strong {
-            font-size: 14.5px;
-            word-break: break-word;
-        }
-
-        /* Altbilgi */
-        footer {
-            background: var(--ink);
-            color: #94A3B8;
-            padding: 44px 0;
-            font-size: 13px;
-        }
-
-        .foot-inner {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: space-between;
-            align-items: center;
-            gap: 16px;
-        }
-
-        .wa-fab {
-            position: fixed;
-            right: 20px;
-            bottom: 20px;
-            width: 54px;
-            height: 54px;
-            border-radius: 50%;
-            background: var(--whatsapp);
-            color: #fff;
-            display: grid;
-            place-items: center;
-            font-size: 26px;
-            text-decoration: none;
-            box-shadow: 0 10px 24px rgba(15, 23, 42, 0.22);
-            z-index: 99;
-        }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mehmet Mesut Yılmaz</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <style>
+    :root {
+      --bg: #0b0f14;
+      --panel: #121821;
+      --text: #f3f6fa;
+      --muted: #9aa7b8;
+      --line: rgba(255,255,255,0.10);
+      --gold: #d4af63;
+      --wa: #25d366;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Manrope", sans-serif;
+      line-height: 1.65;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 960px; margin: 0 auto; padding: 0 20px; }
+
+    header {
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(11,15,20,0.86);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav {
+      height: 70px;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand img { width: 42px; height: 42px; border-radius: 10px; object-fit: cover; }
+    .brand strong { font-size: 15px; font-weight: 700; letter-spacing: -0.2px; }
+    .menu { display: none; gap: 22px; font-size: 14px; color: var(--muted); }
+    .menu a:hover { color: var(--text); }
+    @media (min-width: 700px) { .menu { display: flex; } }
+
+    .hero {
+      padding: 88px 0 64px;
+      border-bottom: 1px solid var(--line);
+    }
+    .kicker {
+      color: var(--gold);
+      font-size: 12px; font-weight: 700;
+      letter-spacing: 2px; text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+    .hero h1 {
+      font-size: clamp(34px, 6vw, 56px);
+      font-weight: 800; line-height: 1.08; letter-spacing: -1.2px;
+      max-width: 720px;
+    }
+    .hero p {
+      margin-top: 18px; color: var(--muted); font-size: 16px; max-width: 560px;
+    }
+    .hero-actions { margin-top: 28px; display: flex; gap: 12px; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 12px 18px; border-radius: 10px; font-size: 14px; font-weight: 700;
+      border: 1px solid var(--line);
+    }
+    .btn-gold { background: var(--gold); color: #0b0f14; border-color: transparent; }
+    .btn-ghost { background: transparent; color: var(--text); }
+
+    section { padding: 68px 0; border-bottom: 1px solid var(--line); }
+    .sec-title { font-size: 13px; text-transform: uppercase; letter-spacing: 1.8px; color: var(--gold); margin-bottom: 24px; font-weight: 700; }
+
+    .rows { display: grid; gap: 14px; }
+    .row {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 24px;
+      display: flex; flex-direction: column; gap: 14px;
+    }
+    @media (min-width: 700px) {
+      .row { flex-direction: row; align-items: center; justify-content: space-between; }
+    }
+    .row h2 { font-size: 20px; font-weight: 700; }
+    .row p { color: var(--muted); font-size: 14px; margin-top: 4px; max-width: 560px; }
+    .row-link {
+      color: var(--gold); font-size: 14px; font-weight: 700;
+      display: inline-flex; align-items: center; gap: 8px; white-space: nowrap;
+    }
+
+    .about p { font-size: 16px; color: #dbe3ee; max-width: 760px; }
+    .about p + p { margin-top: 14px; }
+    .note {
+      margin-top: 22px; padding: 14px 16px;
+      background: var(--panel); border-left: 3px solid var(--gold); border-radius: 8px;
+      color: var(--muted); font-size: 13px; max-width: 760px;
+    }
+
+    .contacts { display: grid; grid-template-columns: 1fr; gap: 12px; }
+    @media (min-width: 700px) { .contacts { grid-template-columns: repeat(3, 1fr); } }
+    .contact {
+      background: var(--panel); border: 1px solid var(--line); border-radius: 12px;
+      padding: 18px; display: flex; align-items: center; gap: 12px;
+    }
+    .contact i { color: var(--gold); font-size: 18px; }
+    .contact span { display: block; font-size: 12px; color: var(--muted); }
+    .contact strong { font-size: 14px; }
+
+    footer { padding: 32px 0; color: var(--muted); font-size: 13px; }
+    .foot { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+
+    .wa {
+      position: fixed; right: 18px; bottom: 18px;
+      width: 52px; height: 52px; border-radius: 50%;
+      background: var(--wa); color: #fff;
+      display: grid; place-items: center; font-size: 25px;
+      box-shadow: 0 10px 24px rgba(0,0,0,0.35);
+    }
+  </style>
 </head>
 <body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#">
+        <img src="icon.jpg" alt="Logo" />
+        <strong>Mehmet Mesut Yılmaz</strong>
+      </a>
+      <nav class="menu">
+        <a href="#projeler">Projeler</a>
+        <a href="#hakkimda">Hakkımda</a>
+        <a href="#iletisim">İletişim</a>
+      </nav>
+    </div>
+  </header>
 
-    <header>
-        <div class="wrap nav">
-            <a href="#" class="brand">
-                <img src="icon.jpg" alt="Mehmet Mesut Yılmaz">
-                <div>
-                    <div class="brand-name">Mehmet Mesut Yılmaz</div>
-                    <div class="brand-sub">Kurgusal Marka Laboratuvarı</div>
-                </div>
-            </a>
-            <nav class="nav-links" aria-label="Sayfa menüsü">
-                <a href="#markalar">Markalar</a>
-                <a href="#atolye">Atölye</a>
-                <a href="#hakkimda">Hakkımda</a>
-                <a href="#iletisim">İletişim</a>
-            </nav>
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="kicker">Marka · Logo · Ön Araştırma</div>
+        <h1>Sade fikirler, net kimlikler.</h1>
+        <p>Yerel üretimden doğan markalar, logo ve yapay zekâ denemeleri, kişisel vaka notları.</p>
+        <div class="hero-actions">
+          <a class="btn btn-gold" href="#projeler">Projeler</a>
+          <a class="btn btn-ghost" href="#iletisim">İletişim</a>
         </div>
-    </header>
+      </div>
+    </section>
 
-    <section class="masthead">
-        <div class="wrap masthead-grid">
+    <section id="projeler">
+      <div class="container">
+        <div class="sec-title">Projeler</div>
+        <div class="rows">
+          <a class="row" href="https://kayisidukkani.com.tr" target="_blank" rel="noopener">
             <div>
-                <div class="eyebrow">Bir Fikrin İzinde · Kişisel Arşiv</div>
-                <h1 class="display">Toprağın hafızası,<br><em>kurgunun</em> biçimi.</h1>
-                <p class="lead">Yerel üretimi, marka kimliği kurgusunu ve görsel denemeleri tek bir monografide toplayan kişisel çalışma alanı.</p>
+              <h2>Kayısı Dükkanı</h2>
+              <p>Malatya gün kurusu kayısı ve yöresel ürün vitrini.</p>
             </div>
-            <div class="index-box">
-                <div class="index-row"><span>Köken</span><strong>Malatya</strong></div>
-                <div class="index-row"><span>Eğitim</span><strong>İşletme · EEM (Ara)</strong></div>
-                <div class="index-row"><span>Odak</span><strong>Marka, Logo &amp; AI</strong></div>
-                <div class="index-row"><span>Yayın</span><strong>kayisidukkani · kokzeytin</strong></div>
+            <span class="row-link">Siteye Git <i class="fa-solid fa-arrow-right"></i></span>
+          </a>
+          <a class="row" href="https://kokzeytin.com.tr" target="_blank" rel="noopener">
+            <div>
+              <h2>Kök Zeytin</h2>
+              <p>Geleneksel hasat zeytin ve zeytinyağı çalışması.</p>
             </div>
+            <span class="row-link">Siteye Git <i class="fa-solid fa-arrow-right"></i></span>
+          </a>
         </div>
-    </section>
-
-    <section id="markalar">
-        <div class="wrap">
-            <div class="sec-head">
-                <div>
-                    <div class="sec-num">01 / Markalar</div>
-                    <h2 class="sec-title">Yayındaki Vitrinler</h2>
-                </div>
-            </div>
-            <div class="ventures">
-                <article class="venture">
-                    <div>
-                        <div class="venture-tag">Malatya · Yöresel</div>
-                        <h3>Kayısı Dükkanı</h3>
-                        <p>Gün kurusu kayısı ve yöresel lezzetler için kurgulanan dijital vitrin.</p>
-                    </div>
-                    <a href="https://kayisidukkani.com.tr" class="venture-link" target="_blank" rel="noopener">
-                        kayisidukkani.com.tr <i class="fa-solid fa-arrow-up-right-from-square"></i>
-                    </a>
-                </article>
-                <article class="venture">
-                    <div>
-                        <div class="venture-tag">Hasat · Zeytin &amp; Yağ</div>
-                        <h3>Kök Zeytin</h3>
-                        <p>Geleneksel hasat çizgisinde zeytin ve zeytinyağı marka çalışması.</p>
-                    </div>
-                    <a href="https://kokzeytin.com.tr" class="venture-link" target="_blank" rel="noopener">
-                        kokzeytin.com.tr <i class="fa-solid fa-arrow-up-right-from-square"></i>
-                    </a>
-                </article>
-            </div>
-        </div>
-    </section>
-
-    <section id="atolye">
-        <div class="wrap">
-            <div class="sec-head">
-                <div>
-                    <div class="sec-num">02 / Atölye</div>
-                    <h2 class="sec-title">Hobi &amp; Araştırma Ekseni</h2>
-                </div>
-            </div>
-            <div class="pillars">
-                <div class="pillar">
-                    <div class="pillar-no">I</div>
-                    <h3>Ön Araştırma</h3>
-                    <p>Açık kaynak taramaları, isim çakışma sezgi notları ve sınıf mantığı.</p>
-                </div>
-                <div class="pillar">
-                    <div class="pillar-no">II</div>
-                    <h3>Logo &amp; Kimlik</h3>
-                    <p>Amblem oranı, tipografi dengesi ve ambalaj yüzey uyumu.</p>
-                </div>
-                <div class="pillar">
-                    <div class="pillar-no">III</div>
-                    <h3>Üretken Yapay Zekâ</h3>
-                    <p>Kavram eskizleri, sahne kurguları ve hızlı yön elemesi.</p>
-                </div>
-            </div>
-        </div>
+      </div>
     </section>
 
     <section id="hakkimda">
-        <div class="wrap">
-            <div class="sec-head">
-                <div>
-                    <div class="sec-num">03 / Hakkımda</div>
-                    <h2 class="sec-title">Kısa Portre</h2>
-                </div>
-            </div>
-            <div class="about-grid">
-                <div class="about-prose">
-                    <p>Malatyalı, evli ve iki çocuk babasıyım; bir kamu kurumunda çalışıyorum. İşletme lisans mezunuyum, elektrik-elektronik mühendisliği eğitimime ise şimdilik kısa bir ara vermiş durumdayım.</p>
-                    <p>Boş zamanlarımda fikirleri somut bir kimliğe dönüştürmeyi seviyorum. Marka ve patent ön araştırması, logo tasarımı, marka kimliği kurgusu ve üretken yapay zekâ araçları en çok keyif aldığım uğraşlar. Bu siteyi de dağınık duran denemelerimi, yöntem notlarımı ve kendi projelerimde edindiğim deneyimleri tek çatı altında toplamak için kurdum.</p>
-                    <div class="disclaimer">
-                        <strong>Not:</strong> Burada paylaşılanlar tamamen kişisel merak, hobi ve araştırma ürünüdür. Resmi marka/patent vekilliği ya da hukuki danışmanlık niteliği taşımaz; tescil ve başvuru süreçleri doğrudan ilgilisi veya yetkili vekiller aracılığıyla yürütülmelidir.
-                    </div>
-                </div>
-                <aside class="specs">
-                    <div class="spec"><span>Memleket</span><strong>Malatya</strong></div>
-                    <div class="spec"><span>Aile</span><strong>Evli, iki çocuk babası</strong></div>
-                    <div class="spec"><span>Çalışma</span><strong>Kamu kurumu çalışanı</strong></div>
-                    <div class="spec"><span>Akademik</span><strong>İşletme lisans · Elektrik-Elektronik (ara)</strong></div>
-                </aside>
-            </div>
-        </div>
+      <div class="container about">
+        <div class="sec-title">Hakkımda</div>
+        <p>Malatyalı, evli ve iki çocuk babasıyım; bir kamu kurumunda çalışıyorum. İşletme lisans mezunuyum, elektrik-elektronik mühendisliği eğitimime ise şimdilik kısa bir ara vermiş durumdayım.</p>
+        <p>Boş zamanlarımda fikirleri somut bir kimliğe dönüştürmeyi seviyorum. Marka ve patent ön araştırması, logo tasarımı, marka kimliği kurgusu ve üretken yapay zekâ araçları en çok keyif aldığım uğraşlar. Bu siteyi de dağınık duran denemelerimi, yöntem notlarımı ve kendi projelerimde edindiğim deneyimleri tek çatı altında toplamak için kurdum.</p>
+        <div class="note">Not: Burada paylaşılanlar kişisel merak ve araştırma amaçlıdır; resmi vekillik veya hukuki danışmanlık niteliği taşımaz.</div>
+      </div>
     </section>
 
     <section id="iletisim">
-        <div class="wrap">
-            <div class="sec-head">
-                <div>
-                    <div class="sec-num">04 / İletişim</div>
-                    <h2 class="sec-title">Doğrudan Kanallar</h2>
-                </div>
-            </div>
-            <div class="contact-list">
-                <a href="tel:+905062351787" class="contact-item">
-                    <i class="fa-solid fa-phone"></i>
-                    <div><span>Telefon</span><strong>0506 235 17 87</strong></div>
-                </a>
-                <a href="https://wa.me/905062351787" class="contact-item" target="_blank" rel="noopener">
-                    <i class="fa-brands fa-whatsapp"></i>
-                    <div><span>WhatsApp</span><strong>Mesaj Gönder</strong></div>
-                </a>
-                <a href="mailto:mesut44mmy@gmail.com" class="contact-item">
-                    <i class="fa-solid fa-envelope"></i>
-                    <div><span>E-Posta</span><strong>mesut44mmy@gmail.com</strong></div>
-                </a>
-            </div>
+      <div class="container">
+        <div class="sec-title">İletişim</div>
+        <div class="contacts">
+          <a class="contact" href="tel:+905062351787">
+            <i class="fa-solid fa-phone"></i>
+            <div><span>Telefon</span><strong>0506 235 17 87</strong></div>
+          </a>
+          <a class="contact" href="https://wa.me/905062351787" target="_blank" rel="noopener">
+            <i class="fa-brands fa-whatsapp"></i>
+            <div><span>WhatsApp</span><strong>Mesaj Gönder</strong></div>
+          </a>
+          <a class="contact" href="mailto:mesut44mmy@gmail.com">
+            <i class="fa-solid fa-envelope"></i>
+            <div><span>E-Posta</span><strong>mesut44mmy@gmail.com</strong></div>
+          </a>
         </div>
+      </div>
     </section>
+  </main>
 
-    <footer>
-        <div class="wrap foot-inner">
-            <span>© 2026 mehmetmesutyilmaz.com.tr</span>
-            <span>Kurgusal Marka Laboratuvarı · Kişisel Arşiv</span>
-        </div>
-    </footer>
+  <footer>
+    <div class="container foot">
+      <span>© 2026 mehmetmesutyilmaz.com.tr</span>
+      <span>Kişisel vitrin</span>
+    </div>
+  </footer>
 
-    <a href="https://wa.me/905062351787" class="wa-fab" target="_blank" rel="noopener" aria-label="WhatsApp">
-        <i class="fa-brands fa-whatsapp"></i>
-    </a>
-
+  <a class="wa" href="https://wa.me/905062351787" target="_blank" rel="noopener" aria-label="WhatsApp">
+    <i class="fa-brands fa-whatsapp"></i>
+  </a>
 </body>
 </html>
