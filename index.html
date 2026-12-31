@@ -1,527 +1,142 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="tr">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Mehmet Mesut Yılmaz</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #0c0f0d;
-      --card: rgba(21, 27, 23, 0.88);
-      --card-2: #1c241f;
-      --text: #f0f3f0;
-      --muted: #9aa79f;
-      --gold: #d49642;
-      --gold-soft: rgba(212, 150, 66, 0.16);
-      --line: rgba(255, 255, 255, 0.08);
+      --bg: #0f1115;
+      --card: #181c24;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --gold: #d4a359;
+      --border: #2a303c;
     }
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
-      background:
-        radial-gradient(circle at 18% 0%, rgba(212, 150, 66, 0.12), transparent 36%),
-        radial-gradient(circle at 85% 15%, rgba(56, 92, 70, 0.18), transparent 40%),
-        var(--bg);
+      font-family: system-ui, -apple-system, sans-serif;
+      background: var(--bg);
       color: var(--text);
-      padding: 24px 14px 56px;
-      min-height: 100vh;
-    }
-    .wrap { max-width: 960px; margin: 0 auto; }
-
-    .hero {
-      position: relative;
-      overflow: hidden;
-      background: linear-gradient(145deg, rgba(26, 33, 28, 0.96), rgba(14, 18, 16, 0.96));
-      border: 1px solid var(--line);
-      border-radius: 26px;
-      padding: 28px;
-      margin-bottom: 18px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.38);
-    }
-    .hero::after {
-      content: "";
-      position: absolute;
-      inset: 0 0 auto 0;
-      height: 1px;
-      background: linear-gradient(90deg, transparent, rgba(212, 150, 66, 0.65), transparent);
-    }
-    .hero-top {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 16px;
-    }
-    .tag {
-      display: inline-block;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.12em;
-      color: var(--gold);
-      background: var(--gold-soft);
-      border: 1px solid rgba(212, 150, 66, 0.35);
-      padding: 5px 12px;
-      border-radius: 999px;
-      margin-bottom: 12px;
-    }
-    h1 {
-      margin: 0 0 10px;
-      font-family: "Playfair Display", Georgia, serif;
-      font-size: clamp(28px, 4.4vw, 42px);
-      font-weight: 700;
-      letter-spacing: -0.01em;
-    }
-    .lead {
-      margin: 0;
-      color: var(--muted);
-      line-height: 1.65;
-      max-width: 58ch;
-      font-size: 15px;
-    }
-
-    .song-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      border: 1px solid rgba(212, 150, 66, 0.5);
-      background: linear-gradient(135deg, #e0a655, #b87c2d);
-      color: #12100b;
-      font-weight: 700;
-      font-size: 14px;
-      padding: 12px 18px;
-      border-radius: 999px;
-      cursor: pointer;
-      box-shadow: 0 10px 26px rgba(212, 150, 66, 0.25);
-      transition: transform 0.15s ease, box-shadow 0.15s ease;
-    }
-    .song-btn:hover { transform: translateY(-1px); box-shadow: 0 14px 30px rgba(212, 150, 66, 0.34); }
-    .song-btn.playing {
-      background: var(--card-2);
-      color: var(--gold);
-      border-color: var(--gold);
-      box-shadow: 0 0 0 3px rgba(212, 150, 66, 0.16);
-    }
-
-    .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
-    .btn {
-      text-decoration: none;
-      border-radius: 12px;
-      padding: 11px 16px;
-      font-size: 14px;
-      font-weight: 600;
-      border: 1px solid var(--line);
-      color: var(--text);
-      background: var(--card-2);
-      cursor: pointer;
-      transition: border-color 0.15s ease, background 0.15s ease;
-    }
-    .btn:hover { border-color: rgba(212, 150, 66, 0.5); }
-    .btn.primary {
-      background: var(--gold);
-      color: #111;
-      border-color: transparent;
-      font-weight: 700;
-    }
-
-    .tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 14px;
-    }
-    .tab {
-      background: var(--card);
-      color: var(--muted);
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      padding: 11px 16px;
-      font-size: 14px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-    .tab:hover { color: var(--text); border-color: rgba(255,255,255,0.18); }
-    .tab.active {
-      background: var(--card-2);
-      color: var(--gold);
-      border-color: rgba(212, 150, 66, 0.6);
-    }
-
-    .panel {
-      display: none;
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: 22px;
-      padding: 22px;
-      backdrop-filter: blur(8px);
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.25);
-    }
-    .panel.active { display: block; }
-    .panel h2 {
-      margin: 0 0 6px;
-      font-size: 18px;
-      font-weight: 700;
-    }
-    .sub {
-      margin: 0 0 14px;
-      color: var(--muted);
-      font-size: 13.5px;
       line-height: 1.5;
     }
-
-    .row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
-    input, select, textarea {
-      flex: 1 1 200px;
-      padding: 12px 14px;
-      border-radius: 12px;
-      border: 1px solid var(--line);
-      background: #0c0f0d;
+    .wrap {
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 32px 18px 64px;
+    }
+    h1 { margin: 0 0 8px; font-size: 28px; }
+    .sub { color: var(--muted); margin: 0 0 28px; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+    }
+    .card h2 { margin: 0 0 6px; font-size: 18px; color: var(--gold); }
+    .card p { margin: 0 0 12px; color: var(--muted); font-size: 14px; }
+    .card a { color: var(--text); text-decoration: none; font-weight: 600; font-size: 14px; }
+    .ai-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+    }
+    .ai-box h2 { margin: 0 0 10px; font-size: 20px; }
+    textarea {
+      width: 100%;
+      min-height: 92px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #10131a;
       color: var(--text);
-      font-size: 14px;
-      font-family: inherit;
-      outline: none;
+      padding: 12px;
+      font-size: 15px;
+      resize: vertical;
     }
-    input:focus, select:focus, textarea:focus {
-      border-color: rgba(212, 150, 66, 0.65);
+    button {
+      margin-top: 10px;
+      background: var(--gold);
+      color: #111;
+      border: 0;
+      border-radius: 10px;
+      padding: 11px 18px;
+      font-weight: 700;
+      cursor: pointer;
     }
-
-    .ai-status {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      font-size: 12px;
-      color: var(--muted);
-      margin-bottom: 10px;
-    }
-    .dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 999px;
-      background: #d49642;
-      box-shadow: 0 0 8px #d49642;
-    }
+    button:disabled { opacity: 0.6; cursor: not-allowed; }
     .out {
       margin-top: 14px;
-      padding: 16px;
-      border-radius: 14px;
-      background: #0b0e0c;
-      border: 1px solid var(--line);
+      padding: 14px;
+      border-radius: 10px;
+      background: #10131a;
+      border: 1px solid var(--border);
       white-space: pre-wrap;
-      line-height: 1.65;
-      min-height: 92px;
-      font-size: 14px;
-      color: #e6ece7;
+      min-height: 52px;
     }
-
-    .logo-stage {
-      margin-top: 14px;
-      display: grid;
-      place-items: center;
-      min-height: 220px;
-      border-radius: 16px;
-      border: 1px dashed rgba(255,255,255,0.16);
-      background: #0b0e0c;
-      padding: 16px;
-    }
-
-    .game-head {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 10px;
-    }
-    .stats { font-size: 14px; color: var(--muted); }
-    .stats strong { color: var(--text); }
-    .game-area {
-      position: relative;
-      height: 300px;
-      border-radius: 16px;
-      border: 1px solid var(--line);
-      background: radial-gradient(circle at center, #141a16 0%, #0b0e0c 100%);
-      overflow: hidden;
-      margin-top: 12px;
-      touch-action: manipulation;
-    }
-
-    .foot {
-      margin-top: 22px;
-      padding: 15px 20px;
-      border-radius: 16px;
-      border: 1px solid var(--line);
-      background: rgba(21, 27, 23, 0.72);
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 10px;
-      font-size: 13px;
-      color: var(--muted);
-    }
-    .foot a { color: var(--gold); text-decoration: none; font-weight: 600; }
-    .foot a:hover { text-decoration: underline; }
   </style>
 </head>
 <body>
   <div class="wrap">
-    <section class="hero">
-      <div class="hero-top">
-        <div>
-          <div class="tag">KİŞİSEL ATÖLYE</div>
-          <h1>Mehmet Mesut Yılmaz</h1>
-          <p class="lead">
-            Üretim disiplini, saha notları, fikir denemeleri ve küçük araçların bir arada durduğu kişisel alan.
-          </p>
-        </div>
-        <button class="song-btn" type="button" id="songBtn" aria-pressed="false">
-          <span id="songIcon">▶</span>
-          <span id="songLabel">Benim Şarkım</span>
-        </button>
-      </div>
-      <div class="actions">
-        <a class="btn primary" href="https://wa.me/905062351787" target="_blank" rel="noopener">WhatsApp</a>
-        <a class="btn" href="mailto:mesut44mmy@gmail.com">E-posta</a>
-      </div>
-      <audio id="songAudio" src="muzik1.mp3" preload="metadata"></audio>
-    </section>
+    <h1>Mehmet Mesut Yılmaz</h1>
+    <p class="sub">Marka laboratuvarı ve dijital vitrin</p>
 
-    <div class="tabs" role="tablist">
-      <button class="tab active" data-tab="ai">Yapay Zekâ Masası</button>
-      <button class="tab" data-tab="logo">Logo Atölyesi</button>
-      <button class="tab" data-tab="game">Bronz Mühür</button>
+    <div class="grid">
+      <div class="card">
+        <h2>Kayısı Dükkanı</h2>
+        <p>Malatya köy bahçesinden doğal kayısı ve yöresel ürünler.</p>
+        <a href="https://kayisidukkani.com.tr" target="_blank" rel="noopener">kayisidukkani.com.tr →</a>
+      </div>
+      <div class="card">
+        <h2>Kök Zeytin</h2>
+        <p>Edincik zeytinyağı, sele zeytin ve doğal lezzetler.</p>
+        <a href="https://kokzeytin.com.tr" target="_blank" rel="noopener">kokzeytin.com.tr →</a>
+      </div>
     </div>
 
-    <section id="ai" class="panel active">
-      <div class="ai-status"><span class="dot" id="aiDot"></span><span id="aiStatusText">Worker bağlantısı aktif (cold-firefly)</span></div>
+    <div class="ai-box">
       <h2>Yapay Zekâ Masası</h2>
-      <p class="sub">Fikir, metin, marka başlığı veya soru yaz. İstek doğrudan Cloudflare Worker’a gönderilir.</p>
-      <form id="aiForm" class="row">
-        <input id="aiInput" type="text" placeholder="Örn: Zeytinyağı markası için 3 kısa slogan yaz..." required />
-        <button class="btn primary" type="submit" id="aiSendBtn">Gönder</button>
-      </form>
-      <div id="aiOut" class="out">Hazır. Bir soru yazıp Gönder’e basabilirsin.</div>
-    </section>
-
-    <section id="logo" class="panel">
-      <h2>Logo Atölyesi</h2>
-      <p class="sub">Hızlı SVG amblem taslağı oluştur, rengini ve çerçevesini seçip tek tıkla indir.</p>
-      <div class="row">
-        <input id="logoText" type="text" value="MMY" maxlength="12" placeholder="Harf veya kısa ad" />
-        <select id="logoShape">
-          <option value="circle">Daire Mühür</option>
-          <option value="shield">Kalkan Çerçeve</option>
-          <option value="rect">Keskin Kartuş</option>
-        </select>
-        <select id="logoTone">
-          <option value="#d49642">Bronz Altın</option>
-          <option value="#67b28f">Zeytin Yeşili</option>
-          <option value="#e5e7eb">Gümüş</option>
-        </select>
-        <button class="btn primary" type="button" id="dlSvg">SVG İndir</button>
-      </div>
-      <div class="logo-stage" id="logoStage"></div>
-    </section>
-
-    <section id="game" class="panel">
-      <div class="game-head">
-        <div>
-          <h2 style="margin-bottom:2px;">Bronz Mühür: Kombo Oyunu</h2>
-          <p class="sub" style="margin:0;">Altın mühre bas (+10 × kombo), kırmızı ✕ taşından kaç (-3s).</p>
-        </div>
-        <div class="stats">
-          Skor: <strong id="score">0</strong> ·
-          Kombo: <strong id="combo" style="color:var(--gold);">x1</strong> ·
-          Rekor: <strong id="bestScore">0</strong> ·
-          Süre: <strong id="timeLeft">30</strong>s
-        </div>
-      </div>
-      <div class="row" style="margin-top:0;">
-        <button class="btn primary" type="button" id="startGame">Oyunu Başlat</button>
-        <button class="btn" type="button" id="resetBest">Rekoru Sıfırla</button>
-      </div>
-      <div class="game-area" id="gameArea"></div>
-    </section>
-
-    <footer class="foot">
-      <span>mehmetmesutyilmaz.com.tr</span>
-      <span>
-        <a href="https://kayisidukkani.com.tr" target="_blank" rel="noopener">Kayısı Dükkanı</a> ·
-        <a href="https://kokzeytin.com.tr" target="_blank" rel="noopener">Kök Zeytin</a>
-      </span>
-    </footer>
+      <textarea id="aiInput" placeholder="Bir soru yazın..."></textarea>
+      <button id="aiBtn" type="button">Gönder</button>
+      <div id="aiOut" class="out">Cevap burada görünecek.</div>
+    </div>
   </div>
 
   <script>
-    const API_ENDPOINT = "https://cold-firefly-f063.mesut44mmy.workers.dev";
+    // BURAYA Cloudflare'deki mmy-ai Worker adresinizi yazın:
+    const WORKER_URL = "https://mmy-ai.mesut44mmy.workers.dev";
 
-    // Sekmeler
-    document.querySelectorAll(".tab").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".tab").forEach((b) => b.classList.remove("active"));
-        document.querySelectorAll(".panel").forEach((p) => p.classList.remove("active"));
-        btn.classList.add("active");
-        document.getElementById(btn.dataset.tab).classList.add("active");
-      });
-    });
+    const btn = document.getElementById("aiBtn");
+    const input = document.getElementById("aiInput");
+    const out = document.getElementById("aiOut");
 
-    // Benim Şarkım butonu
-    const songAudio = document.getElementById("songAudio");
-    const songBtn = document.getElementById("songBtn");
-    const songIcon = document.getElementById("songIcon");
-    const songLabel = document.getElementById("songLabel");
+    btn.addEventListener("click", async () => {
+      const message = input.value.trim();
+      if (!message) return;
 
-    songBtn.addEventListener("click", async () => {
-      if (songAudio.paused) {
-        try {
-          await songAudio.play();
-          songBtn.classList.add("playing");
-          songBtn.setAttribute("aria-pressed", "true");
-          songIcon.textContent = "❚❚";
-          songLabel.textContent = "Durdur";
-        } catch (_e) {
-          songIcon.textContent = "!";
-          songLabel.textContent = "Dosya Eksik";
-        }
-      } else {
-        songAudio.pause();
-        songBtn.classList.remove("playing");
-        songBtn.setAttribute("aria-pressed", "false");
-        songIcon.textContent = "▶";
-        songLabel.textContent = "Benim Şarkım";
-      }
-    });
+      btn.disabled = true;
+      out.textContent = "Yanıt bekleniyor...";
 
-    songAudio.addEventListener("ended", () => {
-      songBtn.classList.remove("playing");
-      songBtn.setAttribute("aria-pressed", "false");
-      songIcon.textContent = "▶";
-      songLabel.textContent = "Benim Şarkım";
-    });
-
-    // Yapay Zekâ Masası (Worker aktif)
-    const aiForm = document.getElementById("aiForm");
-    const aiInput = document.getElementById("aiInput");
-    const aiOut = document.getElementById("aiOut");
-    const aiSendBtn = document.getElementById("aiSendBtn");
-    const aiDot = document.getElementById("aiDot");
-    const aiStatusText = document.getElementById("aiStatusText");
-
-    aiForm.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const prompt = aiInput.value.trim();
-      if (!prompt) return;
-      aiSendBtn.disabled = true;
-      aiOut.textContent = "Yanıt bekleniyor...";
       try {
-        const res = await fetch(API_ENDPOINT, {
+        const res = await fetch(WORKER_URL, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ prompt })
+          body: JSON.stringify({ message })
         });
-        const text = await res.text();
-        let data = null;
-        try { data = JSON.parse(text); } catch (_err) {}
-        if (!res.ok) {
-          aiDot.style.background = "#e06c75";
-          aiDot.style.boxShadow = "0 0 8px #e06c75";
-          aiStatusText.textContent = "Worker yanıt hatası (" + res.status + ")";
-          aiOut.textContent = (data && (data.error || data.reply)) || text || "Sunucudan hata döndü.";
-        } else {
-          aiDot.style.background = "#67b28f";
-          aiDot.style.boxShadow = "0 0 8px #67b28f";
-          aiStatusText.textContent = "Canlı bağlantı çalışıyor";
-          aiOut.textContent = (data && (data.reply || data.response || data.text || data.output)) || text || "Boş yanıt döndü.";
-        }
-      } catch (_e) {
-        aiDot.style.background = "#e06c75";
-        aiDot.style.boxShadow = "0 0 8px #e06c75";
-        aiStatusText.textContent = "Worker ulaşılamıyor (CORS veya kapalı)";
-        aiOut.textContent = "Şu an Worker sunucusuna ulaşılamadı.\nİstek notu: \"" + prompt + "\"";
+        const data = await res.json();
+        out.textContent = data.reply || data.error || "Cevap alınamadı.";
+      } catch (err) {
+        out.textContent = "Bağlantı hatası: " + err.message;
       } finally {
-        aiSendBtn.disabled = false;
+        btn.disabled = false;
       }
-    });
-
-    // Logo Atölyesi
-    const logoText = document.getElementById("logoText");
-    const logoShape = document.getElementById("logoShape");
-    const logoTone = document.getElementById("logoTone");
-    const logoStage = document.getElementById("logoStage");
-    function renderLogo() {
-      const txt = (logoText.value || "MMY").slice(0, 12);
-      const tone = logoTone.value;
-      const shape = logoShape.value;
-      const frame = shape === "circle"
-        ? `<circle cx="90" cy="90" r="72" fill="none" stroke="${tone}" stroke-width="5"/>`
-        : shape === "shield"
-          ? `<path d="M90 16 L152 42 V96 C152 134 124 158 90 170 C56 158 28 134 28 96 V42 Z" fill="none" stroke="${tone}" stroke-width="5"/>`
-          : `<rect x="20" y="34" width="140" height="112" rx="16" fill="none" stroke="${tone}" stroke-width="5"/>`;
-      logoStage.innerHTML = `<svg id="svgLogo" xmlns="http://www.w3.org/2000/svg" width="190" height="190" viewBox="0 0 180 180">${frame}<text x="90" y="100" text-anchor="middle" fill="#eef2ee" font-size="${txt.length > 6 ? 20 : 34}" font-family="Georgia, serif" font-weight="700">${txt.replace(/[<>&]/g,"")}</text></svg>`;
-    }
-    [logoText, logoShape, logoTone].forEach((el) => el.addEventListener("input", renderLogo));
-    renderLogo();
-    document.getElementById("dlSvg").addEventListener("click", () => {
-      const blob = new Blob([document.getElementById("svgLogo").outerHTML], { type: "image/svg+xml" });
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
-      a.download = "logo.svg";
-      a.click();
-    });
-
-    // Bronz Mühür Oyunu
-    const gameArea = document.getElementById("gameArea");
-    const scoreEl = document.getElementById("score");
-    const comboEl = document.getElementById("combo");
-    const bestEl = document.getElementById("bestScore");
-    const timeEl = document.getElementById("timeLeft");
-    let score = 0, combo = 1, t = 30, timer = null, spawner = null, speed = 1100;
-    let best = Number(localStorage.getItem("mmy_best_score") || 0);
-    bestEl.textContent = best;
-
-    function clearGame() { clearInterval(timer); clearTimeout(spawner); gameArea.innerHTML = ""; }
-    function spawnNext() {
-      if (t <= 0) return;
-      gameArea.innerHTML = "";
-      const isTrap = Math.random() < 0.25;
-      const size = isTrap ? 48 : Math.max(40, 58 - Math.floor(score / 80) * 3);
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.style.cssText = `position:absolute;width:${size}px;height:${size}px;border-radius:999px;border:2px solid ${isTrap?"#f28b82":"#f3c77d"};background:${isTrap?"#7f2320":"#d49642"};color:${isTrap?"#fff":"#111"};font-weight:800;font-size:18px;cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,.35);left:${Math.max(8,Math.random()*(gameArea.clientWidth-size-16))}px;top:${Math.max(8,Math.random()*(gameArea.clientHeight-size-16))}px;`;
-      btn.textContent = isTrap ? "✕" : "✦";
-      btn.onclick = () => {
-        clearTimeout(spawner);
-        if (isTrap) { combo = 1; t = Math.max(0, t - 3); timeEl.textContent = t; }
-        else {
-          score += 10 * combo;
-          combo = Math.min(5, combo + 1);
-          scoreEl.textContent = score;
-          if (score > best) { best = score; localStorage.setItem("mmy_best_score", String(best)); bestEl.textContent = best; }
-          speed = Math.max(520, 1100 - Math.floor(score / 60) * 65);
-        }
-        comboEl.textContent = "x" + combo;
-        if (t > 0) spawnNext();
-      };
-      gameArea.appendChild(btn);
-      spawner = setTimeout(() => { if (!isTrap) { combo = 1; comboEl.textContent = "x1"; } spawnNext(); }, speed);
-    }
-    document.getElementById("startGame").addEventListener("click", () => {
-      clearGame(); score = 0; combo = 1; t = 30; speed = 1100;
-      scoreEl.textContent = "0"; comboEl.textContent = "x1"; timeEl.textContent = t;
-      spawnNext();
-      timer = setInterval(() => {
-        t -= 1; timeEl.textContent = Math.max(0, t);
-        if (t <= 0) {
-          clearGame();
-          gameArea.innerHTML = `<div style="display:grid;place-items:center;height:100%;color:var(--gold);font-weight:700;font-size:20px;">Oyun Bitti · Skor: ${score}</div>`;
-        }
-      }, 1000);
-    });
-    document.getElementById("resetBest").addEventListener("click", () => {
-      best = 0; localStorage.removeItem("mmy_best_score"); bestEl.textContent = "0";
     });
   </script>
 </body>
