@@ -7,103 +7,72 @@ export default {
     };
 
     if (request.method === "OPTIONS") {
-      return new Response(null, { status: 204, headers: corsHeaders });
+      return new Response(null, { headers: corsHeaders });
+    }
+
+    if (request.method === "GET") {
+      return new Response("Gemini Worker hazır ve çalışıyor!", {
+        headers: { ...corsHeaders, "Content-Type": "text/plain; charset=utf-8" },
+      });
     }
 
     if (request.method !== "POST") {
-      return new Response(
-        JSON.stringify({ error: "Yalnızca POST desteklenir." }),
-        {
-          status: 405,
-          headers: { ...corsHeaders, "Content-Type": "application/json" },
-        }
-      );
+      return new Response("Sadece POST isteği desteklenir.", { status: 405, headers: corsHeaders });
     }
 
     try {
-      let body;
-      try {
-        body = await request.json();
-      } catch {
+      const apiKey = env.GEMINI_API_KEY;
+      if (!apiKey) {
         return new Response(
-          JSON.stringify({ error: "Geçersiz JSON gövdesi." }),
-          {
-            status: 400,
-            headers: { ...corsHeaders, "Content-Type": "application/json" },
-          }
+          JSON.stringify({ error: "GEMINI_API_KEY bulunamadı. Worker ayarlarına Secret olarak ekleyin." }),
+          { status: 500, headers: { ...corsHeaders, "Content-Type": "application/json" } }
         );
       }
 
-      const prompt = body?.prompt;
-      if (!prompt || typeof prompt !== "string") {
+      const body = await request.json();
+      const userMessage = (body.message || body.prompt || "").trim();
+
+      if (!userMessage) {
         return new Response(
-          JSON.stringify({ error: "Soru metni gerekli." }),
-          {
-            status: 400,
-            headers: { ...corsHeaders, "Content-Type": "application/json" },
-          }
+          JSON.stringify({ error: "Mesaj boş olamaz." }),
+          { status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" } }
         );
       }
 
-      if (!env.GEMINI_API_KEY) {
-        return new Response(
-          JSON.stringify({ error: "GEMINI_API_KEY tanımlı değil." }),
-          {
-            status: 500,
-            headers: { ...corsHeaders, "Content-Type": "application/json" },
-          }
-        );
-      }
+      const model = "gemini-3.5-flash-lite";
+      const geminiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`;
 
-      const systemText =
-        "Sen mehmetmesutyilmaz.com.tr için çalışan yapay zekâ asistanısın. " +
-        "Kayısı Dükkanı (kayisidukkani.com.tr) ve Kök Zeytin (kokzeytin.com.tr) bağlamında " +
-        "kısa, net, Türkçe ve uygulanabilir marka/konsept yanıtları üret. Hukuki vekillik iddiasında bulunma.";
-
-      const apiUrl =
-        "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=" +
-        encodeURIComponent(env.GEMINI_API_KEY);
-
-      const upstream = await fetch(apiUrl, {
+      const geminiResponse = await fetch(geminiUrl, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          system_instruction: { parts: [{ text: systemText }] },
           contents: [
             {
-              role: "user",
-              parts: [{ text: prompt.slice(0, 1200) }],
+              parts: [{ text: userMessage }],
             },
           ],
         }),
       });
 
-      const data = await upstream.json();
-      if (!upstream.ok) {
+      const data = await geminiResponse.json();
+
+      if (!geminiResponse.ok) {
         return new Response(
-          JSON.stringify({
-            error: data?.error?.message || `Gemini HTTP ${upstream.status}`,
-          }),
-          {
-            status: 502,
-            headers: { ...corsHeaders, "Content-Type": "application/json" },
-          }
+          JSON.stringify({ error: data.error?.message || "Gemini API hatası", details: data }),
+          { status: geminiResponse.status, headers: { ...corsHeaders, "Content-Type": "application/json" } }
         );
       }
 
-      const reply =
-        data?.candidates?.[0]?.content?.parts?.[0]?.text || "Yanıt üretilemedi.";
+      const reply = data.candidates?.[0]?.content?.parts?.[0]?.text || "Cevap alınamadı.";
 
-      return new Response(JSON.stringify({ reply }), {
-        headers: { ...corsHeaders, "Content-Type": "application/json" },
-      });
+      return new Response(
+        JSON.stringify({ reply }),
+        { status: 200, headers: { ...corsHeaders, "Content-Type": "application/json" } }
+      );
     } catch (err) {
       return new Response(
-        JSON.stringify({ error: "Sunucu çağrısı başarısız.", detail: String(err) }),
-        {
-          status: 502,
-          headers: { ...corsHeaders, "Content-Type": "application/json" },
-        }
+        JSON.stringify({ error: "Sunucu hatası: " + err.message }),
+        { status: 500, headers: { ...corsHeaders, "Content-Type": "application/json" } }
       );
     }
   },
