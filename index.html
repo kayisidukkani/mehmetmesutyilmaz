@@ -5,96 +5,329 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Mehmet Mesut Yılmaz</title>
   <style>
-    :root { --bg: #0f1210; --card: #171c19; --text: #eef2ee; --muted: #a6b3aa; --accent: #d98a2b; --line: #2a332d; }
+    :root {
+      --bg: #0f1210;
+      --card: #161b18;
+      --card-2: #1d2420;
+      --text: #eef2ee;
+      --muted: #a4b1a8;
+      --gold: #d49642;
+      --line: #2a342e;
+    }
     * { box-sizing: border-box; }
-    body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); padding: 24px 16px; }
-    .wrap { max-width: 760px; margin: 0 auto; }
-    .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 20px; margin-bottom: 16px; }
-    h1 { margin: 0 0 6px; font-size: 24px; }
-    p.sub { margin: 0; color: var(--muted); font-size: 14px; }
-    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
-    button.chip { background: #222925; color: var(--text); border: 1px solid var(--line); border-radius: 999px; padding: 8px 12px; font-size: 13px; cursor: pointer; }
-    form { display: flex; gap: 8px; margin-top: 12px; }
-    input { flex: 1; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--line); background: #0f1210; color: var(--text); font-size: 15px; }
-    button.send { padding: 12px 18px; border-radius: 12px; border: 0; background: var(--accent); color: #111; font-weight: 700; cursor: pointer; }
-    .out { white-space: pre-wrap; line-height: 1.55; font-size: 15px; color: var(--text); min-height: 60px; }
-    .links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 14px; font-size: 13px; }
-    .links a { color: #f2b366; text-decoration: none; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at top, #1b221e 0%, var(--bg) 55%);
+      color: var(--text);
+      padding: 20px 14px 48px;
+    }
+    .wrap { max-width: 920px; margin: 0 auto; }
+    .hero {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 24px;
+      margin-bottom: 16px;
+    }
+    .tag {
+      display: inline-block;
+      font-size: 12px;
+      color: var(--gold);
+      border: 1px solid rgba(212,150,66,.35);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    h1 { margin: 0 0 8px; font-size: clamp(26px, 4vw, 38px); letter-spacing: -.02em; }
+    .lead { margin: 0 0 16px; color: var(--muted); line-height: 1.6; max-width: 62ch; }
+    .contact { display: flex; flex-wrap: wrap; gap: 10px; }
+    .btn {
+      text-decoration: none;
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 14px;
+      font-weight: 600;
+      border: 1px solid var(--line);
+      color: var(--text);
+      background: var(--card-2);
+      cursor: pointer;
+    }
+    .btn.primary { background: var(--gold); color: #111; border-color: transparent; }
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .tab {
+      background: var(--card);
+      color: var(--muted);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .tab.active { background: var(--card-2); color: var(--text); border-color: var(--gold); }
+    .panel {
+      display: none;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 20px;
+    }
+    .panel.active { display: block; }
+    .row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+    input, select {
+      flex: 1 1 180px;
+      padding: 11px 13px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: #0d100e;
+      color: var(--text);
+      font-size: 14px;
+    }
+    .out {
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: 14px;
+      background: #0d100e;
+      border: 1px solid var(--line);
+      white-space: pre-wrap;
+      line-height: 1.6;
+      min-height: 76px;
+    }
+    .logo-stage {
+      margin-top: 14px;
+      display: grid;
+      place-items: center;
+      min-height: 210px;
+      border-radius: 16px;
+      border: 1px dashed var(--line);
+      background: #0d100e;
+      padding: 16px;
+    }
+    .game-area {
+      position: relative;
+      height: 240px;
+      border-radius: 16px;
+      border: 1px solid var(--line);
+      background: #0d100e;
+      overflow: hidden;
+      margin-top: 12px;
+    }
+    .target {
+      position: absolute;
+      width: 52px;
+      height: 52px;
+      border-radius: 999px;
+      background: var(--gold);
+      color: #111;
+      font-weight: 800;
+      border: 0;
+      cursor: pointer;
+    }
+    .foot {
+      margin-top: 22px;
+      padding: 14px 18px;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      background: rgba(22,27,24,.7);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .foot a { color: var(--gold); text-decoration: none; }
   </style>
 </head>
 <body>
   <div class="wrap">
-    <div class="card">
+    <section class="hero">
+      <div class="tag">KİŞİSEL ATÖLYE</div>
       <h1>Mehmet Mesut Yılmaz</h1>
-      <p class="sub">Kişisel notlar, marka konseptleri ve asistan</p>
-      <div class="links">
-        <a href="https://kayisidukkani.com.tr" target="_blank" rel="noopener">Kayısı Dükkanı</a>
-        <a href="https://kokzeytin.com.tr" target="_blank" rel="noopener">Kök Zeytin</a>
+      <p class="lead">
+        Üretim disiplini, saha notları, fikir denemeleri ve küçük araçların bir arada durduğu kişisel alan.
+      </p>
+      <div class="contact">
+        <a class="btn primary" href="https://wa.me/905062351787" target="_blank" rel="noopener">WhatsApp</a>
+        <a class="btn" href="mailto:mesut44mmy@gmail.com">E-posta</a>
       </div>
-      <div class="chips">
-        <button class="chip" type="button" data-q="Kayısı Dükkanı">Kayısı Dükkanı özeti</button>
-        <button class="chip" type="button" data-q="Kök Zeytin">Kök Zeytin tanıtımı</button>
-        <button class="chip" type="button" data-q="Portföy">Portföy başlıkları</button>
-      </div>
+    </section>
+
+    <div class="tabs" role="tablist">
+      <button class="tab active" data-tab="ai">Yapay Zekâ Masası</button>
+      <button class="tab" data-tab="logo">Logo Atölyesi</button>
+      <button class="tab" data-tab="game">Mola Oyunu</button>
+      <button class="tab" data-tab="audio">Ses &amp; Mola</button>
     </div>
 
-    <div class="card">
-      <form id="askForm">
-        <input id="promptInput" type="text" placeholder="Bir soru veya konsept yaz..." required />
-        <button class="send" type="submit">Gönder</button>
+    <section id="ai" class="panel active">
+      <strong>Fikir, metin ve konsept asistanı</strong>
+      <form id="aiForm" class="row">
+        <input id="aiInput" type="text" placeholder="Bir fikir, başlık veya soru yaz..." required />
+        <button class="btn primary" type="submit">Gönder</button>
       </form>
-      <div id="output" class="out" style="margin-top:14px; color:var(--muted);">Hazır. Üstteki butonlara basabilir veya soru yazabilirsin.</div>
-    </div>
+      <div id="aiOut" class="out">Worker bağlandığında canlı yanıt verir; bağlı değilken çevrimdışı not modunda çalışır.</div>
+    </section>
+
+    <section id="logo" class="panel">
+      <strong>Sade SVG amblem taslağı</strong>
+      <div class="row">
+        <input id="logoText" type="text" value="MMY" maxlength="12" placeholder="Harf veya marka adı" />
+        <select id="logoShape">
+          <option value="circle">Daire Mühür</option>
+          <option value="shield">Kalkan Çerçeve</option>
+          <option value="rect">Keskin Kartuş</option>
+        </select>
+        <select id="logoTone">
+          <option value="#d49642">Bronz Altın</option>
+          <option value="#67b28f">Zeytin Yeşili</option>
+          <option value="#e5e7eb">Gümüş</option>
+        </select>
+        <button class="btn primary" type="button" id="dlSvg">SVG İndir</button>
+      </div>
+      <div class="logo-stage" id="logoStage"></div>
+    </section>
+
+    <section id="game" class="panel">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:10px;">
+        <strong>Refleks Mola Oyunu</strong>
+        <div>Skor: <strong id="score">0</strong> · Süre: <strong id="timeLeft">20</strong>s</div>
+      </div>
+      <div class="row">
+        <button class="btn primary" type="button" id="startGame">Başlat</button>
+      </div>
+      <div class="game-area" id="gameArea"></div>
+    </section>
+
+    <section id="audio" class="panel">
+      <strong>Sade odak / ortam sesi</strong>
+      <p class="lead" style="margin-top:6px;">Harici telifli parça yok; tarayıcı içi hafif ortam tınısı veya kendi ses bağlantını açabilirsin.</p>
+      <div class="row">
+        <button class="btn primary" type="button" id="toggleTone">Ortam Tınısını Aç/Kapat</button>
+        <input id="audioUrl" type="url" placeholder="İsteğe bağlı kendi .mp3 / ses bağlantın" />
+        <button class="btn" type="button" id="playUrl">Çal</button>
+      </div>
+      <audio id="customAudio" controls style="width:100%; margin-top:12px;"></audio>
+    </section>
+
+    <footer class="foot">
+      <span>mehmetmesutyilmaz.com.tr</span>
+      <span>
+        <a href="https://kayisidukkani.com.tr" target="_blank" rel="noopener">Kayısı Dükkanı</a> ·
+        <a href="https://kokzeytin.com.tr" target="_blank" rel="noopener">Kök Zeytin</a>
+      </span>
+    </footer>
   </div>
 
   <script>
-    const API_ENDPOINT = ""; // Canlı Worker bağlanınca buraya URL yazılacak
-    const form = document.getElementById("askForm");
-    const input = document.getElementById("promptInput");
-    const output = document.getElementById("output");
+    const API_ENDPOINT = ""; // Hazır olunca: "https://cold-firefly-f063.mesut44mmy.workers.dev"
 
-    function localReply(q) {
-      const t = q.toLowerCase();
-      if (t.includes("kayısı") || t.includes("kayisi")) {
-        return "Kayısı Dükkanı (kayisidukkani.com.tr): Köy üretimi kayısı odaklı vitrin; net gramaj, tazelik vurgusu ve doğrudan sipariş/iletişim akışı.";
-      }
-      if (t.includes("zeytin") || t.includes("kök") || t.includes("kok")) {
-        return "Kök Zeytin (kokzeytin.com.tr): Edincik zeytin ve zeytinyağı odağı; teneke/şişe varyantları, hasat notu ve güvenilir vitrin yapısı.";
-      }
-      return "Tek sayfalık portföy önerisi:\n1. Marka Vitrini (Kayısı Dükkanı & Kök Zeytin)\n2. Üretim & Saha Notları\n3. İletişim ve İş Birlikleri";
-    }
+    document.querySelectorAll(".tab").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab").forEach((b) => b.classList.remove("active"));
+        document.querySelectorAll(".panel").forEach((p) => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById(btn.dataset.tab).classList.add("active");
+      });
+    });
 
-    async function ask(prompt) {
-      output.style.color = "#eef2ee";
+    const aiForm = document.getElementById("aiForm");
+    const aiInput = document.getElementById("aiInput");
+    const aiOut = document.getElementById("aiOut");
+    aiForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const prompt = aiInput.value.trim();
+      if (!prompt) return;
       if (!API_ENDPOINT) {
-        output.textContent = localReply(prompt);
+        aiOut.textContent = "Çevrimdışı not: \"" + prompt + "\" için kısa taslak — net başlık, tek cümle vaadi ve somut bir çıktı hedefi belirle.";
         return;
       }
-      output.textContent = "Yanıt hazırlanıyor...";
+      aiOut.textContent = "Yanıt hazırlanıyor...";
       try {
-        const res = await fetch(API_ENDPOINT, {
+        const r = await fetch(API_ENDPOINT, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ prompt })
         });
-        const data = await res.json();
-        output.textContent = data.reply || data.error || localReply(prompt);
+        const d = await r.json();
+        aiOut.textContent = d.reply || d.error || "Yanıt alınamadı.";
       } catch (_e) {
-        output.textContent = localReply(prompt);
+        aiOut.textContent = "Worker bağlantısına ulaşılamadı.";
       }
-    }
-
-    form.addEventListener("submit", (e) => {
-      e.preventDefault();
-      const q = input.value.trim();
-      if (q) ask(q);
     });
 
-    document.querySelectorAll(".chip").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        input.value = btn.dataset.q;
-        ask(btn.dataset.q);
-      });
+    const logoText = document.getElementById("logoText");
+    const logoShape = document.getElementById("logoShape");
+    const logoTone = document.getElementById("logoTone");
+    const logoStage = document.getElementById("logoStage");
+    function renderLogo() {
+      const txt = (logoText.value || "MMY").slice(0, 12);
+      const tone = logoTone.value;
+      const shape = logoShape.value;
+      const frame = shape === "circle"
+        ? `<circle cx="90" cy="90" r="72" fill="none" stroke="${tone}" stroke-width="5"/>`
+        : shape === "shield"
+          ? `<path d="M90 16 L152 42 V96 C152 134 124 158 90 170 C56 158 28 134 28 96 V42 Z" fill="none" stroke="${tone}" stroke-width="5"/>`
+          : `<rect x="20" y="34" width="140" height="112" rx="16" fill="none" stroke="${tone}" stroke-width="5"/>`;
+      logoStage.innerHTML = `<svg id="svgLogo" xmlns="http://www.w3.org/2000/svg" width="180" height="180" viewBox="0 0 180 180">${frame}<text x="90" y="100" text-anchor="middle" fill="#eef2ee" font-size="${txt.length > 6 ? 20 : 34}" font-family="Georgia, serif" font-weight="700">${txt.replace(/[<>&]/g,"")}</text></svg>`;
+    }
+    [logoText, logoShape, logoTone].forEach((el) => el.addEventListener("input", renderLogo));
+    renderLogo();
+    document.getElementById("dlSvg").addEventListener("click", () => {
+      const svg = document.getElementById("svgLogo");
+      const blob = new Blob([svg.outerHTML], { type: "image/svg+xml" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "logo.svg";
+      a.click();
+    });
+
+    const gameArea = document.getElementById("gameArea");
+    const scoreEl = document.getElementById("score");
+    const timeEl = document.getElementById("timeLeft");
+    let score = 0, timer = null, spawner = null;
+    function spawnTarget() {
+      gameArea.innerHTML = "";
+      const btn = document.createElement("button");
+      btn.className = "target";
+      btn.textContent = "+1";
+      btn.style.left = Math.random() * (gameArea.clientWidth - 60) + "px";
+      btn.style.top = Math.random() * (gameArea.clientHeight - 60) + "px";
+      btn.onclick = () => { score += 1; scoreEl.textContent = score; spawnTarget(); };
+      gameArea.appendChild(btn);
+    }
+    document.getElementById("startGame").addEventListener("click", () => {
+      clearInterval(timer); clearInterval(spawner);
+      score = 0; scoreEl.textContent = "0";
+      let t = 20; timeEl.textContent = t;
+      spawnTarget();
+      timer = setInterval(() => {
+        t -= 1; timeEl.textContent = t;
+        if (t <= 0) { clearInterval(timer); clearInterval(spawner); gameArea.innerHTML = ""; }
+      }, 1000);
+      spawner = setInterval(spawnTarget, 1200);
+    });
+
+    let ctx = null, osc = null, playing = false;
+    document.getElementById("toggleTone").addEventListener("click", () => {
+      if (!playing) {
+        ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const gain = ctx.createGain();
+        gain.gain.value = 0.03;
+        osc = ctx.createOscillator();
+        osc.type = "sine";
+        osc.frequency.value = 174;
+        osc.connect(gain); gain.connect(ctx.destination);
+        osc.start(); playing = true;
+      } else {
+        osc.stop(); ctx.close(); playing = false;
+      }
+    });
+    const audioEl = document.getElementById("customAudio");
+    document.getElementById("playUrl").addEventListener("click", () => {
+      const u = document.getElementById("audioUrl").value.trim();
+      if (u) { audioEl.src = u; audioEl.play(); }
     });
   </script>
 </body>
