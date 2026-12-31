@@ -7,7 +7,7 @@ export default {
     };
 
     if (request.method === 'OPTIONS') {
-      return new Response(null, { headers: corsHeaders });
+      return new Response(null, { status: 204, headers: corsHeaders });
     }
 
     if (request.method !== 'POST') {
@@ -18,7 +18,17 @@ export default {
     }
 
     try {
-      const { prompt } = await request.json();
+      let body;
+      try {
+        body = await request.json();
+      } catch {
+        return new Response(JSON.stringify({ error: 'Geçersiz JSON gövdesi.' }), {
+          status: 400,
+          headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+        });
+      }
+
+      const prompt = body?.prompt;
       if (!prompt || typeof prompt !== 'string') {
         return new Response(JSON.stringify({ error: 'Soru metni gerekli.' }), {
           status: 400,
@@ -46,28 +56,43 @@ export default {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
+          system_instruction: { parts: [{ text: systemText }] },
           contents: [
             {
               role: 'user',
-              parts: [{ text: systemText + '\n\nKullanıcı: ' + prompt.slice(0, 1200) }],
+              parts: [{ text: prompt.slice(0, 1200) }],
             },
           ],
         }),
       });
 
       const data = await upstream.json();
+      if (!upstream.ok) {
+        return new Response(
+          JSON.stringify({
+            error: data?.error?.message || `Gemini HTTP ${upstream.status}`,
+          }),
+          {
+            status: 502,
+            headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+          }
+        );
+      }
+
       const reply =
-        data?.candidates?.[0]?.content?.parts?.[0]?.text ||
-        'Yanıt üretilemedi.';
+        data?.candidates?.[0]?.content?.parts?.[0]?.text || 'Yanıt üretilemedi.';
 
       return new Response(JSON.stringify({ reply }), {
         headers: { ...corsHeaders, 'Content-Type': 'application/json' },
       });
-    } catch (_err) {
-      return new Response(JSON.stringify({ error: 'Sunucu çağrısı başarısız.' }), {
-        status: 502,
-        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-      });
+    } catch (err) {
+      return new Response(
+        JSON.stringify({ error: 'Sunucu çağrısı başarısız.', detail: String(err) }),
+        {
+          status: 502,
+          headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+        }
+      );
     }
   },
 };
