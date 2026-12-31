@@ -26,15 +26,15 @@
   <div class="wrap">
     <div class="card">
       <h1>Mehmet Mesut Yılmaz</h1>
-      <p class="sub">Kişisel notlar, marka konseptleri ve yapay zekâ asistanı</p>
+      <p class="sub">Kişisel notlar, marka konseptleri ve asistan</p>
       <div class="links">
         <a href="https://kayisidukkani.com.tr" target="_blank" rel="noopener">Kayısı Dükkanı</a>
         <a href="https://kokzeytin.com.tr" target="_blank" rel="noopener">Kök Zeytin</a>
       </div>
       <div class="chips">
-        <button class="chip" type="button" data-q="Kayısı Dükkanı için 3 maddelik vitrin özeti yaz.">Kayısı Dükkanı özeti</button>
-        <button class="chip" type="button" data-q="Kök Zeytin için kısa marka tanıtımı yaz.">Kök Zeytin tanıtımı</button>
-        <button class="chip" type="button" data-q="Tek sayfalık kişisel portföy için 3 başlık öner.">Portföy başlıkları</button>
+        <button class="chip" type="button" data-q="Kayısı Dükkanı">Kayısı Dükkanı özeti</button>
+        <button class="chip" type="button" data-q="Kök Zeytin">Kök Zeytin tanıtımı</button>
+        <button class="chip" type="button" data-q="Portföy">Portföy başlıkları</button>
       </div>
     </div>
 
@@ -48,13 +48,28 @@
   </div>
 
   <script>
-    const API_ENDPOINT = "https://cold-firefly-f063.mesut44mmy.workers.dev";
+    const API_ENDPOINT = ""; // Canlı Worker bağlanınca buraya URL yazılacak
     const form = document.getElementById("askForm");
     const input = document.getElementById("promptInput");
     const output = document.getElementById("output");
 
+    function localReply(q) {
+      const t = q.toLowerCase();
+      if (t.includes("kayısı") || t.includes("kayisi")) {
+        return "Kayısı Dükkanı (kayisidukkani.com.tr): Köy üretimi kayısı odaklı vitrin; net gramaj, tazelik vurgusu ve doğrudan sipariş/iletişim akışı.";
+      }
+      if (t.includes("zeytin") || t.includes("kök") || t.includes("kok")) {
+        return "Kök Zeytin (kokzeytin.com.tr): Edincik zeytin ve zeytinyağı odağı; teneke/şişe varyantları, hasat notu ve güvenilir vitrin yapısı.";
+      }
+      return "Tek sayfalık portföy önerisi:\n1. Marka Vitrini (Kayısı Dükkanı & Kök Zeytin)\n2. Üretim & Saha Notları\n3. İletişim ve İş Birlikleri";
+    }
+
     async function ask(prompt) {
-      output.style.color = "#a6b3aa";
+      output.style.color = "#eef2ee";
+      if (!API_ENDPOINT) {
+        output.textContent = localReply(prompt);
+        return;
+      }
       output.textContent = "Yanıt hazırlanıyor...";
       try {
         const res = await fetch(API_ENDPOINT, {
@@ -63,11 +78,9 @@
           body: JSON.stringify({ prompt })
         });
         const data = await res.json();
-        output.style.color = "#eef2ee";
-        output.textContent = data.reply || data.error || "Yanıt alınamadı.";
-      } catch (e) {
-        output.style.color = "#f28b82";
-        output.textContent = "Bağlantı hatası: Worker adresini veya CORS ayarını kontrol et.";
+        output.textContent = data.reply || data.error || localReply(prompt);
+      } catch (_e) {
+        output.textContent = localReply(prompt);
       }
     }
 
