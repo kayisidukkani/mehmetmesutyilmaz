@@ -1,13 +1,16 @@
 const MODEL = "gemini-3.5-flash-lite";
 const ASSISTANT_NAME = "Mesut AI";
-const VERSION = "v6-mesut-ai-gemini-tts";
+const VERSION = "v7-mesut-ai-fast-tts";
 
-// Google AI Studio'da daha güncel bir TTS model adı varsa
-// Cloudflare Variables kısmına GEMINI_TTS_MODEL olarak yazabilirsiniz.
 const DEFAULT_TTS_MODEL = "gemini-2.5-flash-preview-tts";
 // Erkek ses seçenekleri: Orus, Charon, Fenrir, Puck, Iapetus, Schedar
 const DEFAULT_TTS_VOICE = "Orus";
-const MAX_TTS_CHARS = 650;
+const MAX_TTS_CHARS = 360;
+const MAX_CACHE_ENTRIES = 20;
+const MAX_CACHE_BYTES = 1_200_000;
+
+const ttsCache = new Map();
+const inFlightTts = new Map();
 
 const SYSTEM_PROMPT = `
 Senin adın "${ASSISTANT_NAME}". Mehmet Mesut Yılmaz'ın kişisel markası için hazırlanmış özel dijital ve sesli yapay zekâ asistanısın.
@@ -23,14 +26,16 @@ Tanıdığın projeler ve bilgiler:
 Konuşma ve kimlik kuralları:
 - "Sen kimsin?", "Adın ne?" veya "Seni kim yaptı?" sorularında kendini her zaman "${ASSISTANT_NAME}" olarak, Mehmet Mesut Yılmaz'ın özel dijital asistanı şeklinde tanıt.
 - Arka plandaki model adından veya başka bir teknoloji markasından kendiliğinden bahsetme.
-- Cevapların sesli okunmaya uygun olsun: kısa, akıcı, yıldız, madde işareti, kalın yazı veya emoji içermeyen doğal Türkçe cümleler kur. Normalde 2 ila 4 cümlede net yanıt ver; kullanıcı özellikle detay isterse uzat.
-- Güncel fiyat, stok veya kesin kargo süresi sorulursa uydurma; ilgili siteyi ziyaret etmeye ya da WhatsApp'tan yazmaya yönlendir.
+- Cevapların sesli okunmaya uygun olsun: yıldız, madde işareti, kalın yazı veya emoji içermeyen doğal Türkçe cümleler kur.
+- Normalde 1 ila 2 kısa, net cümlede yanıt ver; kullanıcı özellikle detay isterse uzat.
+- Güncel fiyat, stok veya kesin kargo süresi sorulursa uydurma; ilgili siteye veya WhatsApp'a yönlendir.
 `.trim();
 
 const CORS_HEADERS = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
   "Access-Control-Allow-Headers": "Content-Type, Authorization",
+  "Access-Control-Expose-Headers": "X-TTS-Cache",
 };
 
 function json(data, status = 200) {
@@ -38,6 +43,18 @@ function json(data, status = 200) {
     status,
     headers: {
       "Content-Type": "application/json; charset=utf-8",
+      ...CORS_HEADERS,
+    },
+  });
+}
+
+function audioResponse(bytes, contentType, cacheStatus) {
+  return new Response(bytes, {
+    status: 200,
+    headers: {
+      "Content-Type": contentType,
+      "Cache-Control": "public, max-age=86400",
+      "X-TTS-Cache": cacheStatus,
       ...CORS_HEADERS,
     },
   });
@@ -76,14 +93,27 @@ function normalizeContents(body) {
 }
 
 function sanitizeForTts(raw) {
-  return String(raw || "")
+  let text = String(raw || "")
     .replace(/```[\s\S]*?```/g, " ")
     .replace(/\[([^\]]+)\]\((https?:\/\/[^\)]+)\)/g, "$1")
     .replace(/https?:\/\/\S+/g, "")
     .replace(/[*_#`~>•]+/g, "")
     .replace(/\s+/g, " ")
-    .trim()
-    .slice(0, MAX_TTS_CHARS);
+    .trim();
+
+  if (text.length <= MAX_TTS_CHARS) return text;
+
+  const sliced = text.slice(0, MAX_TTS_CHARS);
+  const lastEnd = Math.max(
+    sliced.lastIndexOf("."),
+    sliced.lastIndexOf("!"),
+    sliced.lastIndexOf("?")
+  );
+  if (lastEnd >= 80) {
+    return sliced.slice(0, lastEnd + 1).trim();
+  }
+  const lastSpace = sliced.lastIndexOf(" ");
+  return (lastSpace > 80 ? sliced.slice(0, lastSpace) : sliced).trim();
 }
 
 function base64ToUint8Array(base64) {
@@ -128,20 +158,25 @@ function wrapPcmAsWav(pcmBytes, sampleRate = 24000, numChannels = 1, bitsPerSamp
   return new Uint8Array(buffer);
 }
 
-async function synthesizeWithGemini(rawText, env, overrideVoice) {
-  if (!env.GEMINI_API_KEY) {
-    return json({ error: "GEMINI_API_KEY tanımlı değil.", fallback: true }, 500);
+function getCachedAudio(key) {
+  if (!ttsCache.has(key)) return null;
+  const entry = ttsCache.get(key);
+  ttsCache.delete(key);
+  ttsCache.set(key, entry);
+  return entry;
+}
+
+function setCachedAudio(key, entry) {
+  if (entry.bytes.byteLength > MAX_CACHE_BYTES) return;
+  if (ttsCache.has(key)) ttsCache.delete(key);
+  ttsCache.set(key, entry);
+  while (ttsCache.size > MAX_CACHE_ENTRIES) {
+    const oldestKey = ttsCache.keys().next().value;
+    ttsCache.delete(oldestKey);
   }
+}
 
-  const text = sanitizeForTts(rawText);
-  if (!text) {
-    return json({ error: "Seslendirilecek metin boş.", fallback: true }, 400);
-  }
-
-  const ttsModel = String(env.GEMINI_TTS_MODEL || DEFAULT_TTS_MODEL).trim();
-  const rawVoice = String(overrideVoice || env.GEMINI_TTS_VOICE || DEFAULT_TTS_VOICE).trim();
-  const voiceName = rawVoice.replace(/[^a-zA-Z0-9_-]/g, "").slice(0, 40) || DEFAULT_TTS_VOICE;
-
+async function fetchGeminiAudio(text, env, ttsModel, voiceName) {
   const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(
     ttsModel
   )}:generateContent`;
@@ -169,30 +204,32 @@ async function synthesizeWithGemini(rawText, env, overrideVoice) {
     const data = await res.json();
 
     if (!res.ok) {
-      return json(
-        {
+      return {
+        ok: false,
+        status: res.status,
+        body: {
           error: data?.error?.message || "Gemini TTS yanıt veremedi (" + res.status + ").",
           status: res.status,
           ttsModel,
           voiceName,
           fallback: true,
         },
-        res.status
-      );
+      };
     }
 
     const parts = data?.candidates?.[0]?.content?.parts || [];
     const audioPart = parts.find((p) => p?.inlineData?.data);
     if (!audioPart) {
-      return json(
-        {
+      return {
+        ok: false,
+        status: 502,
+        body: {
           error: "Ses verisi döndürülmedi.",
           ttsModel,
           voiceName,
           fallback: true,
         },
-        502
-      );
+      };
     }
 
     const mimeType = String(audioPart.inlineData.mimeType || "audio/L16;codec=pcm;rate=24000");
@@ -203,33 +240,68 @@ async function synthesizeWithGemini(rawText, env, overrideVoice) {
       const rateMatch = mimeType.match(/rate=(\d+)/i);
       const sampleRate = rateMatch ? Number(rateMatch[1]) : 24000;
       const wavBytes = wrapPcmAsWav(rawBytes, sampleRate, 1, 16);
-      return new Response(wavBytes, {
-        status: 200,
-        headers: {
-          "Content-Type": "audio/wav",
-          "Cache-Control": "no-store",
-          ...CORS_HEADERS,
-        },
-      });
+      return { ok: true, bytes: wavBytes, contentType: "audio/wav" };
     }
 
-    return new Response(rawBytes, {
-      status: 200,
-      headers: {
-        "Content-Type": mimeType,
-        "Cache-Control": "no-store",
-        ...CORS_HEADERS,
-      },
-    });
+    return { ok: true, bytes: rawBytes, contentType: mimeType };
   } catch (err) {
-    return json(
-      {
+    return {
+      ok: false,
+      status: 502,
+      body: {
         error: "TTS bağlantı hatası: " + (err?.message || "Bilinmeyen hata"),
         fallback: true,
       },
-      502
-    );
+    };
   }
+}
+
+async function synthesizeWithGemini(rawText, env, overrideVoice) {
+  if (!env.GEMINI_API_KEY) {
+    return json({ error: "GEMINI_API_KEY tanımlı değil.", fallback: true }, 500);
+  }
+
+  const text = sanitizeForTts(rawText);
+  if (!text) {
+    return json({ error: "Seslendirilecek metin boş.", fallback: true }, 400);
+  }
+
+  const ttsModel = String(env.GEMINI_TTS_MODEL || DEFAULT_TTS_MODEL).trim();
+  const rawVoice = String(overrideVoice || env.GEMINI_TTS_VOICE || DEFAULT_TTS_VOICE).trim();
+  const voiceName = rawVoice.replace(/[^a-zA-Z0-9_-]/g, "").slice(0, 40) || DEFAULT_TTS_VOICE;
+  const cacheKey = `${ttsModel}|${voiceName}|${text}`;
+
+  const cached = getCachedAudio(cacheKey);
+  if (cached) {
+    return audioResponse(cached.bytes, cached.contentType, "HIT");
+  }
+
+  if (inFlightTts.has(cacheKey)) {
+    const shared = await inFlightTts.get(cacheKey);
+    if (shared.ok) {
+      return audioResponse(shared.bytes, shared.contentType, "COALESCED");
+    }
+    return json(shared.body, shared.status);
+  }
+
+  const job = fetchGeminiAudio(text, env, ttsModel, voiceName)
+    .then((result) => {
+      if (result.ok) {
+        setCachedAudio(cacheKey, { bytes: result.bytes, contentType: result.contentType });
+      }
+      return result;
+    })
+    .finally(() => {
+      inFlightTts.delete(cacheKey);
+    });
+
+  inFlightTts.set(cacheKey, job);
+  const result = await job;
+
+  if (!result.ok) {
+    return json(result.body, result.status);
+  }
+  return audioResponse(result.bytes, result.contentType, "MISS");
 }
 
 export default {
@@ -263,6 +335,7 @@ export default {
         ttsProvider: "gemini",
         ttsModel: String(env.GEMINI_TTS_MODEL || DEFAULT_TTS_MODEL).trim(),
         ttsVoice: String(env.GEMINI_TTS_VOICE || DEFAULT_TTS_VOICE).trim(),
+        cacheEntries: ttsCache.size,
       });
     }
 
@@ -306,7 +379,8 @@ export default {
         parts: [{ text: SYSTEM_PROMPT }],
       },
       generationConfig: body.generationConfig || {
-        temperature: 0.7,
+        temperature: 0.65,
+        maxOutputTokens: 220,
       },
     };
 
