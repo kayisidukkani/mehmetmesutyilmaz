@@ -32,16 +32,9 @@
       --max: 1180px;
     }
 
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
 
-    html {
-      scroll-behavior: smooth;
-      background-color: var(--bg);
-    }
+    html { scroll-behavior: smooth; background-color: var(--bg); }
 
     body {
       font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
@@ -57,7 +50,6 @@
       letter-spacing: -0.025em;
     }
 
-    /* Animated Ambient Background */
     .bg-canvas {
       position: fixed;
       inset: 0;
@@ -92,10 +84,7 @@
       -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 30%, #000 30%, transparent 100%);
     }
 
-    .page-layer {
-      position: relative;
-      z-index: 1;
-    }
+    .page-layer { position: relative; z-index: 1; }
 
     .container {
       width: 100%;
@@ -104,7 +93,7 @@
       padding: 0 20px;
     }
 
-    /* Glass Header */
+    /* Header */
     header {
       position: sticky;
       top: 0;
@@ -161,10 +150,7 @@
       flex-shrink: 0;
     }
 
-    .brand-text {
-      min-width: 0;
-    }
-
+    .brand-text { min-width: 0; }
     .brand-text strong {
       display: block;
       font-family: 'Space Grotesk', sans-serif;
@@ -175,7 +161,6 @@
       overflow: hidden;
       text-overflow: ellipsis;
     }
-
     .brand-text span {
       display: block;
       font-size: 11px;
@@ -186,12 +171,7 @@
       opacity: 0.9;
     }
 
-    .nav-links {
-      display: none;
-      align-items: center;
-      gap: 26px;
-    }
-
+    .nav-links { display: none; align-items: center; gap: 26px; }
     .nav-links a {
       color: var(--muted);
       text-decoration: none;
@@ -199,10 +179,7 @@
       font-weight: 500;
       transition: color 0.2s ease;
     }
-
-    .nav-links a:hover {
-      color: var(--text);
-    }
+    .nav-links a:hover { color: var(--text); }
 
     .nav-ai-pill {
       display: inline-flex;
@@ -219,7 +196,6 @@
       white-space: nowrap;
       transition: all 0.25s ease;
     }
-
     .nav-ai-pill:hover {
       background: rgba(212, 175, 55, 0.2);
       box-shadow: 0 0 20px rgba(212, 175, 55, 0.28);
@@ -247,10 +223,7 @@
     }
 
     /* Hero */
-    .hero {
-      padding: 72px 0 44px;
-      text-align: center;
-    }
+    .hero { padding: 72px 0 44px; text-align: center; }
 
     .hero-eyebrow {
       display: inline-flex;
@@ -289,7 +262,6 @@
       margin: 0 auto 34px;
       font-size: clamp(1rem, 2.2vw, 1.15rem);
       color: var(--muted);
-      font-weight: 400;
     }
 
     .hero-actions {
@@ -315,17 +287,13 @@
       border: 1px solid transparent;
       transition: transform 0.22s ease, box-shadow 0.22s ease, background 0.22s ease, border-color 0.22s ease;
     }
-
-    .btn:active {
-      transform: scale(0.97);
-    }
+    .btn:active { transform: scale(0.97); }
 
     .btn-gold {
       background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold) 55%, var(--gold-deep) 100%);
       color: #0b111e;
       box-shadow: 0 10px 30px rgba(212, 175, 55, 0.28);
     }
-
     .btn-gold:hover {
       transform: translateY(-2px);
       box-shadow: 0 16px 38px rgba(212, 175, 55, 0.42);
@@ -337,20 +305,13 @@
       border-color: rgba(255, 255, 255, 0.14);
       backdrop-filter: blur(12px);
     }
-
     .btn-glass:hover {
       background: rgba(255, 255, 255, 0.1);
       border-color: var(--border-gold);
       transform: translateY(-2px);
     }
 
-    .pillar-chips {
-      display: flex;
-      justify-content: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
+    .pillar-chips { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
     .pillar-chip {
       padding: 7px 15px;
       border-radius: 999px;
@@ -363,7 +324,6 @@
       align-items: center;
       gap: 7px;
     }
-
     .pillar-chip::before {
       content: "";
       width: 5px;
@@ -373,16 +333,9 @@
       box-shadow: 0 0 8px var(--gold);
     }
 
-    /* Section Headings */
-    .section {
-      padding: 58px 0;
-    }
-
-    .section-head {
-      text-align: center;
-      margin-bottom: 34px;
-    }
-
+    /* Sections */
+    .section { padding: 58px 0; }
+    .section-head { text-align: center; margin-bottom: 34px; }
     .section-tag {
       display: inline-block;
       font-size: 11.5px;
@@ -392,21 +345,14 @@
       font-weight: 600;
       margin-bottom: 8px;
     }
-
     .section-head h2 {
       font-size: clamp(1.7rem, 4vw, 2.55rem);
       font-weight: 700;
       margin-bottom: 10px;
     }
+    .section-head p { color: var(--muted); max-width: 600px; margin: 0 auto; font-size: 15px; }
 
-    .section-head p {
-      color: var(--muted);
-      max-width: 600px;
-      margin: 0 auto;
-      font-size: 15px;
-    }
-
-    /* ===== MESUT AI FUTURISTIC VOICE HUB ===== */
+    /* ===== MESUT AI VOICE HUB ===== */
     .ai-shell {
       background: linear-gradient(160deg, rgba(13, 25, 48, 0.78) 0%, rgba(6, 12, 26, 0.88) 100%);
       border: 1px solid rgba(212, 175, 55, 0.28);
@@ -422,14 +368,11 @@
     }
 
     @media (min-width: 960px) {
-      .ai-shell {
-        grid-template-columns: 360px 1fr;
-      }
+      .ai-shell { grid-template-columns: 360px 1fr; }
     }
 
-    /* Left Neural Core / Orb Panel */
     .ai-stage {
-      padding: 34px 24px;
+      padding: 32px 24px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -438,21 +381,18 @@
       border-bottom: 1px solid var(--border);
       position: relative;
       background:
-        radial-gradient(circle at 50% 42%, rgba(56, 189, 248, 0.1) 0%, transparent 62%),
-        radial-gradient(circle at 50% 50%, rgba(212, 175, 55, 0.08) 0%, transparent 72%);
+        radial-gradient(circle at 50% 40%, rgba(56, 189, 248, 0.1) 0%, transparent 62%),
+        radial-gradient(circle at 50% 48%, rgba(212, 175, 55, 0.08) 0%, transparent 72%);
     }
 
     @media (min-width: 960px) {
-      .ai-stage {
-        border-bottom: none;
-        border-right: 1px solid var(--border);
-      }
+      .ai-stage { border-bottom: none; border-right: 1px solid var(--border); }
     }
 
     .orb-btn {
       position: relative;
-      width: 156px;
-      height: 156px;
+      width: 152px;
+      height: 152px;
       border-radius: 50%;
       background: transparent;
       border: none;
@@ -460,18 +400,12 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      margin-bottom: 22px;
+      margin-bottom: 20px;
       outline: none;
       transition: transform 0.25s ease;
     }
-
-    .orb-btn:hover {
-      transform: scale(1.04);
-    }
-
-    .orb-btn:active {
-      transform: scale(0.96);
-    }
+    .orb-btn:hover { transform: scale(1.04); }
+    .orb-btn:active { transform: scale(0.96); }
 
     .orb-ring {
       position: absolute;
@@ -482,7 +416,6 @@
       border-bottom-color: rgba(56, 189, 248, 0.7);
       animation: spin-slow 9s linear infinite;
     }
-
     .orb-ring-2 {
       position: absolute;
       inset: 14px;
@@ -490,11 +423,10 @@
       border: 1px dashed rgba(56, 189, 248, 0.42);
       animation: spin-reverse 12s linear infinite;
     }
-
     .orb-core {
       position: relative;
-      width: 102px;
-      height: 102px;
+      width: 98px;
+      height: 98px;
       border-radius: 50%;
       background:
         radial-gradient(circle at 32% 28%, rgba(246, 223, 144, 0.92) 0%, rgba(212, 175, 55, 0.55) 32%, rgba(14, 165, 233, 0.32) 68%, rgba(8, 18, 36, 0.95) 100%);
@@ -509,14 +441,7 @@
       transition: background 0.35s ease, box-shadow 0.35s ease;
     }
 
-    .waveform {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 4px;
-      height: 36px;
-    }
-
+    .waveform { display: flex; align-items: center; justify-content: center; gap: 4px; height: 36px; }
     .waveform span {
       display: block;
       width: 4px;
@@ -524,14 +449,10 @@
       border-radius: 99px;
       background: rgba(255, 255, 255, 0.95);
       box-shadow: 0 0 10px rgba(255, 255, 255, 0.65);
-      transition: height 0.2s ease;
     }
-
-    .waveform span:nth-child(2),
-    .waveform span:nth-child(4) { height: 18px; }
+    .waveform span:nth-child(2), .waveform span:nth-child(4) { height: 18px; }
     .waveform span:nth-child(3) { height: 26px; }
 
-    /* Orb states */
     .ai-stage[data-state="listening"] .orb-core {
       background: radial-gradient(circle at 32% 28%, #fda4af 0%, #f43f5e 45%, #881337 100%);
       box-shadow: 0 0 42px rgba(244, 63, 94, 0.65), 0 0 90px rgba(244, 63, 94, 0.28);
@@ -542,9 +463,7 @@
       border-top-color: #fff;
       animation-duration: 2.2s;
     }
-    .ai-stage[data-state="listening"] .waveform span {
-      animation: wave-bounce 0.6s ease-in-out infinite alternate;
-    }
+    .ai-stage[data-state="listening"] .waveform span { animation: wave-bounce 0.6s ease-in-out infinite alternate; }
 
     .ai-stage[data-state="thinking"] .orb-ring {
       animation-duration: 1.15s;
@@ -565,9 +484,7 @@
       box-shadow: 0 0 46px rgba(56, 189, 248, 0.55), 0 0 85px rgba(212, 175, 55, 0.35);
       animation: orb-pulse-fast 1.25s ease-in-out infinite;
     }
-    .ai-stage[data-state="speaking"] .waveform span {
-      animation: wave-speak 0.5s ease-in-out infinite alternate;
-    }
+    .ai-stage[data-state="speaking"] .waveform span { animation: wave-speak 0.5s ease-in-out infinite alternate; }
 
     .waveform span:nth-child(1) { animation-delay: 0s !important; }
     .waveform span:nth-child(2) { animation-delay: 0.12s !important; }
@@ -577,35 +494,32 @@
 
     @keyframes spin-slow { to { transform: rotate(360deg); } }
     @keyframes spin-reverse { to { transform: rotate(-360deg); } }
-    @keyframes orb-breathe {
-      0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.045); }
-    }
-    @keyframes orb-pulse-fast {
-      0%, 100% { transform: scale(0.98); }
-      50% { transform: scale(1.08); }
-    }
-    @keyframes wave-bounce {
-      from { height: 8px; }
-      to { height: 34px; }
-    }
-    @keyframes wave-speak {
-      from { height: 7px; }
-      to { height: 38px; }
-    }
+    @keyframes orb-breathe { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.045); } }
+    @keyframes orb-pulse-fast { 0%, 100% { transform: scale(0.98); } 50% { transform: scale(1.08); } }
+    @keyframes wave-bounce { from { height: 8px; } to { height: 34px; } }
+    @keyframes wave-speak { from { height: 7px; } to { height: 38px; } }
 
-    .ai-identity {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 23px;
-      font-weight: 700;
-      color: var(--text);
-      margin-bottom: 4px;
-    }
+    .ai-identity { font-family: 'Space Grotesk', sans-serif; font-size: 23px; font-weight: 700; color: var(--text); margin-bottom: 4px; }
+    .ai-subtitle { font-size: 13px; color: var(--gold-light); margin-bottom: 12px; }
 
-    .ai-subtitle {
-      font-size: 13px;
+    .voice-engine-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      padding: 4px 11px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      color: #bae6fd;
+    }
+    .voice-engine-badge.studio {
+      background: rgba(212, 175, 55, 0.14);
+      border-color: rgba(212, 175, 55, 0.45);
       color: var(--gold-light);
-      margin-bottom: 14px;
     }
 
     .ai-status-pill {
@@ -619,10 +533,9 @@
       background: rgba(255, 255, 255, 0.05);
       border: 1px solid var(--border);
       color: #cbd5e1;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
       max-width: 100%;
     }
-
     .ai-stage[data-state="listening"] .ai-status-pill {
       border-color: rgba(244, 63, 94, 0.45);
       color: #fecdd3;
@@ -656,22 +569,53 @@
       cursor: pointer;
       transition: all 0.2s ease;
     }
-
-    .chip-toggle:hover {
-      border-color: var(--border-gold);
-      color: var(--text);
-    }
-
+    .chip-toggle:hover { border-color: var(--border-gold); color: var(--text); }
     .chip-toggle.active {
       background: rgba(212, 175, 55, 0.14);
       border-color: var(--border-gold);
       color: var(--gold-light);
     }
-
     .chip-toggle.stop-btn {
       background: rgba(244, 63, 94, 0.16);
       border-color: rgba(244, 63, 94, 0.45);
       color: #fecdd3;
+    }
+
+    .voice-picker-box {
+      width: 100%;
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(255, 255, 255, 0.07);
+      text-align: left;
+    }
+    .voice-picker-box label {
+      display: block;
+      font-size: 11px;
+      color: var(--muted);
+      margin-bottom: 6px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .voice-select {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 12.5px;
+      font-family: inherit;
+      outline: none;
+    }
+    .voice-select option {
+      background: #0a1428;
+      color: #f8fafc;
+    }
+    .voice-tip {
+      margin-top: 7px;
+      font-size: 11px;
+      color: #8ea0ba;
+      line-height: 1.4;
     }
 
     /* Right Chat Panel */
@@ -681,7 +625,6 @@
       min-height: 460px;
       max-height: 620px;
     }
-
     .ai-chat-top {
       padding: 14px 20px;
       border-bottom: 1px solid var(--border);
@@ -690,15 +633,7 @@
       justify-content: space-between;
       gap: 10px;
     }
-
-    .ai-chat-top-label {
-      font-size: 12.5px;
-      color: var(--muted);
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
+    .ai-chat-top-label { font-size: 12.5px; color: var(--muted); display: flex; align-items: center; gap: 8px; }
     .mini-ghost-btn {
       background: transparent;
       border: 1px solid var(--border);
@@ -710,11 +645,7 @@
       cursor: pointer;
       transition: all 0.2s;
     }
-
-    .mini-ghost-btn:hover {
-      border-color: rgba(255, 255, 255, 0.25);
-      color: var(--text);
-    }
+    .mini-ghost-btn:hover { border-color: rgba(255, 255, 255, 0.25); color: var(--text); }
 
     .ai-messages {
       flex: 1;
@@ -725,14 +656,8 @@
       gap: 13px;
       scroll-behavior: smooth;
     }
-
-    .ai-messages::-webkit-scrollbar {
-      width: 6px;
-    }
-    .ai-messages::-webkit-scrollbar-thumb {
-      background: rgba(255, 255, 255, 0.14);
-      border-radius: 99px;
-    }
+    .ai-messages::-webkit-scrollbar { width: 6px; }
+    .ai-messages::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.14); border-radius: 99px; }
 
     .msg {
       max-width: 86%;
@@ -744,11 +669,7 @@
       word-wrap: break-word;
       animation: msg-in 0.26s ease;
     }
-
-    @keyframes msg-in {
-      from { opacity: 0; transform: translateY(8px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
+    @keyframes msg-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
 
     .msg.bot {
       align-self: flex-start;
@@ -757,7 +678,6 @@
       color: #f1f5f9;
       border-bottom-left-radius: 5px;
     }
-
     .msg.user {
       align-self: flex-end;
       background: linear-gradient(135deg, rgba(212, 175, 55, 0.28) 0%, rgba(18, 42, 78, 0.9) 100%);
@@ -766,12 +686,7 @@
       border-bottom-right-radius: 5px;
     }
 
-    .msg-actions {
-      margin-top: 8px;
-      display: flex;
-      gap: 8px;
-    }
-
+    .msg-actions { margin-top: 8px; display: flex; gap: 8px; }
     .msg-listen-btn {
       background: rgba(255, 255, 255, 0.06);
       border: 1px solid rgba(255, 255, 255, 0.12);
@@ -786,17 +701,9 @@
       gap: 5px;
       transition: background 0.2s;
     }
+    .msg-listen-btn:hover { background: rgba(212, 175, 55, 0.18); }
 
-    .msg-listen-btn:hover {
-      background: rgba(212, 175, 55, 0.18);
-    }
-
-    .typing-dots {
-      display: inline-flex;
-      gap: 5px;
-      padding: 4px 2px;
-    }
-
+    .typing-dots { display: inline-flex; gap: 5px; padding: 4px 2px; }
     .typing-dots span {
       width: 7px;
       height: 7px;
@@ -806,13 +713,8 @@
     }
     .typing-dots span:nth-child(2) { animation-delay: 0.16s; }
     .typing-dots span:nth-child(3) { animation-delay: 0.32s; }
+    @keyframes typing { 0%, 80%, 100% { transform: scale(0.6); opacity: 0.4; } 40% { transform: scale(1); opacity: 1; } }
 
-    @keyframes typing {
-      0%, 80%, 100% { transform: scale(0.6); opacity: 0.4; }
-      40% { transform: scale(1); opacity: 1; }
-    }
-
-    /* Quick Prompt Chips */
     .quick-prompts {
       padding: 0 18px 10px;
       display: flex;
@@ -835,20 +737,17 @@
       transition: all 0.2s;
       white-space: nowrap;
     }
-
     .prompt-chip:hover {
       background: rgba(212, 175, 55, 0.16);
       border-color: var(--border-gold);
       color: var(--gold-light);
     }
 
-    /* Input Bar */
     .ai-input-area {
       padding: 12px 16px 16px;
       border-top: 1px solid var(--border);
       background: rgba(4, 9, 20, 0.65);
     }
-
     .ai-live-note {
       font-size: 11.5px;
       color: var(--muted);
@@ -856,17 +755,9 @@
       margin-bottom: 6px;
       padding-left: 4px;
     }
-    .ai-live-note.recording {
-      color: #fda4af;
-      font-weight: 500;
-    }
+    .ai-live-note.recording { color: #fda4af; font-weight: 500; }
 
-    .ai-form {
-      display: flex;
-      align-items: center;
-      gap: 9px;
-    }
-
+    .ai-form { display: flex; align-items: center; gap: 9px; }
     .ai-input {
       flex: 1;
       min-width: 0;
@@ -881,15 +772,8 @@
       outline: none;
       transition: border-color 0.2s, background 0.2s;
     }
-
-    .ai-input::placeholder {
-      color: #7c8da6;
-    }
-
-    .ai-input:focus {
-      border-color: var(--gold);
-      background: rgba(255, 255, 255, 0.08);
-    }
+    .ai-input::placeholder { color: #7c8da6; }
+    .ai-input:focus { border-color: var(--gold); background: rgba(255, 255, 255, 0.08); }
 
     .icon-btn {
       width: 48px;
@@ -903,17 +787,8 @@
       flex-shrink: 0;
       transition: all 0.2s ease;
     }
-
-    .mic-btn {
-      background: rgba(255, 255, 255, 0.07);
-      color: var(--text);
-    }
-
-    .mic-btn:hover {
-      border-color: var(--border-gold);
-      color: var(--gold-light);
-    }
-
+    .mic-btn { background: rgba(255, 255, 255, 0.07); color: var(--text); }
+    .mic-btn:hover { border-color: var(--border-gold); color: var(--gold-light); }
     .mic-btn.recording {
       background: var(--danger);
       border-color: #fda4af;
@@ -921,7 +796,6 @@
       box-shadow: 0 0 24px rgba(244, 63, 94, 0.55);
       animation: mic-glow 1.1s infinite;
     }
-
     @keyframes mic-glow {
       0%, 100% { box-shadow: 0 0 0 0 rgba(244, 63, 94, 0.55); }
       50% { box-shadow: 0 0 0 10px rgba(244, 63, 94, 0); }
@@ -932,31 +806,13 @@
       color: #0b111e;
       border-color: transparent;
     }
+    .send-btn:hover { transform: translateY(-1px); box-shadow: 0 8px 22px rgba(212, 175, 55, 0.35); }
+    .send-btn:disabled, .mic-btn:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
 
-    .send-btn:hover {
-      transform: translateY(-1px);
-      box-shadow: 0 8px 22px rgba(212, 175, 55, 0.35);
-    }
-
-    .send-btn:disabled, .mic-btn:disabled {
-      opacity: 0.45;
-      cursor: not-allowed;
-      transform: none;
-    }
-
-    /* ===== GLOW BENTO CARDS ===== */
-    .grid-3 {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 20px;
-    }
-
-    @media (min-width: 720px) {
-      .grid-3 { grid-template-columns: repeat(2, 1fr); }
-    }
-    @media (min-width: 1024px) {
-      .grid-3 { grid-template-columns: repeat(3, 1fr); }
-    }
+    /* Glow Cards */
+    .grid-3 { display: grid; grid-template-columns: 1fr; gap: 20px; }
+    @media (min-width: 720px) { .grid-3 { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 1024px) { .grid-3 { grid-template-columns: repeat(3, 1fr); } }
 
     .glow-card {
       position: relative;
@@ -972,39 +828,23 @@
       overflow: hidden;
       transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
     }
-
     .glow-card::before {
       content: "";
       position: absolute;
       inset: 0;
       pointer-events: none;
-      background: radial-gradient(
-        340px circle at var(--mx, 50%) var(--my, 0%),
-        rgba(212, 175, 55, 0.14),
-        transparent 62%
-      );
+      background: radial-gradient(340px circle at var(--mx, 50%) var(--my, 0%), rgba(212, 175, 55, 0.14), transparent 62%);
       opacity: 0;
       transition: opacity 0.28s ease;
     }
-
     .glow-card:hover {
       transform: translateY(-5px);
       border-color: var(--border-gold);
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
     }
+    .glow-card:hover::before { opacity: 1; }
 
-    .glow-card:hover::before {
-      opacity: 1;
-    }
-
-    .card-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 20px;
-    }
-
+    .card-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 20px; }
     .card-icon {
       width: 52px;
       height: 52px;
@@ -1016,18 +856,8 @@
       border: 1px solid rgba(212, 175, 55, 0.3);
       color: var(--gold-light);
     }
-
-    .card-icon.emerald {
-      background: rgba(52, 211, 153, 0.1);
-      border-color: rgba(52, 211, 153, 0.3);
-      color: #6ee7b7;
-    }
-
-    .card-icon.cyan {
-      background: rgba(56, 189, 248, 0.1);
-      border-color: rgba(56, 189, 248, 0.3);
-      color: #7dd3fc;
-    }
+    .card-icon.emerald { background: rgba(52, 211, 153, 0.1); border-color: rgba(52, 211, 153, 0.3); color: #6ee7b7; }
+    .card-icon.cyan { background: rgba(56, 189, 248, 0.1); border-color: rgba(56, 189, 248, 0.3); color: #7dd3fc; }
 
     .status-badge {
       font-size: 11px;
@@ -1040,31 +870,12 @@
       border: 1px solid rgba(52, 211, 153, 0.3);
       color: #6ee7b7;
     }
+    .status-badge.soon { background: rgba(56, 189, 248, 0.1); border-color: rgba(56, 189, 248, 0.28); color: #bae6fd; }
 
-    .status-badge.soon {
-      background: rgba(56, 189, 248, 0.1);
-      border-color: rgba(56, 189, 248, 0.28);
-      color: #bae6fd;
-    }
+    .glow-card h3 { font-size: 22px; font-weight: 700; margin-bottom: 10px; color: var(--text); }
+    .glow-card p { color: var(--muted); font-size: 14.5px; margin-bottom: 24px; }
+    .glow-card .btn { width: 100%; }
 
-    .glow-card h3 {
-      font-size: 22px;
-      font-weight: 700;
-      margin-bottom: 10px;
-      color: var(--text);
-    }
-
-    .glow-card p {
-      color: var(--muted);
-      font-size: 14.5px;
-      margin-bottom: 24px;
-    }
-
-    .glow-card .btn {
-      width: 100%;
-    }
-
-    /* Vision Step Cards */
     .step-num {
       font-family: 'Space Grotesk', sans-serif;
       font-size: 13px;
@@ -1075,7 +886,6 @@
       display: inline-block;
     }
 
-    /* Contact Cards */
     .contact-card {
       text-decoration: none;
       color: var(--text);
@@ -1085,26 +895,9 @@
       gap: 16px;
       padding: 22px 24px;
     }
-
-    .contact-meta {
-      flex: 1;
-      min-width: 0;
-    }
-
-    .contact-meta span {
-      display: block;
-      font-size: 12px;
-      color: var(--muted);
-      margin-bottom: 2px;
-    }
-
-    .contact-meta strong {
-      display: block;
-      font-size: 15.5px;
-      font-weight: 600;
-      color: var(--text);
-      word-break: break-word;
-    }
+    .contact-meta { flex: 1; min-width: 0; }
+    .contact-meta span { display: block; font-size: 12px; color: var(--muted); margin-bottom: 2px; }
+    .contact-meta strong { display: block; font-size: 15.5px; font-weight: 600; color: var(--text); word-break: break-word; }
 
     .copy-mini {
       background: rgba(255, 255, 255, 0.06);
@@ -1120,13 +913,8 @@
       flex-shrink: 0;
       transition: all 0.2s;
     }
+    .copy-mini:hover { border-color: var(--border-gold); color: var(--gold-light); }
 
-    .copy-mini:hover {
-      border-color: var(--border-gold);
-      color: var(--gold-light);
-    }
-
-    /* Floating Actions */
     .float-stack {
       position: fixed;
       right: 18px;
@@ -1136,7 +924,6 @@
       flex-direction: column;
       gap: 12px;
     }
-
     .float-btn {
       width: 54px;
       height: 54px;
@@ -1146,25 +933,16 @@
       justify-content: center;
       text-decoration: none;
       box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
-      transition: transform 0.22s ease, box-shadow 0.22s ease;
+      transition: transform 0.22s ease;
     }
-
-    .float-btn:hover {
-      transform: scale(1.08);
-    }
-
+    .float-btn:hover { transform: scale(1.08); }
     .float-ai {
       background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold) 100%);
       color: #0b111e;
       border: 2px solid rgba(255, 255, 255, 0.35);
     }
+    .float-wa { background: var(--whatsapp); color: #ffffff; }
 
-    .float-wa {
-      background: var(--whatsapp);
-      color: #ffffff;
-    }
-
-    /* Footer */
     footer {
       margin-top: 70px;
       padding: 44px 20px 38px;
@@ -1172,14 +950,7 @@
       background: rgba(3, 6, 14, 0.85);
       text-align: center;
     }
-
-    .footer-socials {
-      display: flex;
-      justify-content: center;
-      gap: 14px;
-      margin-bottom: 18px;
-    }
-
+    .footer-socials { display: flex; justify-content: center; gap: 14px; margin-bottom: 18px; }
     .footer-socials a {
       width: 42px;
       height: 42px;
@@ -1193,18 +964,8 @@
       text-decoration: none;
       transition: all 0.2s;
     }
-
-    .footer-socials a:hover {
-      border-color: var(--border-gold);
-      background: rgba(212, 175, 55, 0.14);
-      transform: translateY(-2px);
-    }
-
-    footer p {
-      color: var(--muted);
-      font-size: 13px;
-    }
-
+    .footer-socials a:hover { border-color: var(--border-gold); background: rgba(212, 175, 55, 0.14); transform: translateY(-2px); }
+    footer p { color: var(--muted); font-size: 13px; }
     .footer-powered {
       margin-top: 8px;
       font-size: 11.5px;
@@ -1213,18 +974,9 @@
       color: rgba(246, 223, 144, 0.72);
     }
 
-    /* Scroll Reveal */
-    .reveal {
-      opacity: 0;
-      transform: translateY(22px);
-      transition: opacity 0.65s ease, transform 0.65s ease;
-    }
-    .reveal.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
+    .reveal { opacity: 0; transform: translateY(22px); transition: opacity 0.65s ease, transform 0.65s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
 
-    /* Toast */
     .toast {
       position: fixed;
       left: 50%;
@@ -1242,10 +994,7 @@
       z-index: 200;
       transition: all 0.28s ease;
     }
-    .toast.show {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
-    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
     @media (max-width: 600px) {
       .hero { padding: 48px 0 30px; }
@@ -1265,7 +1014,6 @@
   <canvas class="bg-canvas" id="bg-canvas" aria-hidden="true"></canvas>
 
   <div class="page-layer">
-    <!-- HEADER -->
     <header>
       <div class="container nav">
         <a href="#top" class="brand">
@@ -1296,7 +1044,6 @@
       </div>
     </header>
 
-    <!-- HERO -->
     <section class="hero" id="top">
       <div class="container">
         <div class="hero-eyebrow">
@@ -1314,7 +1061,7 @@
         </p>
 
         <div class="hero-actions">
-          <a href="#mesut-ai" class="btn btn-gold" id="hero-talk-btn">
+          <a href="#mesut-ai" class="btn btn-gold">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg>
             Mesut AI ile Konuş
           </a>
@@ -1333,7 +1080,7 @@
       </div>
     </section>
 
-    <!-- MESUT AI VOICE HUB -->
+    <!-- MESUT AI -->
     <section class="section reveal" id="mesut-ai">
       <div class="container">
         <div class="section-head">
@@ -1343,7 +1090,6 @@
         </div>
 
         <div class="ai-shell">
-          <!-- Left Interactive Voice Core -->
           <div class="ai-stage" id="ai-stage" data-state="idle">
             <button type="button" class="orb-btn" id="ai-orb-btn" aria-label="Mesut AI sesli etkileşim başlat veya durdur" title="Dokun ve konuş">
               <div class="orb-ring" aria-hidden="true"></div>
@@ -1357,16 +1103,25 @@
 
             <div class="ai-identity">Mesut AI</div>
             <div class="ai-subtitle">Sesli & Yazılı Dijital Asistan</div>
+            <div class="voice-engine-badge" id="voice-engine-badge">🎙️ Erkek Ses Öncelikli</div>
             <div class="ai-status-pill" id="ai-status-pill">Hazır • Küreye dokunup konuşun</div>
 
             <div class="ai-mode-controls">
               <button type="button" class="chip-toggle active" id="ai-voice-toggle">🔊 Sesli Yanıt</button>
+              <button type="button" class="chip-toggle" id="ai-tone-toggle" title="Cihaz sesini daha kalın veya doğal tona alır">🎚️ Ton: Doğal</button>
               <button type="button" class="chip-toggle" id="ai-handsfree-toggle" title="Cevaptan sonra mikrofonu otomatik yeniden açar">🔄 Sürekli Sohbet</button>
               <button type="button" class="chip-toggle stop-btn" id="ai-stop-btn" hidden>⏹ Sustur</button>
             </div>
+
+            <div class="voice-picker-box" id="voice-picker-box">
+              <label for="ai-voice-select">Cihaz Türkçe Sesi</label>
+              <select id="ai-voice-select" class="voice-select">
+                <option value="">Otomatik (Erkek Öncelikli)</option>
+              </select>
+              <div class="voice-tip" id="voice-tip"></div>
+            </div>
           </div>
 
-          <!-- Right Chat Panel -->
           <div class="ai-chat-panel">
             <div class="ai-chat-top">
               <div class="ai-chat-top-label">
@@ -1418,7 +1173,6 @@
         </div>
 
         <div class="grid-3">
-          <!-- Kayısı Dükkanı -->
           <article class="glow-card">
             <div>
               <div class="card-top">
@@ -1436,7 +1190,6 @@
             </a>
           </article>
 
-          <!-- Kök Zeytin -->
           <article class="glow-card">
             <div>
               <div class="card-top">
@@ -1454,7 +1207,6 @@
             </a>
           </article>
 
-          <!-- Kamudaş -->
           <article class="glow-card">
             <div>
               <div class="card-top">
@@ -1561,7 +1313,6 @@
       </div>
     </section>
 
-    <!-- FOOTER -->
     <footer>
       <div class="container">
         <div class="footer-socials">
@@ -1581,7 +1332,6 @@
     </footer>
   </div>
 
-  <!-- FLOATING QUICK ACTIONS -->
   <div class="float-stack">
     <a href="#mesut-ai" class="float-btn float-ai" title="Mesut AI Sesli Asistan" aria-label="Mesut AI Sesli Asistan">
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg>
@@ -1595,21 +1345,19 @@
 
   <script>
     (() => {
-      const WORKER_URL = "https://mmy-ai.mesut44mmy.workers.dev";
+      const WORKER_BASE = "https://mmy-ai.mesut44mmy.workers.dev";
       const ASSISTANT_NAME = "Mesut AI";
-      const AUTO_SEND_VOICE = true; // false yaparsanız ses sadece kutuya yazılır
+      const AUTO_SEND_VOICE = true;
 
-      // --- Toast helper ---
       const toastEl = document.getElementById("toast");
       let toastTimer = null;
       function showToast(msg) {
         toastEl.textContent = msg;
         toastEl.classList.add("show");
         clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2200);
+        toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2300);
       }
 
-      // --- Copy buttons ---
       document.querySelectorAll(".copy-mini").forEach((btn) => {
         btn.addEventListener("click", async () => {
           const val = btn.getAttribute("data-copy");
@@ -1631,7 +1379,6 @@
         });
       });
 
-      // --- Card spotlight glow ---
       document.querySelectorAll(".glow-card").forEach((card) => {
         card.addEventListener("pointermove", (e) => {
           const r = card.getBoundingClientRect();
@@ -1640,7 +1387,6 @@
         });
       });
 
-      // --- Scroll reveal ---
       const reveals = document.querySelectorAll(".reveal");
       if ("IntersectionObserver" in window) {
         const io = new IntersectionObserver(
@@ -1659,7 +1405,7 @@
         reveals.forEach((el) => el.classList.add("visible"));
       }
 
-      // --- Lightweight Neural Particle Canvas ---
+      // Neural Background Canvas
       const canvas = document.getElementById("bg-canvas");
       const reduceMotion =
         window.matchMedia &&
@@ -1667,9 +1413,7 @@
 
       if (canvas && canvas.getContext) {
         const ctx = canvas.getContext("2d");
-        let w = 0;
-        let h = 0;
-        let pts = [];
+        let w = 0, h = 0, pts = [];
         const mouse = { x: -9999, y: -9999 };
 
         function resizeCanvas() {
@@ -1705,33 +1449,25 @@
               if (p.x < 0 || p.x > w) p.vx *= -1;
               if (p.y < 0 || p.y > h) p.vy *= -1;
             }
-
             ctx.beginPath();
             ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-            ctx.fillStyle = p.gold
-              ? "rgba(246, 223, 144, 0.55)"
-              : "rgba(56, 189, 248, 0.42)";
+            ctx.fillStyle = p.gold ? "rgba(246, 223, 144, 0.55)" : "rgba(56, 189, 248, 0.42)";
             ctx.fill();
 
             for (let j = i + 1; j < pts.length; j++) {
               const q = pts[j];
-              const dx = p.x - q.x;
-              const dy = p.y - q.y;
-              const d = Math.hypot(dx, dy);
+              const d = Math.hypot(p.x - q.x, p.y - q.y);
               if (d < linkDist) {
                 const alpha = (1 - d / linkDist) * 0.14;
                 ctx.beginPath();
                 ctx.moveTo(p.x, p.y);
                 ctx.lineTo(q.x, q.y);
                 ctx.strokeStyle =
-                  p.gold || q.gold
-                    ? `rgba(212, 175, 55, ${alpha})`
-                    : `rgba(56, 189, 248, ${alpha})`;
+                  p.gold || q.gold ? `rgba(212, 175, 55, ${alpha})` : `rgba(56, 189, 248, ${alpha})`;
                 ctx.lineWidth = 0.8;
                 ctx.stroke();
               }
             }
-
             const md = Math.hypot(p.x - mouse.x, p.y - mouse.y);
             if (md < 145) {
               ctx.beginPath();
@@ -1742,33 +1478,30 @@
               ctx.stroke();
             }
           }
-
           if (!reduceMotion) requestAnimationFrame(drawFrame);
         }
 
         window.addEventListener("resize", resizeCanvas);
-        window.addEventListener("pointermove", (e) => {
-          mouse.x = e.clientX;
-          mouse.y = e.clientY;
-        });
-        window.addEventListener("pointerleave", () => {
-          mouse.x = -9999;
-          mouse.y = -9999;
-        });
-
+        window.addEventListener("pointermove", (e) => { mouse.x = e.clientX; mouse.y = e.clientY; });
+        window.addEventListener("pointerleave", () => { mouse.x = -9999; mouse.y = -9999; });
         resizeCanvas();
         drawFrame();
       }
 
       // ============================================================
-      // MESUT AI — SESLİ & YAZILI ASİSTAN MOTORU
+      // MESUT AI — STÜDYO + ERKEK SES ÖNCELİKLİ MOTOR
       // ============================================================
       const stageEl = document.getElementById("ai-stage");
       const orbBtn = document.getElementById("ai-orb-btn");
+      const engineBadge = document.getElementById("voice-engine-badge");
       const statusPill = document.getElementById("ai-status-pill");
       const voiceToggleBtn = document.getElementById("ai-voice-toggle");
+      const toneToggleBtn = document.getElementById("ai-tone-toggle");
       const handsFreeBtn = document.getElementById("ai-handsfree-toggle");
       const stopBtn = document.getElementById("ai-stop-btn");
+      const voicePickerBox = document.getElementById("voice-picker-box");
+      const voiceSelect = document.getElementById("ai-voice-select");
+      const voiceTip = document.getElementById("voice-tip");
       const clearBtn = document.getElementById("ai-clear-btn");
       const messagesEl = document.getElementById("ai-messages");
       const liveNoteEl = document.getElementById("ai-live-note");
@@ -1778,19 +1511,154 @@
       const sendBtn = document.getElementById("ai-send-btn");
 
       let voiceEnabled = true;
+      let deepTone = false;
       let handsFree = false;
       let isBusy = false;
       let isRecording = false;
       let isSpeaking = false;
       let voiceAbortSilent = false;
       let skipNextAutoListen = false;
+      let studioVoiceAvailable = false;
       let recognition = null;
       let selectedVoice = null;
+      let trVoices = [];
       let history = [];
 
+      // Studio audio player
+      const audioEl = new Audio();
+      audioEl.preload = "auto";
+      let currentAudioUrl = null;
+      let ttsAbort = null;
+      let audioUnlocked = false;
+
       const synth = "speechSynthesis" in window ? window.speechSynthesis : null;
-      const SpeechRecognition =
-        window.SpeechRecognition || window.webkitSpeechRecognition;
+      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+      const MALE_RE = /\b(ahmet|tolga|mehmet|mustafa|emre|kerem|onur|burak|mert|murat|hasan|osman|hakan|erkek|male|man)\b/i;
+      const FEMALE_RE = /\b(yelda|emel|filiz|seda|ayşe|ayse|zeynep|elif|defne|hande|sibel|melis|ecem|irem|female|kadın|kadin|woman)\b/i;
+
+      function scoreVoice(v) {
+        const name = (v.name || "").toLowerCase();
+        let score = 0;
+        if (MALE_RE.test(name)) score += 100;
+        if (FEMALE_RE.test(name)) score -= 80;
+        if (/natural|online|neural|premium|enhanced/i.test(name)) score += 35;
+        if (/microsoft/i.test(name) && /ahmet/i.test(name)) score += 60;
+        if (/google/i.test(name) && !MALE_RE.test(name)) score -= 25;
+        return score;
+      }
+
+      function populateTurkishVoices() {
+        if (!synth) return;
+        const all = synth.getVoices() || [];
+        trVoices = all
+          .filter((v) => (v.lang || "").toLowerCase().replace("_", "-").startsWith("tr"))
+          .sort((a, b) => scoreVoice(b) - scoreVoice(a));
+
+        const savedName = voiceSelect.value || "";
+        voiceSelect.innerHTML = "";
+
+        if (!trVoices.length) {
+          const opt = document.createElement("option");
+          opt.value = "";
+          opt.textContent = "Cihazda Türkçe ses bulunamadı";
+          voiceSelect.appendChild(opt);
+          selectedVoice = null;
+          voiceTip.textContent = "Stüdyo erkek sesi için ElevenLabs kurulumu önerilir.";
+          return;
+        }
+
+        const autoOpt = document.createElement("option");
+        autoOpt.value = "";
+        autoOpt.textContent = `Otomatik (${trVoices[0].name})`;
+        voiceSelect.appendChild(autoOpt);
+
+        trVoices.forEach((v) => {
+          const opt = document.createElement("option");
+          opt.value = v.name;
+          const tag = MALE_RE.test(v.name)
+            ? " • Erkek"
+            : FEMALE_RE.test(v.name)
+            ? " • Kadın"
+            : "";
+          opt.textContent = `${v.name}${tag}`;
+          voiceSelect.appendChild(opt);
+        });
+
+        if (savedName && trVoices.some((v) => v.name === savedName)) {
+          voiceSelect.value = savedName;
+          selectedVoice = trVoices.find((v) => v.name === savedName) || trVoices[0];
+        } else {
+          voiceSelect.value = "";
+          selectedVoice = trVoices[0];
+        }
+
+        const hasMale = trVoices.some((v) => MALE_RE.test(v.name));
+        if (hasMale) {
+          voiceTip.textContent = "Türkçe erkek ses seçildi. İsterseniz listeden değiştirebilirsiniz.";
+        } else {
+          voiceTip.textContent =
+            "Bu cihazda hazır Türkçe erkek ses yok (çoğu telefon tek ses verir). Microsoft Edge'de 'Ahmet' sesi ücretsiz gelir; tüm cihazlarda aynı kaliteli erkek sesi için Worker'a ElevenLabs ekleyebilirsiniz.";
+        }
+      }
+
+      if (synth) {
+        populateTurkishVoices();
+        if (typeof synth.onvoiceschanged !== "undefined") {
+          synth.onvoiceschanged = populateTurkishVoices;
+        }
+      } else {
+        voicePickerBox.hidden = true;
+      }
+
+      voiceSelect.addEventListener("change", () => {
+        const picked = voiceSelect.value;
+        selectedVoice = picked
+          ? trVoices.find((v) => v.name === picked) || trVoices[0] || null
+          : trVoices[0] || null;
+        if (selectedVoice && !studioVoiceAvailable) {
+          speak("Merhaba, ben Mesut AI. Şu an bu ses tonuyla konuşuyorum.");
+        }
+      });
+
+      function updateVoiceEngineUI() {
+        if (studioVoiceAvailable) {
+          engineBadge.textContent = "✨ Stüdyo Kalitesinde Erkek Sesi";
+          engineBadge.classList.add("studio");
+          voicePickerBox.hidden = true;
+          toneToggleBtn.hidden = true;
+        } else {
+          engineBadge.textContent = "🎙️ Cihaz Sesi (Erkek Öncelikli)";
+          engineBadge.classList.remove("studio");
+          voicePickerBox.hidden = !synth;
+          toneToggleBtn.hidden = false;
+        }
+      }
+
+      // Check Worker status silently on load (no error shown if offline)
+      fetch(WORKER_BASE)
+        .then((r) => r.json())
+        .then((info) => {
+          studioVoiceAvailable = Boolean(info && info.studioVoice);
+          updateVoiceEngineUI();
+        })
+        .catch(() => updateVoiceEngineUI());
+
+      function unlockAudio() {
+        if (audioUnlocked) return;
+        audioUnlocked = true;
+        try {
+          audioEl.src =
+            "data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA";
+          const p = audioEl.play();
+          if (p && typeof p.then === "function") {
+            p.then(() => {
+              audioEl.pause();
+              audioEl.currentTime = 0;
+            }).catch(() => {});
+          }
+        } catch {}
+      }
 
       function setStage(state, pillText) {
         stageEl.setAttribute("data-state", state);
@@ -1800,27 +1668,6 @@
       function setNote(text, recording = false) {
         liveNoteEl.textContent = text || "";
         liveNoteEl.className = recording ? "ai-live-note recording" : "ai-live-note";
-      }
-
-      // Pick best Turkish TTS voice
-      function pickTurkishVoice() {
-        if (!synth) return;
-        const voices = synth.getVoices();
-        if (!voices || !voices.length) return;
-        const tr = voices.filter((v) =>
-          (v.lang || "").toLowerCase().replace("_", "-").startsWith("tr")
-        );
-        selectedVoice =
-          tr.find((v) => /google|microsoft|yelda|emel|ahmet|tolga/i.test(v.name)) ||
-          tr[0] ||
-          null;
-      }
-
-      if (synth) {
-        pickTurkishVoice();
-        if (typeof synth.onvoiceschanged !== "undefined") {
-          synth.onvoiceschanged = pickTurkishVoice;
-        }
       }
 
       function cleanForSpeech(text) {
@@ -1833,68 +1680,147 @@
           .trim();
       }
 
+      function revokeAudioUrl() {
+        if (currentAudioUrl) {
+          URL.revokeObjectURL(currentAudioUrl);
+          currentAudioUrl = null;
+        }
+      }
+
       function stopSpeaking(manual = true) {
         if (manual) skipNextAutoListen = true;
-        isSpeaking = false;
-        stopBtn.hidden = true;
+        if (ttsAbort) {
+          try { ttsAbort.abort(); } catch {}
+          ttsAbort = null;
+        }
+        try {
+          audioEl.pause();
+          audioEl.currentTime = 0;
+        } catch {}
+        revokeAudioUrl();
         if (synth) {
           try { synth.cancel(); } catch {}
         }
+        isSpeaking = false;
+        stopBtn.hidden = true;
         if (!isRecording && !isBusy) {
           setStage("idle", "Hazır • Küreye dokunup konuşun");
         }
       }
 
-      function speak(text) {
-        if (!synth) return;
-        const clean = cleanForSpeech(text);
-        if (!clean) return;
+      function afterSpeechFinished() {
+        isSpeaking = false;
+        stopBtn.hidden = true;
+        if (!isRecording && !isBusy) {
+          setStage("idle", "Hazır • Küreye dokunup konuşun");
+        }
+        if (handsFree && !skipNextAutoListen && recognition && !isBusy && !isRecording) {
+          setTimeout(() => {
+            if (handsFree && !isBusy && !isRecording && !isSpeaking) {
+              startListening();
+            }
+          }, 380);
+        }
+      }
 
+      function speakWithBrowser(clean) {
+        if (!synth) {
+          afterSpeechFinished();
+          return;
+        }
         try {
           synth.cancel();
           if (synth.paused) synth.resume();
         } catch {}
 
-        skipNextAutoListen = false;
         const utter = new SpeechSynthesisUtterance(clean);
         utter.lang = "tr-TR";
         if (selectedVoice) utter.voice = selectedVoice;
-        utter.rate = 1.02;
-        utter.pitch = 1.0;
+
+        const isMale = selectedVoice && MALE_RE.test(selectedVoice.name);
+        utter.rate = isMale ? 0.99 : 0.96;
+        utter.pitch = deepTone ? (isMale ? 0.88 : 0.82) : (isMale ? 0.98 : 0.92);
 
         utter.onstart = () => {
           isSpeaking = true;
           stopBtn.hidden = false;
           setStage("speaking", `${ASSISTANT_NAME} konuşuyor...`);
         };
-
-        const finishSpeech = () => {
-          isSpeaking = false;
-          stopBtn.hidden = true;
-          if (!isRecording && !isBusy) {
-            setStage("idle", "Hazır • Küreye dokunup konuşun");
-          }
-          if (handsFree && !skipNextAutoListen && recognition && !isBusy && !isRecording) {
-            setTimeout(() => {
-              if (handsFree && !isBusy && !isRecording && !isSpeaking) {
-                startListening();
-              }
-            }, 380);
-          }
-        };
-
-        utter.onend = finishSpeech;
+        utter.onend = afterSpeechFinished;
         utter.onerror = () => {
           skipNextAutoListen = true;
-          finishSpeech();
+          afterSpeechFinished();
         };
 
         try {
           synth.speak(utter);
         } catch {
           skipNextAutoListen = true;
-          finishSpeech();
+          afterSpeechFinished();
         }
+      }
+
+      async function speakWithStudio(clean) {
+        const controller = new AbortController();
+        ttsAbort = controller;
+        setStage("speaking", "Ses hazırlanıyor...");
+
+        const res = await fetch(`${WORKER_BASE}/tts`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ text: clean }),
+          signal: controller.signal,
+        });
+
+        if (!res.ok) {
+          throw new Error("TTS fallback (" + res.status + ")");
+        }
+
+        const blob = await res.blob();
+        if (controller.signal.aborted) return;
+
+        revokeAudioUrl();
+        currentAudioUrl = URL.createObjectURL(blob);
+        audioEl.src = currentAudioUrl;
+
+        audioEl.onplaying = () => {
+          isSpeaking = true;
+          stopBtn.hidden = false;
+          setStage("speaking", `${ASSISTANT_NAME} konuşuyor...`);
+        };
+        audioEl.onended = () => {
+          revokeAudioUrl();
+          afterSpeechFinished();
+        };
+        audioEl.onerror = () => {
+          revokeAudioUrl();
+          skipNextAutoListen = true;
+          afterSpeechFinished();
+        };
+
+        await audioEl.play();
+        if (ttsAbort === controller) ttsAbort = null;
+      }
+
+      async function speak(text) {
+        const clean = cleanForSpeech(text);
+        if (!clean) return;
+
+        stopSpeaking(true);
+        skipNextAutoListen = false;
+
+        if (studioVoiceAvailable) {
+          try {
+            await speakWithStudio(clean);
+            return;
+          } catch (err) {
+            if (err && err.name === "AbortError") return;
+            speakWithBrowser(clean);
+            return;
+          }
+        }
+
+        speakWithBrowser(clean);
       }
 
       function appendMessage(role, text, allowSpeakBtn = true) {
@@ -1905,14 +1831,17 @@
         body.textContent = text;
         bubble.appendChild(body);
 
-        if (role !== "user" && synth && allowSpeakBtn) {
+        if (role !== "user" && allowSpeakBtn) {
           const actions = document.createElement("div");
           actions.className = "msg-actions";
           const listenBtn = document.createElement("button");
           listenBtn.type = "button";
           listenBtn.className = "msg-listen-btn";
           listenBtn.textContent = "🔊 Dinle";
-          listenBtn.addEventListener("click", () => speak(text));
+          listenBtn.addEventListener("click", () => {
+            unlockAudio();
+            speak(text);
+          });
           actions.appendChild(listenBtn);
           bubble.appendChild(actions);
         }
@@ -1942,7 +1871,7 @@
         );
       }
 
-      // Speech recognition setup
+      // Speech recognition
       if (!SpeechRecognition) {
         micBtn.disabled = true;
         micBtn.title = "Bu tarayıcı sesli yazmayı desteklemiyor.";
@@ -1967,11 +1896,8 @@
           let interimStr = "";
           for (let i = 0; i < event.results.length; i++) {
             const chunk = event.results[i][0].transcript;
-            if (event.results[i].isFinal) {
-              finalStr += chunk + " ";
-            } else {
-              interimStr += chunk;
-            }
+            if (event.results[i].isFinal) finalStr += chunk + " ";
+            else interimStr += chunk;
           }
           inputEl.value = (finalStr + interimStr).trim();
         };
@@ -2018,6 +1944,7 @@
 
       function startListening() {
         if (!recognition || isBusy || isRecording) return;
+        unlockAudio();
         stopSpeaking(true);
         try {
           recognition.start();
@@ -2035,11 +1962,11 @@
         } catch {}
       }
 
-      // Send message to Worker
       async function sendMessage(rawText, fromVoice = false) {
         const text = String(rawText || "").trim();
         if (!text || isBusy) return;
 
+        unlockAudio();
         if (isRecording) stopListening(false);
         stopSpeaking(true);
 
@@ -2058,7 +1985,7 @@
         const typingBubble = appendTyping();
 
         try {
-          const res = await fetch(WORKER_URL, {
+          const res = await fetch(WORKER_BASE, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({
@@ -2080,6 +2007,11 @@
             throw new Error(data.error || "Sunucu hatası (" + res.status + ")");
           }
 
+          if (typeof data.studioVoice === "boolean") {
+            studioVoiceAvailable = data.studioVoice;
+            updateVoiceEngineUI();
+          }
+
           const reply = String(
             data.reply || data.text || data.answer || "Şu an yanıt oluşturulamadı."
           ).trim();
@@ -2089,7 +2021,7 @@
           setNote("Mikrofon simgesine basarak sesli yazdırabilirsiniz.");
 
           if (voiceEnabled) {
-            speak(reply);
+            await speak(reply);
           } else {
             setStage("idle", "Hazır • Küreye dokunup konuşun");
           }
@@ -2110,17 +2042,11 @@
         }
       }
 
-      // Controls wiring
       orbBtn.addEventListener("click", () => {
+        unlockAudio();
         if (isBusy) return;
-        if (isSpeaking) {
-          stopSpeaking(true);
-          return;
-        }
-        if (isRecording) {
-          stopListening(true);
-          return;
-        }
+        if (isSpeaking) { stopSpeaking(true); return; }
+        if (isRecording) { stopListening(true); return; }
         if (!recognition) {
           inputEl.focus();
           showToast("Bu tarayıcıda sesli giriş desteklenmiyor, yazarak sorabilirsiniz.");
@@ -2130,6 +2056,7 @@
       });
 
       micBtn.addEventListener("click", () => {
+        unlockAudio();
         if (isBusy || !recognition) return;
         if (isRecording) stopListening(true);
         else startListening();
@@ -2142,7 +2069,15 @@
         if (!voiceEnabled) stopSpeaking(true);
       });
 
+      toneToggleBtn.addEventListener("click", () => {
+        deepTone = !deepTone;
+        toneToggleBtn.classList.toggle("active", deepTone);
+        toneToggleBtn.textContent = deepTone ? "🎚️ Ton: Kalın" : "🎚️ Ton: Doğal";
+        showToast(deepTone ? "Ses tonu kalınlaştırıldı." : "Ses tonu doğal seviyeye alındı.");
+      });
+
       handsFreeBtn.addEventListener("click", () => {
+        unlockAudio();
         if (!recognition) {
           showToast("Sürekli sohbet için Chrome, Edge veya Safari gerekir.");
           return;
@@ -2177,6 +2112,7 @@
 
       document.querySelectorAll(".prompt-chip, .ask-project-btn").forEach((chip) => {
         chip.addEventListener("click", () => {
+          unlockAudio();
           const prompt = chip.getAttribute("data-prompt");
           if (chip.classList.contains("ask-project-btn")) {
             document.getElementById("mesut-ai").scrollIntoView({ behavior: "smooth" });
