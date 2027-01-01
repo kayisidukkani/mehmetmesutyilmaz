@@ -3,141 +3,2190 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Mehmet Mesut Yılmaz</title>
+  <meta name="theme-color" content="#040812" />
+  <meta name="description" content="Mehmet Mesut Yılmaz — Kişisel marka, dijital girişimler ve sesli yapay zekâ asistanı Mesut AI. Kayısı Dükkanı ve Kök Zeytin." />
+  <title>Mehmet Mesut Yılmaz | Dijital Marka & Mesut AI</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
   <style>
     :root {
-      --bg: #0f1115;
-      --card: #181c24;
-      --text: #f3f4f6;
-      --muted: #9ca3af;
-      --gold: #d4a359;
-      --border: #2a303c;
+      --bg: #040812;
+      --bg-2: #081224;
+      --surface: rgba(13, 24, 46, 0.58);
+      --surface-strong: rgba(10, 20, 40, 0.82);
+      --border: rgba(255, 255, 255, 0.09);
+      --border-gold: rgba(212, 175, 55, 0.36);
+      --gold: #d4af37;
+      --gold-light: #f6df90;
+      --gold-deep: #a6821c;
+      --cyan: #38bdf8;
+      --emerald: #34d399;
+      --danger: #f43f5e;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --whatsapp: #25d366;
+      --radius: 22px;
+      --max: 1180px;
     }
-    * { box-sizing: border-box; }
-    body {
+
+    * {
       margin: 0;
-      font-family: system-ui, -apple-system, sans-serif;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg);
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.5;
+      line-height: 1.65;
+      overflow-x: hidden;
+      min-height: 100vh;
     }
-    .wrap {
-      max-width: 880px;
-      margin: 0 auto;
-      padding: 32px 18px 64px;
+
+    h1, h2, h3, .font-display {
+      font-family: 'Space Grotesk', 'Inter', sans-serif;
+      letter-spacing: -0.025em;
     }
-    h1 { margin: 0 0 8px; font-size: 28px; }
-    .sub { color: var(--muted); margin: 0 0 28px; }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 14px;
-      margin-bottom: 28px;
-    }
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 18px;
-    }
-    .card h2 { margin: 0 0 6px; font-size: 18px; color: var(--gold); }
-    .card p { margin: 0 0 12px; color: var(--muted); font-size: 14px; }
-    .card a { color: var(--text); text-decoration: none; font-weight: 600; font-size: 14px; }
-    .ai-box {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 20px;
-    }
-    .ai-box h2 { margin: 0 0 10px; font-size: 20px; }
-    textarea {
+
+    /* Animated Ambient Background */
+    .bg-canvas {
+      position: fixed;
+      inset: 0;
       width: 100%;
-      min-height: 92px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: #10131a;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .aurora {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+      background:
+        radial-gradient(60% 50% at 18% 12%, rgba(212, 175, 55, 0.13) 0%, transparent 65%),
+        radial-gradient(50% 45% at 86% 20%, rgba(56, 189, 248, 0.14) 0%, transparent 65%),
+        radial-gradient(55% 50% at 50% 85%, rgba(16, 185, 129, 0.08) 0%, transparent 65%);
+    }
+
+    .tech-grid {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+      background-size: 56px 56px;
+      mask-image: radial-gradient(ellipse 80% 70% at 50% 30%, #000 30%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 30%, #000 30%, transparent 100%);
+    }
+
+    .page-layer {
+      position: relative;
+      z-index: 1;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Glass Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(4, 8, 18, 0.72);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    }
+
+    .nav {
+      height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
       color: var(--text);
-      padding: 12px;
-      font-size: 15px;
-      resize: vertical;
+      min-width: 0;
     }
-    button {
-      margin-top: 10px;
-      background: var(--gold);
-      color: #111;
-      border: 0;
-      border-radius: 10px;
-      padding: 11px 18px;
+
+    .brand-logo {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      object-fit: cover;
+      border: 1px solid var(--border-gold);
+      box-shadow: 0 0 22px rgba(212, 175, 55, 0.18);
+      background: #0c182e;
+      flex-shrink: 0;
+    }
+
+    .brand-logo-fallback {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #162849 0%, #081224 100%);
+      border: 1px solid var(--border-gold);
+      color: var(--gold-light);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Space Grotesk', sans-serif;
       font-weight: 700;
-      cursor: pointer;
+      font-size: 16px;
+      letter-spacing: 0.04em;
+      box-shadow: 0 0 22px rgba(212, 175, 55, 0.22);
+      flex-shrink: 0;
     }
-    button:disabled { opacity: 0.6; cursor: not-allowed; }
-    .out {
-      margin-top: 14px;
-      padding: 14px;
-      border-radius: 10px;
-      background: #10131a;
+
+    .brand-text {
+      min-width: 0;
+    }
+
+    .brand-text strong {
+      display: block;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-text span {
+      display: block;
+      font-size: 11px;
+      color: var(--gold-light);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      font-weight: 500;
+      opacity: 0.9;
+    }
+
+    .nav-links {
+      display: none;
+      align-items: center;
+      gap: 26px;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    .nav-ai-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      color: var(--gold-light);
+      background: rgba(212, 175, 55, 0.1);
+      border: 1px solid var(--border-gold);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      white-space: nowrap;
+      transition: all 0.25s ease;
+    }
+
+    .nav-ai-pill:hover {
+      background: rgba(212, 175, 55, 0.2);
+      box-shadow: 0 0 20px rgba(212, 175, 55, 0.28);
+      transform: translateY(-1px);
+    }
+
+    .live-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 10px var(--emerald);
+      animation: pulse-dot 2s infinite;
+    }
+
+    @keyframes pulse-dot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.85); }
+    }
+
+    @media (min-width: 820px) {
+      .nav-links { display: flex; }
+      .brand-logo, .brand-logo-fallback { width: 52px; height: 52px; }
+      .brand-text strong { font-size: 16.5px; }
+    }
+
+    /* Hero */
+    .hero {
+      padding: 72px 0 44px;
+      text-align: center;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 8px 18px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-gold);
+      color: var(--gold-light);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 24px;
+      backdrop-filter: blur(12px);
+    }
+
+    .hero h1 {
+      font-size: clamp(2.25rem, 6.4vw, 4.5rem);
+      line-height: 1.07;
+      font-weight: 700;
+      margin: 0 auto 20px;
+      max-width: 900px;
+    }
+
+    .gradient-text {
+      background: linear-gradient(120deg, #fff6d1 0%, #d4af37 40%, #38bdf8 95%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero p {
+      max-width: 640px;
+      margin: 0 auto 34px;
+      font-size: clamp(1rem, 2.2vw, 1.15rem);
+      color: var(--muted);
+      font-weight: 400;
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 36px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 13px 24px;
+      border-radius: 14px;
+      font-size: 14.5px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: transform 0.22s ease, box-shadow 0.22s ease, background 0.22s ease, border-color 0.22s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold) 55%, var(--gold-deep) 100%);
+      color: #0b111e;
+      box-shadow: 0 10px 30px rgba(212, 175, 55, 0.28);
+    }
+
+    .btn-gold:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 38px rgba(212, 175, 55, 0.42);
+    }
+
+    .btn-glass {
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text);
+      border-color: rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(12px);
+    }
+
+    .btn-glass:hover {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: var(--border-gold);
+      transform: translateY(-2px);
+    }
+
+    .pillar-chips {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .pillar-chip {
+      padding: 7px 15px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.035);
       border: 1px solid var(--border);
+      color: #cbd5e1;
+      font-size: 12.5px;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .pillar-chip::before {
+      content: "";
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 8px var(--gold);
+    }
+
+    /* Section Headings */
+    .section {
+      padding: 58px 0;
+    }
+
+    .section-head {
+      text-align: center;
+      margin-bottom: 34px;
+    }
+
+    .section-tag {
+      display: inline-block;
+      font-size: 11.5px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(1.7rem, 4vw, 2.55rem);
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .section-head p {
+      color: var(--muted);
+      max-width: 600px;
+      margin: 0 auto;
+      font-size: 15px;
+    }
+
+    /* ===== MESUT AI FUTURISTIC VOICE HUB ===== */
+    .ai-shell {
+      background: linear-gradient(160deg, rgba(13, 25, 48, 0.78) 0%, rgba(6, 12, 26, 0.88) 100%);
+      border: 1px solid rgba(212, 175, 55, 0.28);
+      border-radius: 28px;
+      box-shadow:
+        0 30px 90px rgba(0, 0, 0, 0.55),
+        inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 1fr;
+    }
+
+    @media (min-width: 960px) {
+      .ai-shell {
+        grid-template-columns: 360px 1fr;
+      }
+    }
+
+    /* Left Neural Core / Orb Panel */
+    .ai-stage {
+      padding: 34px 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+      position: relative;
+      background:
+        radial-gradient(circle at 50% 42%, rgba(56, 189, 248, 0.1) 0%, transparent 62%),
+        radial-gradient(circle at 50% 50%, rgba(212, 175, 55, 0.08) 0%, transparent 72%);
+    }
+
+    @media (min-width: 960px) {
+      .ai-stage {
+        border-bottom: none;
+        border-right: 1px solid var(--border);
+      }
+    }
+
+    .orb-btn {
+      position: relative;
+      width: 156px;
+      height: 156px;
+      border-radius: 50%;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 22px;
+      outline: none;
+      transition: transform 0.25s ease;
+    }
+
+    .orb-btn:hover {
+      transform: scale(1.04);
+    }
+
+    .orb-btn:active {
+      transform: scale(0.96);
+    }
+
+    .orb-ring {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      border: 1.5px solid rgba(212, 175, 55, 0.35);
+      border-top-color: var(--gold-light);
+      border-bottom-color: rgba(56, 189, 248, 0.7);
+      animation: spin-slow 9s linear infinite;
+    }
+
+    .orb-ring-2 {
+      position: absolute;
+      inset: 14px;
+      border-radius: 50%;
+      border: 1px dashed rgba(56, 189, 248, 0.42);
+      animation: spin-reverse 12s linear infinite;
+    }
+
+    .orb-core {
+      position: relative;
+      width: 102px;
+      height: 102px;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at 32% 28%, rgba(246, 223, 144, 0.92) 0%, rgba(212, 175, 55, 0.55) 32%, rgba(14, 165, 233, 0.32) 68%, rgba(8, 18, 36, 0.95) 100%);
+      box-shadow:
+        0 0 36px rgba(212, 175, 55, 0.35),
+        0 0 70px rgba(56, 189, 248, 0.2),
+        inset 0 0 22px rgba(255, 255, 255, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: orb-breathe 3.8s ease-in-out infinite;
+      transition: background 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .waveform {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      height: 36px;
+    }
+
+    .waveform span {
+      display: block;
+      width: 4px;
+      height: 10px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.95);
+      box-shadow: 0 0 10px rgba(255, 255, 255, 0.65);
+      transition: height 0.2s ease;
+    }
+
+    .waveform span:nth-child(2),
+    .waveform span:nth-child(4) { height: 18px; }
+    .waveform span:nth-child(3) { height: 26px; }
+
+    /* Orb states */
+    .ai-stage[data-state="listening"] .orb-core {
+      background: radial-gradient(circle at 32% 28%, #fda4af 0%, #f43f5e 45%, #881337 100%);
+      box-shadow: 0 0 42px rgba(244, 63, 94, 0.65), 0 0 90px rgba(244, 63, 94, 0.28);
+      animation: orb-pulse-fast 1s ease-in-out infinite;
+    }
+    .ai-stage[data-state="listening"] .orb-ring {
+      border-color: rgba(244, 63, 94, 0.45);
+      border-top-color: #fff;
+      animation-duration: 2.2s;
+    }
+    .ai-stage[data-state="listening"] .waveform span {
+      animation: wave-bounce 0.6s ease-in-out infinite alternate;
+    }
+
+    .ai-stage[data-state="thinking"] .orb-ring {
+      animation-duration: 1.15s;
+      border-top-color: var(--cyan);
+      border-bottom-color: var(--gold-light);
+    }
+    .ai-stage[data-state="thinking"] .orb-ring-2 {
+      animation-duration: 1.6s;
+      border-color: rgba(212, 175, 55, 0.65);
+    }
+    .ai-stage[data-state="thinking"] .waveform span {
+      animation: wave-bounce 0.9s ease-in-out infinite alternate;
+      opacity: 0.85;
+    }
+
+    .ai-stage[data-state="speaking"] .orb-core {
+      background: radial-gradient(circle at 35% 30%, #e0f2fe 0%, #38bdf8 38%, #d4af37 82%, #081224 100%);
+      box-shadow: 0 0 46px rgba(56, 189, 248, 0.55), 0 0 85px rgba(212, 175, 55, 0.35);
+      animation: orb-pulse-fast 1.25s ease-in-out infinite;
+    }
+    .ai-stage[data-state="speaking"] .waveform span {
+      animation: wave-speak 0.5s ease-in-out infinite alternate;
+    }
+
+    .waveform span:nth-child(1) { animation-delay: 0s !important; }
+    .waveform span:nth-child(2) { animation-delay: 0.12s !important; }
+    .waveform span:nth-child(3) { animation-delay: 0.24s !important; }
+    .waveform span:nth-child(4) { animation-delay: 0.08s !important; }
+    .waveform span:nth-child(5) { animation-delay: 0.2s !important; }
+
+    @keyframes spin-slow { to { transform: rotate(360deg); } }
+    @keyframes spin-reverse { to { transform: rotate(-360deg); } }
+    @keyframes orb-breathe {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.045); }
+    }
+    @keyframes orb-pulse-fast {
+      0%, 100% { transform: scale(0.98); }
+      50% { transform: scale(1.08); }
+    }
+    @keyframes wave-bounce {
+      from { height: 8px; }
+      to { height: 34px; }
+    }
+    @keyframes wave-speak {
+      from { height: 7px; }
+      to { height: 38px; }
+    }
+
+    .ai-identity {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 23px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .ai-subtitle {
+      font-size: 13px;
+      color: var(--gold-light);
+      margin-bottom: 14px;
+    }
+
+    .ai-status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 500;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+      color: #cbd5e1;
+      margin-bottom: 20px;
+      max-width: 100%;
+    }
+
+    .ai-stage[data-state="listening"] .ai-status-pill {
+      border-color: rgba(244, 63, 94, 0.45);
+      color: #fecdd3;
+      background: rgba(244, 63, 94, 0.12);
+    }
+    .ai-stage[data-state="speaking"] .ai-status-pill {
+      border-color: rgba(56, 189, 248, 0.45);
+      color: #bae6fd;
+      background: rgba(56, 189, 248, 0.12);
+    }
+
+    .ai-mode-controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+    }
+
+    .chip-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.04);
+      color: #cbd5e1;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .chip-toggle:hover {
+      border-color: var(--border-gold);
+      color: var(--text);
+    }
+
+    .chip-toggle.active {
+      background: rgba(212, 175, 55, 0.14);
+      border-color: var(--border-gold);
+      color: var(--gold-light);
+    }
+
+    .chip-toggle.stop-btn {
+      background: rgba(244, 63, 94, 0.16);
+      border-color: rgba(244, 63, 94, 0.45);
+      color: #fecdd3;
+    }
+
+    /* Right Chat Panel */
+    .ai-chat-panel {
+      display: flex;
+      flex-direction: column;
+      min-height: 460px;
+      max-height: 620px;
+    }
+
+    .ai-chat-top {
+      padding: 14px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .ai-chat-top-label {
+      font-size: 12.5px;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .mini-ghost-btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 11.5px;
+      font-weight: 500;
+      padding: 5px 11px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .mini-ghost-btn:hover {
+      border-color: rgba(255, 255, 255, 0.25);
+      color: var(--text);
+    }
+
+    .ai-messages {
+      flex: 1;
+      overflow-y: auto;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+      scroll-behavior: smooth;
+    }
+
+    .ai-messages::-webkit-scrollbar {
+      width: 6px;
+    }
+    .ai-messages::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.14);
+      border-radius: 99px;
+    }
+
+    .msg {
+      max-width: 86%;
+      padding: 12px 16px;
+      border-radius: 18px;
+      font-size: 14.5px;
+      line-height: 1.58;
       white-space: pre-wrap;
-      min-height: 52px;
+      word-wrap: break-word;
+      animation: msg-in 0.26s ease;
+    }
+
+    @keyframes msg-in {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .msg.bot {
+      align-self: flex-start;
+      background: rgba(255, 255, 255, 0.055);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      color: #f1f5f9;
+      border-bottom-left-radius: 5px;
+    }
+
+    .msg.user {
+      align-self: flex-end;
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.28) 0%, rgba(18, 42, 78, 0.9) 100%);
+      border: 1px solid var(--border-gold);
+      color: #ffffff;
+      border-bottom-right-radius: 5px;
+    }
+
+    .msg-actions {
+      margin-top: 8px;
+      display: flex;
+      gap: 8px;
+    }
+
+    .msg-listen-btn {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: var(--gold-light);
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 4px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: background 0.2s;
+    }
+
+    .msg-listen-btn:hover {
+      background: rgba(212, 175, 55, 0.18);
+    }
+
+    .typing-dots {
+      display: inline-flex;
+      gap: 5px;
+      padding: 4px 2px;
+    }
+
+    .typing-dots span {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--gold-light);
+      animation: typing 1.1s infinite ease-in-out;
+    }
+    .typing-dots span:nth-child(2) { animation-delay: 0.16s; }
+    .typing-dots span:nth-child(3) { animation-delay: 0.32s; }
+
+    @keyframes typing {
+      0%, 80%, 100% { transform: scale(0.6); opacity: 0.4; }
+      40% { transform: scale(1); opacity: 1; }
+    }
+
+    /* Quick Prompt Chips */
+    .quick-prompts {
+      padding: 0 18px 10px;
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .quick-prompts::-webkit-scrollbar { display: none; }
+
+    .prompt-chip {
+      flex-shrink: 0;
+      background: rgba(56, 189, 248, 0.08);
+      border: 1px solid rgba(56, 189, 248, 0.24);
+      color: #dbeafe;
+      font-size: 12px;
+      font-weight: 500;
+      padding: 7px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s;
+      white-space: nowrap;
+    }
+
+    .prompt-chip:hover {
+      background: rgba(212, 175, 55, 0.16);
+      border-color: var(--border-gold);
+      color: var(--gold-light);
+    }
+
+    /* Input Bar */
+    .ai-input-area {
+      padding: 12px 16px 16px;
+      border-top: 1px solid var(--border);
+      background: rgba(4, 9, 20, 0.65);
+    }
+
+    .ai-live-note {
+      font-size: 11.5px;
+      color: var(--muted);
+      min-height: 17px;
+      margin-bottom: 6px;
+      padding-left: 4px;
+    }
+    .ai-live-note.recording {
+      color: #fda4af;
+      font-weight: 500;
+    }
+
+    .ai-form {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .ai-input {
+      flex: 1;
+      min-width: 0;
+      height: 48px;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text);
+      padding: 0 16px;
+      font-size: 14.5px;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .ai-input::placeholder {
+      color: #7c8da6;
+    }
+
+    .ai-input:focus {
+      border-color: var(--gold);
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .icon-btn {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: all 0.2s ease;
+    }
+
+    .mic-btn {
+      background: rgba(255, 255, 255, 0.07);
+      color: var(--text);
+    }
+
+    .mic-btn:hover {
+      border-color: var(--border-gold);
+      color: var(--gold-light);
+    }
+
+    .mic-btn.recording {
+      background: var(--danger);
+      border-color: #fda4af;
+      color: #fff;
+      box-shadow: 0 0 24px rgba(244, 63, 94, 0.55);
+      animation: mic-glow 1.1s infinite;
+    }
+
+    @keyframes mic-glow {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(244, 63, 94, 0.55); }
+      50% { box-shadow: 0 0 0 10px rgba(244, 63, 94, 0); }
+    }
+
+    .send-btn {
+      background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold) 100%);
+      color: #0b111e;
+      border-color: transparent;
+    }
+
+    .send-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 22px rgba(212, 175, 55, 0.35);
+    }
+
+    .send-btn:disabled, .mic-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    /* ===== GLOW BENTO CARDS ===== */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    @media (min-width: 720px) {
+      .grid-3 { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (min-width: 1024px) {
+      .grid-3 { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    .glow-card {
+      position: relative;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+      transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
+    }
+
+    .glow-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(
+        340px circle at var(--mx, 50%) var(--my, 0%),
+        rgba(212, 175, 55, 0.14),
+        transparent 62%
+      );
+      opacity: 0;
+      transition: opacity 0.28s ease;
+    }
+
+    .glow-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--border-gold);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+
+    .glow-card:hover::before {
+      opacity: 1;
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .card-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(212, 175, 55, 0.12);
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      color: var(--gold-light);
+    }
+
+    .card-icon.emerald {
+      background: rgba(52, 211, 153, 0.1);
+      border-color: rgba(52, 211, 153, 0.3);
+      color: #6ee7b7;
+    }
+
+    .card-icon.cyan {
+      background: rgba(56, 189, 248, 0.1);
+      border-color: rgba(56, 189, 248, 0.3);
+      color: #7dd3fc;
+    }
+
+    .status-badge {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: rgba(52, 211, 153, 0.12);
+      border: 1px solid rgba(52, 211, 153, 0.3);
+      color: #6ee7b7;
+    }
+
+    .status-badge.soon {
+      background: rgba(56, 189, 248, 0.1);
+      border-color: rgba(56, 189, 248, 0.28);
+      color: #bae6fd;
+    }
+
+    .glow-card h3 {
+      font-size: 22px;
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: var(--text);
+    }
+
+    .glow-card p {
+      color: var(--muted);
+      font-size: 14.5px;
+      margin-bottom: 24px;
+    }
+
+    .glow-card .btn {
+      width: 100%;
+    }
+
+    /* Vision Step Cards */
+    .step-num {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: var(--gold-light);
+      margin-bottom: 10px;
+      display: inline-block;
+    }
+
+    /* Contact Cards */
+    .contact-card {
+      text-decoration: none;
+      color: var(--text);
+      flex-direction: row;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 16px;
+      padding: 22px 24px;
+    }
+
+    .contact-meta {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .contact-meta span {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 2px;
+    }
+
+    .contact-meta strong {
+      display: block;
+      font-size: 15.5px;
+      font-weight: 600;
+      color: var(--text);
+      word-break: break-word;
+    }
+
+    .copy-mini {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: all 0.2s;
+    }
+
+    .copy-mini:hover {
+      border-color: var(--border-gold);
+      color: var(--gold-light);
+    }
+
+    /* Floating Actions */
+    .float-stack {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 95;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .float-btn {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .float-btn:hover {
+      transform: scale(1.08);
+    }
+
+    .float-ai {
+      background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold) 100%);
+      color: #0b111e;
+      border: 2px solid rgba(255, 255, 255, 0.35);
+    }
+
+    .float-wa {
+      background: var(--whatsapp);
+      color: #ffffff;
+    }
+
+    /* Footer */
+    footer {
+      margin-top: 70px;
+      padding: 44px 20px 38px;
+      border-top: 1px solid rgba(212, 175, 55, 0.24);
+      background: rgba(3, 6, 14, 0.85);
+      text-align: center;
+    }
+
+    .footer-socials {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .footer-socials a {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--gold-light);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+
+    .footer-socials a:hover {
+      border-color: var(--border-gold);
+      background: rgba(212, 175, 55, 0.14);
+      transform: translateY(-2px);
+    }
+
+    footer p {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .footer-powered {
+      margin-top: 8px;
+      font-size: 11.5px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: rgba(246, 223, 144, 0.72);
+    }
+
+    /* Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      transform: translateX(-50%) translateY(20px);
+      background: rgba(12, 24, 46, 0.96);
+      border: 1px solid var(--border-gold);
+      color: var(--gold-light);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 500;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 200;
+      transition: all 0.28s ease;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (max-width: 600px) {
+      .hero { padding: 48px 0 30px; }
+      .section { padding: 44px 0; }
+      .orb-btn { width: 136px; height: 136px; }
+      .orb-core { width: 88px; height: 88px; }
+      .ai-chat-panel { min-height: 410px; }
+      .msg { max-width: 92%; font-size: 14px; }
+      .float-stack { right: 14px; bottom: 14px; }
+      .float-btn { width: 50px; height: 50px; }
     }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <h1>Mehmet Mesut Yılmaz</h1>
-    <p class="sub">Marka laboratuvarı ve dijital vitrin</p>
+  <div class="aurora" aria-hidden="true"></div>
+  <div class="tech-grid" aria-hidden="true"></div>
+  <canvas class="bg-canvas" id="bg-canvas" aria-hidden="true"></canvas>
 
-    <div class="grid">
-      <div class="card">
-        <h2>Kayısı Dükkanı</h2>
-        <p>Malatya köy bahçesinden doğal kayısı ve yöresel ürünler.</p>
-        <a href="https://kayisidukkani.com.tr" target="_blank" rel="noopener">kayisidukkani.com.tr →</a>
-      </div>
-      <div class="card">
-        <h2>Kök Zeytin</h2>
-        <p>Edincik zeytinyağı, sele zeytin ve doğal lezzetler.</p>
-        <a href="https://kokzeytin.com.tr" target="_blank" rel="noopener">kokzeytin.com.tr →</a>
-      </div>
-    </div>
+  <div class="page-layer">
+    <!-- HEADER -->
+    <header>
+      <div class="container nav">
+        <a href="#top" class="brand">
+          <img
+            src="icon.jpg"
+            alt="Mehmet Mesut Yılmaz Logo"
+            class="brand-logo"
+            onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"
+          />
+          <div class="brand-logo-fallback">MMY</div>
+          <div class="brand-text">
+            <strong>MEHMET MESUT YILMAZ</strong>
+            <span>Kişisel Marka & Girişimcilik</span>
+          </div>
+        </a>
 
-    <div class="ai-box">
-      <h2>Yapay Zekâ Masası</h2>
-      <textarea id="aiInput" placeholder="Bir soru yazın..."></textarea>
-      <button id="aiBtn" type="button">Gönder</button>
-      <div id="aiOut" class="out">Cevap burada görünecek.</div>
-    </div>
+        <nav class="nav-links" aria-label="Ana menü">
+          <a href="#mesut-ai">Mesut AI</a>
+          <a href="#projeler">Projeler</a>
+          <a href="#vizyon">Vizyon</a>
+          <a href="#iletisim">İletişim</a>
+        </nav>
+
+        <a href="#mesut-ai" class="nav-ai-pill">
+          <span class="live-dot" aria-hidden="true"></span>
+          <span>Mesut AI</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero" id="top">
+      <div class="container">
+        <div class="hero-eyebrow">
+          <span class="live-dot" aria-hidden="true"></span>
+          Geleceğin Dijital Marka Üssü
+        </div>
+
+        <h1>
+          Bir Fikirle Başlar,<br />
+          <span class="gradient-text">Markayla Büyür.</span>
+        </h1>
+
+        <p>
+          Doğru fikri hayal edip özgün markalara dönüştürmek; yerel değerleri yapay zekâ ve modern dijital dünya ile buluşturmak için üretiyoruz.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#mesut-ai" class="btn btn-gold" id="hero-talk-btn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg>
+            Mesut AI ile Konuş
+          </a>
+          <a href="#projeler" class="btn btn-glass">
+            Projeleri Keşfet
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </a>
+        </div>
+
+        <div class="pillar-chips">
+          <span class="pillar-chip">Hayal Et</span>
+          <span class="pillar-chip">Marka Kur</span>
+          <span class="pillar-chip">Dijitale Taşı</span>
+          <span class="pillar-chip">Sesli Yapay Zekâ</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- MESUT AI VOICE HUB -->
+    <section class="section reveal" id="mesut-ai">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag">Kişisel Yapay Zekâ Deneyimi</span>
+          <h2><span class="gradient-text">Mesut AI</span> ile Tanışın</h2>
+          <p>İster yazın ister ortadaki küreye dokunup konuşun. Projelerimizi, markalarımızı ve iletişim bilgilerimizi sesli olarak anında anlatır.</p>
+        </div>
+
+        <div class="ai-shell">
+          <!-- Left Interactive Voice Core -->
+          <div class="ai-stage" id="ai-stage" data-state="idle">
+            <button type="button" class="orb-btn" id="ai-orb-btn" aria-label="Mesut AI sesli etkileşim başlat veya durdur" title="Dokun ve konuş">
+              <div class="orb-ring" aria-hidden="true"></div>
+              <div class="orb-ring-2" aria-hidden="true"></div>
+              <div class="orb-core">
+                <div class="waveform" aria-hidden="true">
+                  <span></span><span></span><span></span><span></span><span></span>
+                </div>
+              </div>
+            </button>
+
+            <div class="ai-identity">Mesut AI</div>
+            <div class="ai-subtitle">Sesli & Yazılı Dijital Asistan</div>
+            <div class="ai-status-pill" id="ai-status-pill">Hazır • Küreye dokunup konuşun</div>
+
+            <div class="ai-mode-controls">
+              <button type="button" class="chip-toggle active" id="ai-voice-toggle">🔊 Sesli Yanıt</button>
+              <button type="button" class="chip-toggle" id="ai-handsfree-toggle" title="Cevaptan sonra mikrofonu otomatik yeniden açar">🔄 Sürekli Sohbet</button>
+              <button type="button" class="chip-toggle stop-btn" id="ai-stop-btn" hidden>⏹ Sustur</button>
+            </div>
+          </div>
+
+          <!-- Right Chat Panel -->
+          <div class="ai-chat-panel">
+            <div class="ai-chat-top">
+              <div class="ai-chat-top-label">
+                <span class="live-dot" aria-hidden="true"></span>
+                <span>Mesut AI Çevrimiçi</span>
+              </div>
+              <button type="button" class="mini-ghost-btn" id="ai-clear-btn">Sohbeti Temizle</button>
+            </div>
+
+            <div class="ai-messages" id="ai-messages"></div>
+
+            <div class="quick-prompts" aria-label="Hızlı sorular">
+              <button type="button" class="prompt-chip" data-prompt="Sen kimsin, neler yapabilirsin?">Sen kimsin?</button>
+              <button type="button" class="prompt-chip" data-prompt="Kayısı Dükkanı hakkında bilgi verir misin?">Kayısı Dükkanı nedir?</button>
+              <button type="button" class="prompt-chip" data-prompt="Kök Zeytin girişimi nedir?">Kök Zeytin nedir?</button>
+              <button type="button" class="prompt-chip" data-prompt="Mehmet Mesut Yılmaz ile nasıl iletişime geçebilirim?">İletişim bilgileri</button>
+            </div>
+
+            <div class="ai-input-area">
+              <div class="ai-live-note" id="ai-live-note">Mikrofon simgesine basarak sesli yazdırabilirsiniz.</div>
+              <form class="ai-form" id="ai-form">
+                <button type="button" class="icon-btn mic-btn" id="ai-mic-btn" title="Sesli Yaz" aria-label="Sesli Yaz">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg>
+                </button>
+                <input
+                  type="text"
+                  class="ai-input"
+                  id="ai-input"
+                  placeholder="Mesut AI'a yazın veya sesli sorun..."
+                  autocomplete="off"
+                />
+                <button type="submit" class="icon-btn send-btn" id="ai-send-btn" title="Gönder" aria-label="Gönder">
+                  <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section class="section reveal" id="projeler">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag">Ekosistem</span>
+          <h2>Projeler & Girişimler</h2>
+          <p>Yerel değerleri özgün marka dili ve modern e-ticaret deneyimiyle dijital dünyaya taşıyoruz.</p>
+        </div>
+
+        <div class="grid-3">
+          <!-- Kayısı Dükkanı -->
+          <article class="glow-card">
+            <div>
+              <div class="card-top">
+                <div class="card-icon" aria-hidden="true">
+                  <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m2 7 4.41-4.41A2 2 0 0 1 7.83 2h8.34a2 2 0 0 1 1.42.59L22 7"/><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><path d="M15 22v-4a2 2 0 0 0-2-2h-2a2 2 0 0 0-2 2v4"/><path d="M2 7h20"/><path d="M22 7v3a2 2 0 0 1-2 2v0a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 16 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 12 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 8 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 4 12v0a2 2 0 0 1-2-2V7"/></svg>
+                </div>
+                <span class="status-badge">Yayında</span>
+              </div>
+              <h3>Kayısı Dükkanı</h3>
+              <p>Malatya'nın doğal, katkısız gün kurusu kayısılarını ve seçkin yöresel lezzetlerini doğrudan sofranıza ulaştırıyoruz.</p>
+            </div>
+            <a href="https://kayisidukkani.com.tr" target="_blank" rel="noopener" class="btn btn-gold">
+              Mağazayı Ziyaret Et
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+            </a>
+          </article>
+
+          <!-- Kök Zeytin -->
+          <article class="glow-card">
+            <div>
+              <div class="card-top">
+                <div class="card-icon emerald" aria-hidden="true">
+                  <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>
+                </div>
+                <span class="status-badge">Yayında</span>
+              </div>
+              <h3>Kök Zeytin</h3>
+              <p>Geleneksel yöntemlerle hasat edilen, doğal ve yüksek kaliteli zeytin ile zeytinyağı girişimimiz.</p>
+            </div>
+            <a href="https://kokzeytin.com.tr" target="_blank" rel="noopener" class="btn btn-gold">
+              Mağazayı Ziyaret Et
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+            </a>
+          </article>
+
+          <!-- Kamudaş -->
+          <article class="glow-card">
+            <div>
+              <div class="card-top">
+                <div class="card-icon cyan" aria-hidden="true">
+                  <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                </div>
+                <span class="status-badge soon">Proje Aşamasında</span>
+              </div>
+              <h3>Kamudaş</h3>
+              <p>Kamu çalışanlarına özel indirim, kampanya ve avantaj rehberi olarak tasarlanan yeni nesil platform konsepti.</p>
+            </div>
+            <button type="button" class="btn btn-glass ask-project-btn" data-prompt="Kamudaş projesi nedir, ne amaçlıyor?">
+              Mesut AI'dan Bilgi Al
+            </button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- VISION -->
+    <section class="section reveal" id="vizyon">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag">Yaklaşımımız</span>
+          <h2>Fikirden Geleceğe 3 Adım</h2>
+        </div>
+
+        <div class="grid-3">
+          <div class="glow-card">
+            <div>
+              <span class="step-num">01 / HAYAL ET</span>
+              <h3>Güçlü Konsept & Kimlik</h3>
+              <p>Her marka, doğru sorulan bir soruyla ve akılda kalan özgün bir hikâyeyle başlar.</p>
+            </div>
+          </div>
+          <div class="glow-card">
+            <div>
+              <span class="step-num">02 / MARKA KUR</span>
+              <h3>Doğal Değer & Güven</h3>
+              <p>Anadolu'nun seçkin ürünlerini standart kalite, şeffaf üretim ve tescilli marka güvencesiyle birleştiriyoruz.</p>
+            </div>
+          </div>
+          <div class="glow-card">
+            <div>
+              <span class="step-num">03 / DİJİTALE TAŞI</span>
+              <h3>Yapay Zekâ & Teknoloji</h3>
+              <p>Modern web deneyimleri ve Mesut AI gibi akıllı araçlarla ziyaretçilere hızlı, insansı etkileşim sunuyoruz.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="section reveal" id="iletisim">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag">Bağlantı</span>
+          <h2>İletişim</h2>
+          <p>İş birlikleri, marka projeleri veya sipariş soruları için doğrudan ulaşabilirsiniz.</p>
+        </div>
+
+        <div class="grid-3">
+          <div class="glow-card contact-card">
+            <a href="tel:+905062351787" style="display:flex;align-items:center;gap:14px;text-decoration:none;color:inherit;flex:1;min-width:0;">
+              <div class="card-icon cyan" style="width:46px;height:46px;border-radius:14px;">
+                <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              </div>
+              <div class="contact-meta">
+                <span>Telefon</span>
+                <strong>0506 235 17 87</strong>
+              </div>
+            </a>
+            <button type="button" class="copy-mini" data-copy="05062351787" title="Kopyala" aria-label="Telefon numarasını kopyala">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+            </button>
+          </div>
+
+          <a href="https://wa.me/905062351787" target="_blank" rel="noopener" class="glow-card contact-card">
+            <div class="card-icon emerald" style="width:46px;height:46px;border-radius:14px;">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+            </div>
+            <div class="contact-meta">
+              <span>WhatsApp</span>
+              <strong>Hemen Mesaj Gönder</strong>
+            </div>
+          </a>
+
+          <div class="glow-card contact-card">
+            <a href="mailto:mesut44mmy@gmail.com" style="display:flex;align-items:center;gap:14px;text-decoration:none;color:inherit;flex:1;min-width:0;">
+              <div class="card-icon" style="width:46px;height:46px;border-radius:14px;">
+                <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+              </div>
+              <div class="contact-meta">
+                <span>E-Posta</span>
+                <strong>mesut44mmy@gmail.com</strong>
+              </div>
+            </a>
+            <button type="button" class="copy-mini" data-copy="mesut44mmy@gmail.com" title="Kopyala" aria-label="E-posta adresini kopyala">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+      <div class="container">
+        <div class="footer-socials">
+          <a href="tel:+905062351787" aria-label="Telefon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          </a>
+          <a href="https://wa.me/905062351787" target="_blank" rel="noopener" aria-label="WhatsApp">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+          </a>
+          <a href="mailto:mesut44mmy@gmail.com" aria-label="E-Posta">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+          </a>
+        </div>
+        <p>© 2027 mehmetmesutyilmaz.com.tr · Tüm Hakları Saklıdır.</p>
+        <div class="footer-powered">Mesut AI ile Güçlendirilmiştir</div>
+      </div>
+    </footer>
   </div>
 
+  <!-- FLOATING QUICK ACTIONS -->
+  <div class="float-stack">
+    <a href="#mesut-ai" class="float-btn float-ai" title="Mesut AI Sesli Asistan" aria-label="Mesut AI Sesli Asistan">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg>
+    </a>
+    <a href="https://wa.me/905062351787" target="_blank" rel="noopener" class="float-btn float-wa" title="WhatsApp" aria-label="WhatsApp ile iletişime geç">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+    </a>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
   <script>
-    // BURAYA Cloudflare'deki mmy-ai Worker adresinizi yazın:
-    const WORKER_URL = "https://mmy-ai.mesut44mmy.workers.dev";
+    (() => {
+      const WORKER_URL = "https://mmy-ai.mesut44mmy.workers.dev";
+      const ASSISTANT_NAME = "Mesut AI";
+      const AUTO_SEND_VOICE = true; // false yaparsanız ses sadece kutuya yazılır
 
-    const btn = document.getElementById("aiBtn");
-    const input = document.getElementById("aiInput");
-    const out = document.getElementById("aiOut");
-
-    btn.addEventListener("click", async () => {
-      const message = input.value.trim();
-      if (!message) return;
-
-      btn.disabled = true;
-      out.textContent = "Yanıt bekleniyor...";
-
-      try {
-        const res = await fetch(WORKER_URL, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ message })
-        });
-        const data = await res.json();
-        out.textContent = data.reply || data.error || "Cevap alınamadı.";
-      } catch (err) {
-        out.textContent = "Bağlantı hatası: " + err.message;
-      } finally {
-        btn.disabled = false;
+      // --- Toast helper ---
+      const toastEl = document.getElementById("toast");
+      let toastTimer = null;
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2200);
       }
-    });
+
+      // --- Copy buttons ---
+      document.querySelectorAll(".copy-mini").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const val = btn.getAttribute("data-copy");
+          try {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              await navigator.clipboard.writeText(val);
+            } else {
+              const t = document.createElement("textarea");
+              t.value = val;
+              document.body.appendChild(t);
+              t.select();
+              document.execCommand("copy");
+              document.body.removeChild(t);
+            }
+            showToast("Kopyalandı: " + val);
+          } catch {
+            showToast("Kopyalanamadı");
+          }
+        });
+      });
+
+      // --- Card spotlight glow ---
+      document.querySelectorAll(".glow-card").forEach((card) => {
+        card.addEventListener("pointermove", (e) => {
+          const r = card.getBoundingClientRect();
+          card.style.setProperty("--mx", e.clientX - r.left + "px");
+          card.style.setProperty("--my", e.clientY - r.top + "px");
+        });
+      });
+
+      // --- Scroll reveal ---
+      const reveals = document.querySelectorAll(".reveal");
+      if ("IntersectionObserver" in window) {
+        const io = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("visible");
+                io.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.1 }
+        );
+        reveals.forEach((el) => io.observe(el));
+      } else {
+        reveals.forEach((el) => el.classList.add("visible"));
+      }
+
+      // --- Lightweight Neural Particle Canvas ---
+      const canvas = document.getElementById("bg-canvas");
+      const reduceMotion =
+        window.matchMedia &&
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      if (canvas && canvas.getContext) {
+        const ctx = canvas.getContext("2d");
+        let w = 0;
+        let h = 0;
+        let pts = [];
+        const mouse = { x: -9999, y: -9999 };
+
+        function resizeCanvas() {
+          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+          w = window.innerWidth;
+          h = window.innerHeight;
+          canvas.width = w * dpr;
+          canvas.height = h * dpr;
+          canvas.style.width = w + "px";
+          canvas.style.height = h + "px";
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+          const count = w < 768 ? 28 : 58;
+          pts = Array.from({ length: count }, (_, i) => ({
+            x: Math.random() * w,
+            y: Math.random() * h,
+            vx: (Math.random() - 0.5) * 0.28,
+            vy: (Math.random() - 0.5) * 0.28,
+            r: Math.random() * 1.7 + 0.8,
+            gold: i % 3 === 0,
+          }));
+        }
+
+        function drawFrame() {
+          ctx.clearRect(0, 0, w, h);
+          const linkDist = w < 768 ? 95 : 130;
+
+          for (let i = 0; i < pts.length; i++) {
+            const p = pts[i];
+            if (!reduceMotion) {
+              p.x += p.vx;
+              p.y += p.vy;
+              if (p.x < 0 || p.x > w) p.vx *= -1;
+              if (p.y < 0 || p.y > h) p.vy *= -1;
+            }
+
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+            ctx.fillStyle = p.gold
+              ? "rgba(246, 223, 144, 0.55)"
+              : "rgba(56, 189, 248, 0.42)";
+            ctx.fill();
+
+            for (let j = i + 1; j < pts.length; j++) {
+              const q = pts[j];
+              const dx = p.x - q.x;
+              const dy = p.y - q.y;
+              const d = Math.hypot(dx, dy);
+              if (d < linkDist) {
+                const alpha = (1 - d / linkDist) * 0.14;
+                ctx.beginPath();
+                ctx.moveTo(p.x, p.y);
+                ctx.lineTo(q.x, q.y);
+                ctx.strokeStyle =
+                  p.gold || q.gold
+                    ? `rgba(212, 175, 55, ${alpha})`
+                    : `rgba(56, 189, 248, ${alpha})`;
+                ctx.lineWidth = 0.8;
+                ctx.stroke();
+              }
+            }
+
+            const md = Math.hypot(p.x - mouse.x, p.y - mouse.y);
+            if (md < 145) {
+              ctx.beginPath();
+              ctx.moveTo(p.x, p.y);
+              ctx.lineTo(mouse.x, mouse.y);
+              ctx.strokeStyle = `rgba(212, 175, 55, ${(1 - md / 145) * 0.24})`;
+              ctx.lineWidth = 0.9;
+              ctx.stroke();
+            }
+          }
+
+          if (!reduceMotion) requestAnimationFrame(drawFrame);
+        }
+
+        window.addEventListener("resize", resizeCanvas);
+        window.addEventListener("pointermove", (e) => {
+          mouse.x = e.clientX;
+          mouse.y = e.clientY;
+        });
+        window.addEventListener("pointerleave", () => {
+          mouse.x = -9999;
+          mouse.y = -9999;
+        });
+
+        resizeCanvas();
+        drawFrame();
+      }
+
+      // ============================================================
+      // MESUT AI — SESLİ & YAZILI ASİSTAN MOTORU
+      // ============================================================
+      const stageEl = document.getElementById("ai-stage");
+      const orbBtn = document.getElementById("ai-orb-btn");
+      const statusPill = document.getElementById("ai-status-pill");
+      const voiceToggleBtn = document.getElementById("ai-voice-toggle");
+      const handsFreeBtn = document.getElementById("ai-handsfree-toggle");
+      const stopBtn = document.getElementById("ai-stop-btn");
+      const clearBtn = document.getElementById("ai-clear-btn");
+      const messagesEl = document.getElementById("ai-messages");
+      const liveNoteEl = document.getElementById("ai-live-note");
+      const formEl = document.getElementById("ai-form");
+      const inputEl = document.getElementById("ai-input");
+      const micBtn = document.getElementById("ai-mic-btn");
+      const sendBtn = document.getElementById("ai-send-btn");
+
+      let voiceEnabled = true;
+      let handsFree = false;
+      let isBusy = false;
+      let isRecording = false;
+      let isSpeaking = false;
+      let voiceAbortSilent = false;
+      let skipNextAutoListen = false;
+      let recognition = null;
+      let selectedVoice = null;
+      let history = [];
+
+      const synth = "speechSynthesis" in window ? window.speechSynthesis : null;
+      const SpeechRecognition =
+        window.SpeechRecognition || window.webkitSpeechRecognition;
+
+      function setStage(state, pillText) {
+        stageEl.setAttribute("data-state", state);
+        if (pillText) statusPill.textContent = pillText;
+      }
+
+      function setNote(text, recording = false) {
+        liveNoteEl.textContent = text || "";
+        liveNoteEl.className = recording ? "ai-live-note recording" : "ai-live-note";
+      }
+
+      // Pick best Turkish TTS voice
+      function pickTurkishVoice() {
+        if (!synth) return;
+        const voices = synth.getVoices();
+        if (!voices || !voices.length) return;
+        const tr = voices.filter((v) =>
+          (v.lang || "").toLowerCase().replace("_", "-").startsWith("tr")
+        );
+        selectedVoice =
+          tr.find((v) => /google|microsoft|yelda|emel|ahmet|tolga/i.test(v.name)) ||
+          tr[0] ||
+          null;
+      }
+
+      if (synth) {
+        pickTurkishVoice();
+        if (typeof synth.onvoiceschanged !== "undefined") {
+          synth.onvoiceschanged = pickTurkishVoice;
+        }
+      }
+
+      function cleanForSpeech(text) {
+        return String(text || "")
+          .replace(/```[\s\S]*?```/g, " ")
+          .replace(/\[([^\]]+)\]\((https?:\/\/[^\)]+)\)/g, "$1")
+          .replace(/https?:\/\/\S+/g, "")
+          .replace(/[*_#`~>•]+/g, "")
+          .replace(/\s+/g, " ")
+          .trim();
+      }
+
+      function stopSpeaking(manual = true) {
+        if (manual) skipNextAutoListen = true;
+        isSpeaking = false;
+        stopBtn.hidden = true;
+        if (synth) {
+          try { synth.cancel(); } catch {}
+        }
+        if (!isRecording && !isBusy) {
+          setStage("idle", "Hazır • Küreye dokunup konuşun");
+        }
+      }
+
+      function speak(text) {
+        if (!synth) return;
+        const clean = cleanForSpeech(text);
+        if (!clean) return;
+
+        try {
+          synth.cancel();
+          if (synth.paused) synth.resume();
+        } catch {}
+
+        skipNextAutoListen = false;
+        const utter = new SpeechSynthesisUtterance(clean);
+        utter.lang = "tr-TR";
+        if (selectedVoice) utter.voice = selectedVoice;
+        utter.rate = 1.02;
+        utter.pitch = 1.0;
+
+        utter.onstart = () => {
+          isSpeaking = true;
+          stopBtn.hidden = false;
+          setStage("speaking", `${ASSISTANT_NAME} konuşuyor...`);
+        };
+
+        const finishSpeech = () => {
+          isSpeaking = false;
+          stopBtn.hidden = true;
+          if (!isRecording && !isBusy) {
+            setStage("idle", "Hazır • Küreye dokunup konuşun");
+          }
+          if (handsFree && !skipNextAutoListen && recognition && !isBusy && !isRecording) {
+            setTimeout(() => {
+              if (handsFree && !isBusy && !isRecording && !isSpeaking) {
+                startListening();
+              }
+            }, 380);
+          }
+        };
+
+        utter.onend = finishSpeech;
+        utter.onerror = () => {
+          skipNextAutoListen = true;
+          finishSpeech();
+        };
+
+        try {
+          synth.speak(utter);
+        } catch {
+          skipNextAutoListen = true;
+          finishSpeech();
+        }
+      }
+
+      function appendMessage(role, text, allowSpeakBtn = true) {
+        const bubble = document.createElement("div");
+        bubble.className = `msg ${role === "user" ? "user" : "bot"}`;
+
+        const body = document.createElement("div");
+        body.textContent = text;
+        bubble.appendChild(body);
+
+        if (role !== "user" && synth && allowSpeakBtn) {
+          const actions = document.createElement("div");
+          actions.className = "msg-actions";
+          const listenBtn = document.createElement("button");
+          listenBtn.type = "button";
+          listenBtn.className = "msg-listen-btn";
+          listenBtn.textContent = "🔊 Dinle";
+          listenBtn.addEventListener("click", () => speak(text));
+          actions.appendChild(listenBtn);
+          bubble.appendChild(actions);
+        }
+
+        messagesEl.appendChild(bubble);
+        messagesEl.scrollTop = messagesEl.scrollHeight;
+        return bubble;
+      }
+
+      function appendTyping() {
+        const bubble = document.createElement("div");
+        bubble.className = "msg bot";
+        const dots = document.createElement("div");
+        dots.className = "typing-dots";
+        dots.innerHTML = "<span></span><span></span><span></span>";
+        bubble.appendChild(dots);
+        messagesEl.appendChild(bubble);
+        messagesEl.scrollTop = messagesEl.scrollHeight;
+        return bubble;
+      }
+
+      function addWelcome() {
+        messagesEl.innerHTML = "";
+        appendMessage(
+          "bot",
+          `Merhaba! Ben ${ASSISTANT_NAME}, Mehmet Mesut Yılmaz'ın dijital asistanıyım. Bana yazarak ulaşabilir ya da ortadaki küreye dokunup sesli konuşabilirsiniz.`
+        );
+      }
+
+      // Speech recognition setup
+      if (!SpeechRecognition) {
+        micBtn.disabled = true;
+        micBtn.title = "Bu tarayıcı sesli yazmayı desteklemiyor.";
+        setNote("Sesli yazma için Chrome, Edge veya Safari kullanabilirsiniz.");
+      } else {
+        recognition = new SpeechRecognition();
+        recognition.lang = "tr-TR";
+        recognition.interimResults = true;
+        recognition.continuous = false;
+
+        recognition.onstart = () => {
+          isRecording = true;
+          voiceAbortSilent = false;
+          stopSpeaking(true);
+          micBtn.classList.add("recording");
+          setStage("listening", "Dinliyorum... Konuşmanız bitince bekleyin");
+          setNote("Konuşun, söyledikleriniz anında yazıya dökülüyor...", true);
+        };
+
+        recognition.onresult = (event) => {
+          let finalStr = "";
+          let interimStr = "";
+          for (let i = 0; i < event.results.length; i++) {
+            const chunk = event.results[i][0].transcript;
+            if (event.results[i].isFinal) {
+              finalStr += chunk + " ";
+            } else {
+              interimStr += chunk;
+            }
+          }
+          inputEl.value = (finalStr + interimStr).trim();
+        };
+
+        recognition.onerror = (event) => {
+          voiceAbortSilent = true;
+          isRecording = false;
+          micBtn.classList.remove("recording");
+          if (handsFree && (event.error === "not-allowed" || event.error === "service-not-allowed")) {
+            handsFree = false;
+            handsFreeBtn.classList.remove("active");
+          }
+          if (event.error === "not-allowed" || event.error === "service-not-allowed") {
+            setNote("Mikrofon izni gerekli. Tarayıcı ayarlarından izin verin.");
+          } else if (event.error === "no-speech") {
+            setNote("Ses algılanamadı. Küreye veya mikrofona tekrar dokunun.");
+          } else if (event.error !== "aborted") {
+            setNote("Sesli yazma hatası: " + event.error);
+          }
+          if (!isBusy && !isSpeaking) {
+            setStage("idle", "Hazır • Küreye dokunup konuşun");
+          }
+        };
+
+        recognition.onend = () => {
+          isRecording = false;
+          micBtn.classList.remove("recording");
+          const spoken = inputEl.value.trim();
+
+          if (!voiceAbortSilent && spoken && AUTO_SEND_VOICE && !isBusy) {
+            setNote("Ses algılandı, yanıt hazırlanıyor...");
+            sendMessage(spoken, true);
+            return;
+          }
+
+          if (!voiceAbortSilent) {
+            setNote("Mikrofon simgesine basarak sesli yazdırabilirsiniz.");
+          }
+          if (!isBusy && !isSpeaking) {
+            setStage("idle", "Hazır • Küreye dokunup konuşun");
+          }
+        };
+      }
+
+      function startListening() {
+        if (!recognition || isBusy || isRecording) return;
+        stopSpeaking(true);
+        try {
+          recognition.start();
+        } catch {
+          setNote("Mikrofon başlatılamadı, tekrar deneyin.");
+        }
+      }
+
+      function stopListening(sendAfter = true) {
+        if (!recognition || !isRecording) return;
+        voiceAbortSilent = !sendAfter;
+        try {
+          if (sendAfter) recognition.stop();
+          else recognition.abort();
+        } catch {}
+      }
+
+      // Send message to Worker
+      async function sendMessage(rawText, fromVoice = false) {
+        const text = String(rawText || "").trim();
+        if (!text || isBusy) return;
+
+        if (isRecording) stopListening(false);
+        stopSpeaking(true);
+
+        inputEl.value = "";
+        appendMessage("user", text);
+
+        history.push({ role: "user", content: text });
+        if (history.length > 12) {
+          history = history.slice(-12);
+          while (history.length && history[0].role !== "user") history.shift();
+        }
+
+        isBusy = true;
+        sendBtn.disabled = true;
+        setStage("thinking", `${ASSISTANT_NAME} düşünüyor...`);
+        const typingBubble = appendTyping();
+
+        try {
+          const res = await fetch(WORKER_URL, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              message: text,
+              messages: history,
+            }),
+          });
+
+          let data = {};
+          try {
+            data = await res.json();
+          } catch {
+            throw new Error("Sunucudan geçerli yanıt alınamadı.");
+          }
+
+          typingBubble.remove();
+
+          if (!res.ok) {
+            throw new Error(data.error || "Sunucu hatası (" + res.status + ")");
+          }
+
+          const reply = String(
+            data.reply || data.text || data.answer || "Şu an yanıt oluşturulamadı."
+          ).trim();
+
+          history.push({ role: "assistant", content: reply });
+          appendMessage("bot", reply);
+          setNote("Mikrofon simgesine basarak sesli yazdırabilirsiniz.");
+
+          if (voiceEnabled) {
+            speak(reply);
+          } else {
+            setStage("idle", "Hazır • Küreye dokunup konuşun");
+          }
+        } catch (err) {
+          typingBubble.remove();
+          history.pop();
+          appendMessage(
+            "bot",
+            "Bağlantı kurulamadı: " + (err && err.message ? err.message : "Lütfen tekrar deneyin."),
+            false
+          );
+          setNote("Hata oluştu, tekrar deneyebilirsiniz.");
+          setStage("idle", "Hazır • Küreye dokunup konuşun");
+        } finally {
+          isBusy = false;
+          sendBtn.disabled = false;
+          if (!fromVoice) inputEl.focus();
+        }
+      }
+
+      // Controls wiring
+      orbBtn.addEventListener("click", () => {
+        if (isBusy) return;
+        if (isSpeaking) {
+          stopSpeaking(true);
+          return;
+        }
+        if (isRecording) {
+          stopListening(true);
+          return;
+        }
+        if (!recognition) {
+          inputEl.focus();
+          showToast("Bu tarayıcıda sesli giriş desteklenmiyor, yazarak sorabilirsiniz.");
+          return;
+        }
+        startListening();
+      });
+
+      micBtn.addEventListener("click", () => {
+        if (isBusy || !recognition) return;
+        if (isRecording) stopListening(true);
+        else startListening();
+      });
+
+      voiceToggleBtn.addEventListener("click", () => {
+        voiceEnabled = !voiceEnabled;
+        voiceToggleBtn.classList.toggle("active", voiceEnabled);
+        voiceToggleBtn.textContent = voiceEnabled ? "🔊 Sesli Yanıt" : "🔇 Sessiz Mod";
+        if (!voiceEnabled) stopSpeaking(true);
+      });
+
+      handsFreeBtn.addEventListener("click", () => {
+        if (!recognition) {
+          showToast("Sürekli sohbet için Chrome, Edge veya Safari gerekir.");
+          return;
+        }
+        handsFree = !handsFree;
+        handsFreeBtn.classList.toggle("active", handsFree);
+        if (handsFree) {
+          voiceEnabled = true;
+          voiceToggleBtn.classList.add("active");
+          voiceToggleBtn.textContent = "🔊 Sesli Yanıt";
+          showToast("Sürekli sohbet açık: Cevaptan sonra sizi yeniden dinleyeceğim.");
+          if (!isBusy && !isRecording && !isSpeaking) startListening();
+        } else {
+          showToast("Sürekli sohbet kapatıldı.");
+        }
+      });
+
+      stopBtn.addEventListener("click", () => stopSpeaking(true));
+
+      clearBtn.addEventListener("click", () => {
+        stopSpeaking(true);
+        if (isRecording) stopListening(false);
+        history = [];
+        addWelcome();
+        setNote("Sohbet temizlendi.");
+      });
+
+      formEl.addEventListener("submit", (e) => {
+        e.preventDefault();
+        sendMessage(inputEl.value, false);
+      });
+
+      document.querySelectorAll(".prompt-chip, .ask-project-btn").forEach((chip) => {
+        chip.addEventListener("click", () => {
+          const prompt = chip.getAttribute("data-prompt");
+          if (chip.classList.contains("ask-project-btn")) {
+            document.getElementById("mesut-ai").scrollIntoView({ behavior: "smooth" });
+          }
+          sendMessage(prompt, false);
+        });
+      });
+
+      addWelcome();
+    })();
   </script>
 </body>
 </html>
